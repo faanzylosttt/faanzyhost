@@ -6,8 +6,8 @@
 <title>HTML → MP4 & Audio Transcriber</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script type="module">
-  import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0';
-  window.__transformers = { pipeline, env };
+  import { pipeline, env, read_audio } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0';
+  window.__transformers = { pipeline, env, read_audio };
 </script>
 <style>
   * { box-sizing: border-box; }
@@ -506,7 +506,7 @@
       if (err.message === 'Dibatalkan') {
         setStatusVideo('⚠️ Konversi dibatalkan.');
       } else {
-        setStatusVideo('❌ Gagal: ' + err.message, 'error');
+        setStatusVideo('❌ Gagal: ' + (err?.message || String(err)), 'error');
       }
       if (activeRecorder && activeRecorder.state !== 'inactive') {
         try { activeRecorder.stop(); } catch (e) {}
@@ -599,18 +599,17 @@
     if (!audioFile) return;
 
     const TF = window.__transformers;
-    if (!TF) {
+    if (!TF || !TF.read_audio) {
       setStatusAudio('⏳ Memuat library Transformers.js...');
       await sleep(1500);
-      if (!window.__transformers) {
+      if (!window.__transformers || !window.__transformers.read_audio) {
         setStatusAudio('❌ Library gagal dimuat. Periksa koneksi internet.', 'error');
         return;
       }
     }
 
-    const { pipeline, env } = window.__transformers;
+    const { pipeline, env, read_audio } = window.__transformers;
 
-    // ✅ PERBAIKAN: nonaktifkan cache browser (hindari bug "Aborted()")
     env.useBrowserCache = false;
     env.allowLocalModels = false;
     env.allowRemoteModels = true;
@@ -628,7 +627,6 @@
 
     try {
       if (!transcriberCache || transcriberCache._modelId !== modelId) {
-        // ✅ PERBAIKAN: paksa WASM (bukan WebGPU) + dtype aman
         const transcriber = await pipeline(
           'automatic-speech-recognition',
           modelId,
@@ -655,8 +653,20 @@
 
       const transcriber = transcriberCache;
 
-      setStatusAudio('🎧 Mendekode audio...');
+      // === PERBAIKAN: konversi audio ke Float32Array dulu ===
+      setStatusAudio('🎧 Mendekode audio ke Float32Array...');
       const audioUrl = URL.createObjectURL(audioFile);
+      let audioData;
+      try {
+        // read_audio mengembalikan Float32Array 16kHz mono
+        audioData = await read_audio(audioUrl, 16000);
+      } catch (decodeErr) {
+        URL.revokeObjectURL(audioUrl);
+        throw new Error('Gagal mendekode audio: ' + (decodeErr?.message || String(decodeErr)));
+      }
+      URL.revokeObjectURL(audioUrl);
+
+      if (cancelAudioFlag) throw new Error('Dibatalkan');
 
       const options = {
         chunk_length_s: 30,
@@ -669,8 +679,8 @@
       setStatusAudio('🧠 Mentranskrip audio... (proses ini bisa beberapa detik)');
       setProgressAudio(70);
 
-      const result = await transcriber(audioUrl, options);
-      URL.revokeObjectURL(audioUrl);
+      // Berikan Float32Array ke transcriber, bukan URL
+      const result = await transcriber(audioData, options);
 
       if (cancelAudioFlag) throw new Error('Dibatalkan');
 
@@ -687,11 +697,15 @@
       window.__currentTranscript = fullText;
 
     } catch (err) {
-      console.error(err);
-      if (err.message === 'Dibatalkan') {
+      console.error('FULL ERROR:', err);
+      if (err?.message === 'Dibatalkan') {
         setStatusAudio('⚠️ Transkripsi dibatalkan.');
       } else {
-        setStatusAudio('❌ Gagal: ' + err.message, 'error');
+        // Tampilkan detail error sebanyak mungkin
+        let detail = err?.message;
+        if (!detail && err?.cause) detail = err.cause.message || String(err.cause);
+        if (!detail) detail = String(err);
+        setStatusAudio('❌ Gagal: ' + detail, 'error');
       }
     } finally {
       $('convertAudio').disabled = false;
