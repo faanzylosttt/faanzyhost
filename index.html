@@ -1,127 +1,457 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"/>
-<title>Faanzy AI</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML → MP4 Converter</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-:root{
-  --bg:#050507;
-  --bg-chat:#111117;
-  --accent:#7e57ff;
-  --accent-glow:#a993ff;
-  --text:#f5f5fa;
-  --text-sub:#a0a3bd;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse at bottom,#150e2e 0%,var(--bg) 60%);color:var(--text);display:flex;flex-direction:column;height:100vh}
-header{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-bottom:1px solid #25252f}
-/* logo orb */
-.logo{width:42px;height:42px;position:relative}
-.logo svg{width:100%;height:100%;animation:spin 6s linear infinite}
-.logo::after{
-  content:"";position:absolute;inset:-4px;border-radius:50%;
-  background:conic-gradient(from 0deg,var(--accent),var(--accent-glow),var(--accent));
-  filter:blur(8px);opacity:.6;animation:spin 6s linear infinite reverse;z-index:-1;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-header h1{margin:0;font-size:1.3rem;font-weight:700;letter-spacing:.5px}
-
-#chat{flex:1;padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
-.msg{
-  max-width:70%;padding:.75rem 1rem;border-radius:1.25rem;line-height:1.5;
-  word-break:break-word;transform-origin:bottom;
-  animation:slideUp .25s ease forwards;
-}
-@keyframes slideUp{
-  from{transform:translateY(20px) scale(.9);opacity:0}
-  to{transform:translateY(0) scale(1);opacity:1}
-}
-.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent-glow));color:#fff}
-.bot{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-
-footer{display:flex;gap:.5rem;padding:.75rem 1rem;border-top:1px solid #25252f}
-input{flex:1;padding:.75rem 1rem;border:none;border-radius:2rem;background:#1c1c24;color:var(--text);outline:none}
-button{width:44px;height:44px;border:none;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
-button:hover{transform:scale(1.08);box-shadow:0 0 12px var(--accent-glow)}
-button svg{width:20px;height:20px;fill:#fff}
-
-/* loader neon */
-.loader{display:none;align-self:flex-start;margin-left:.5rem}
-.loader span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:4px;animation:neon 1.2s infinite}
-.loader span:nth-child(2){animation-delay:.2s}
-.loader span:nth-child(3){animation-delay:.4s}
-@keyframes neon{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0; padding: 24px; color: #1e293b;
+    display: flex; align-items: flex-start; justify-content: center;
+    min-height: 100vh;
+  }
+  .app {
+    width: 100%; max-width: 780px; background: #fff;
+    border-radius: 20px; padding: 28px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.3);
+  }
+  h1 {
+    margin: 0 0 8px; font-size: 26px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .sub { color: #64748b; margin: 0 0 22px; font-size: 14px; line-height: 1.5; }
+  .drop {
+    display: block; border: 2px dashed #cbd5e1; border-radius: 14px;
+    padding: 30px 20px; text-align: center; cursor: pointer;
+    transition: all .2s; background: #f8fafc;
+  }
+  .drop:hover, .drop.drag {
+    border-color: #6366f1; background: #eef2ff; transform: scale(1.01);
+  }
+  .drop input { display: none; }
+  .drop .icon { font-size: 36px; display: block; margin-bottom: 8px; }
+  .drop p { margin: 4px 0; color: #475569; font-size: 15px; }
+  .drop .hint { font-size: 12px; color: #94a3b8; }
+  .options {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 18px;
+  }
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    font-size: 12px; font-weight: 600; color: #64748b;
+    margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em;
+  }
+  .field select, .field input {
+    padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+    font-size: 14px; background: #fff; color: #1e293b; outline: none;
+    transition: border-color .15s;
+  }
+  .field select:focus, .field input:focus { border-color: #6366f1; }
+  .actions { display: flex; gap: 10px; margin-top: 20px; }
+  button {
+    flex: 1; padding: 14px 20px; border: 0; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all .15s; font-family: inherit;
+  }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102,126,234,.4);
+  }
+  .btn-cancel {
+    flex: 0 0 auto; background: #fee2e2; color: #991b1b;
+    padding: 14px 20px; display: none;
+  }
+  .btn-cancel:hover { background: #fecaca; }
+  .status {
+    margin-top: 16px; padding: 12px 14px; background: #f1f5f9;
+    border-radius: 10px; font-size: 13px; color: #475569;
+    min-height: 42px; display: flex; align-items: center; gap: 8px;
+  }
+  .status.success { background: #d1fae5; color: #065f46; }
+  .status.error { background: #fee2e2; color: #991b1b; }
+  .progress {
+    height: 8px; background: #e2e8f0; border-radius: 4px;
+    overflow: hidden; margin-top: 10px;
+  }
+  .progress > div {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width .2s ease; border-radius: 4px;
+  }
+  .result {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid #e2e8f0; display: none;
+  }
+  .result.show { display: block; }
+  .result video {
+    width: 100%; border-radius: 12px; background: #000;
+    margin-bottom: 14px; box-shadow: 0 8px 25px rgba(0,0,0,.15);
+  }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff; text-decoration: none; border-radius: 12px;
+    font-weight: 600; font-size: 15px; transition: all .15s;
+    width: 100%; justify-content: center;
+  }
+  .btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16,185,129,.4);
+  }
+  @media (max-width: 600px) {
+    body { padding: 12px; } .app { padding: 20px; }
+    h1 { font-size: 22px; } .options { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
+<div class="app">
+  <h1>🎬 HTML → Video Converter</h1>
+  <p class="sub">
+    Upload file HTML, sistem otomatis mengubahnya menjadi video MP4 yang mulus
+    dan bisa langsung diunduh. Semua proses 100% di browser Anda (privasi terjaga).
+  </p>
 
-<header>
-  <div class="logo">
-    <svg viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <circle cx="24" cy="24" r="14" fill="none" stroke="var(--accent-glow)" stroke-width="1"/>
-      <circle cx="24" cy="24" r="8" fill="var(--accent)"/>
-    </svg>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".html,.htm">
+    <span class="icon">📄</span>
+    <p><strong>Klik atau drag file HTML ke sini</strong></p>
+    <p class="hint">Mendukung .html dan .htm — diproses lokal di browser</p>
+  </label>
+
+  <div class="options">
+    <div class="field">
+      <label>Resolusi</label>
+      <select id="res">
+        <option value="1280x720">HD 1280×720</option>
+        <option value="1920x1080">Full HD 1920×1080</option>
+        <option value="960x540">SD 960×540</option>
+        <option value="800x600">800×600</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Durasi (detik)</label>
+      <input type="number" id="duration" value="5" min="1" max="30" step="1">
+    </div>
+    <div class="field">
+      <label>FPS</label>
+      <select id="fps">
+        <option value="30" selected>30 fps (smooth)</option>
+        <option value="60">60 fps (very smooth)</option>
+        <option value="24">24 fps (cinema)</option>
+      </select>
+    </div>
   </div>
-  <h1>Faanzy AI</h1>
-</header>
 
-<main id="chat"></main>
+  <div class="actions">
+    <button id="convert" class="btn-primary" disabled>▶ Convert ke Video</button>
+    <button id="cancel" class="btn-cancel">✕ Batalkan</button>
+  </div>
 
-<footer>
-  <input id="input" placeholder="Tulis pesan..." autocomplete="off"/>
-  <button id="send">
-    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-  </button>
-</footer>
+  <div class="status" id="status">📁 Pilih file HTML untuk memulai.</div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <div class="result" id="result">
+    <video id="preview" controls></video>
+    <a id="download" class="btn-download" href="#" download>⬇ Download Video</a>
+  </div>
+</div>
 
 <script>
-const GEMINI_KEY = "AIzaSyCNAl4MVnrAHm-ziL2oupRMcm3dwnxar2Q";
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`;
+(function () {
+  'use strict';
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("input");
-const sendBtn = document.getElementById("send");
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const loader = document.createElement("div");
-loader.className = "loader";
-loader.innerHTML = "<span></span><span></span><span></span>";
+  let loadedHTML = null;
+  let loadedName = '';
+  let cancelFlag = false;
+  let currentObjectURL = null;
+  let activeRecorder = null;
 
-function addMsg(text,sender){
-  const div=document.createElement("div");
-  div.className=`msg ${sender}`;
-  div.textContent=text;
-  chat.appendChild(div);
-  chat.scrollTop=chat.scrollHeight;
-}
+  /* ---------- File input ---------- */
+  const drop = $('drop');
+  const fileInput = $('file');
 
-async function sendMessage(){
-  const text=input.value.trim();
-  if(!text)return;
-  addMsg(text,"user");
-  input.value="";
-  chat.appendChild(loader);
-  loader.style.display="block";
-  chat.scrollTop=chat.scrollHeight;
+  ['dragenter', 'dragover'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); })
+  );
+  ['dragleave', 'drop'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); })
+  );
+  drop.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  fileInput.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) handleFile(f);
+  });
 
-  try{
-    const res=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({contents:[{parts:[{text}]}]})
-    });
-    const data=await res.json();
-    const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text||"Maaf, Faanzy tidak mengerti.";
-    loader.remove();
-    addMsg(reply,"bot");
-  }catch(e){
-    loader.remove();
-    addMsg("Terjadi gangguan. Silakan coba lagi.","bot");
+  async function handleFile(file) {
+    if (!/\.html?$/i.test(file.name)) {
+      setStatus('❌ File harus berekstensi .html atau .htm', 'error');
+      return;
+    }
+    loadedName = file.name.replace(/\.html?$/i, '');
+    setStatus('📖 Membaca file...');
+    try {
+      loadedHTML = await file.text();
+      setStatus(`✅ File siap: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, 'success');
+      $('convert').disabled = false;
+      $('result').classList.remove('show');
+      setProgress(0);
+    } catch (err) {
+      setStatus('❌ Gagal membaca file: ' + err.message, 'error');
+    }
   }
-}
-sendBtn.addEventListener("click",sendMessage);
-input.addEventListener("keydown",e=>e.key==="Enter"&&sendMessage());
+
+  function setStatus(msg, type = '') {
+    const el = $('status');
+    el.textContent = msg;
+    el.className = 'status' + (type ? ' ' + type : '');
+  }
+  function setProgress(pct) {
+    $('bar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+
+  /* ---------- Convert ---------- */
+  $('convert').addEventListener('click', convert);
+  $('cancel').addEventListener('click', () => { cancelFlag = true; });
+
+  async function convert() {
+    if (!loadedHTML) return;
+
+    if (typeof MediaRecorder === 'undefined') {
+      setStatus('❌ Browser Anda tidak mendukung MediaRecorder API. Gunakan Chrome/Edge/Firefox terbaru.', 'error');
+      return;
+    }
+
+    const [w, h] = $('res').value.split('x').map(Number);
+    const duration = Math.max(1, Math.min(30, parseFloat($('duration').value) || 5));
+    const fps = parseInt($('fps').value);
+    const totalFrames = Math.round(duration * fps);
+
+    if (totalFrames > 900) {
+      setStatus(`⚠️ Total frame (${totalFrames}) terlalu besar. Kurangi durasi atau FPS.`, 'error');
+      return;
+    }
+
+    cancelFlag = false;
+    $('convert').disabled = true;
+    $('cancel').style.display = 'inline-block';
+    $('result').classList.remove('show');
+    setProgress(0);
+
+    let iframe = null;
+
+    try {
+      const mimeType = pickMimeType();
+      if (!mimeType) throw new Error('Browser tidak mendukung perekaman video');
+
+      /* 1. Muat HTML ke iframe terisolasi */
+      setStatus('🔄 Memuat konten HTML...');
+      iframe = document.createElement('iframe');
+      iframe.style.cssText = `position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px;border:0;`;
+      iframe.srcdoc = loadedHTML;
+      document.body.appendChild(iframe);
+
+      await new Promise(resolve => {
+        iframe.onload = resolve;
+        setTimeout(resolve, 5000);
+      });
+      await sleep(700); // biarkan aset/gambar/font selesai dimuat
+
+      if (cancelFlag) throw new Error('Dibatalkan');
+
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.body) throw new Error('Tidak dapat mengakses konten HTML');
+      const body = doc.body;
+
+      /* 2. Pre-render semua frame (agar video benar-benar smooth) */
+      const frames = [];
+      const opts = {
+        width: w, height: h, windowWidth: w, windowHeight: h,
+        scale: 1, useCORS: true, backgroundColor: '#ffffff',
+        logging: false, imageTimeout: 5000
+      };
+
+      let emptyFrame = null;
+
+      for (let i = 0; i < totalFrames; i++) {
+        if (cancelFlag) throw new Error('Dibatalkan');
+
+        let frameURL;
+        try {
+          const rendered = await html2canvas(body, opts);
+          frameURL = rendered.toDataURL('image/jpeg', 0.92);
+        } catch (e) {
+          console.warn(`Frame ${i} render failed:`, e);
+          if (frames[i - 1]) {
+            frameURL = frames[i - 1];
+          } else {
+            if (!emptyFrame) {
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const cx = c.getContext('2d');
+              cx.fillStyle = '#ffffff';
+              cx.fillRect(0, 0, w, h);
+              emptyFrame = c.toDataURL('image/jpeg', 0.92);
+            }
+            frameURL = emptyFrame;
+          }
+        }
+        frames.push(frameURL);
+
+        const pct = ((i + 1) / totalFrames) * 60;
+        setProgress(pct);
+        setStatus(`🎨 Pre-render frame ${i + 1}/${totalFrames} (${Math.round(pct)}%)`);
+      }
+
+      if (cancelFlag) throw new Error('Dibatalkan');
+
+      /* 3. Siapkan canvas + MediaRecorder */
+      setStatus('🎬 Menyiapkan perekaman...');
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      let stream = canvas.captureStream(0);
+      let videoTrack = stream.getVideoTracks()[0];
+      let requestFrame;
+
+      if (typeof videoTrack.requestFrame === 'function') {
+        requestFrame = () => videoTrack.requestFrame();
+      } else {
+        // Fallback: auto-capture
+        stream = canvas.captureStream(fps);
+        videoTrack = stream.getVideoTracks()[0];
+        requestFrame = () => {};
+      }
+
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: Math.max(4_000_000, w * h * 4)
+      });
+      activeRecorder = recorder;
+
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      const stopped = new Promise(r => { recorder.onstop = r; });
+
+      /* 4. Gambar frame pertama */
+      const firstImg = await loadImage(frames[0]);
+      ctx.drawImage(firstImg, 0, 0, w, h);
+      requestFrame();
+
+      /* 5. Mulai rekam, lalu putar frame-frame dengan timing tepat */
+      recorder.start();
+      const frameDuration = 1000 / fps;
+      const startTime = performance.now();
+
+      for (let i = 1; i < totalFrames; i++) {
+        if (cancelFlag) break;
+
+        const target = startTime + i * frameDuration;
+        const now = performance.now();
+        if (now < target) await sleep(target - now);
+
+        const img = await loadImage(frames[i]);
+        ctx.drawImage(img, 0, 0, w, h);
+        requestFrame();
+
+        const pct = 60 + (i / totalFrames) * 40;
+        setProgress(pct);
+      }
+
+      await sleep(frameDuration * 2); // buffer untuk frame terakhir
+
+      if (recorder.state !== 'inactive') recorder.stop();
+      await stopped;
+      activeRecorder = null;
+
+      if (cancelFlag) throw new Error('Dibatalkan');
+
+      /* 6. Bangun Blob & tampilkan hasil */
+      const blob = new Blob(chunks, { type: mimeType });
+      if (blob.size === 0) throw new Error('Video kosong — rendering gagal');
+
+      const ext = mimeType.startsWith('video/mp4') ? 'mp4' : 'webm';
+
+      if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
+      currentObjectURL = URL.createObjectURL(blob);
+
+      $('preview').src = currentObjectURL;
+      $('download').href = currentObjectURL;
+      $('download').download = `${loadedName || 'video'}.${ext}`;
+      $('download').textContent =
+        `⬇ Download ${ext.toUpperCase()} (${(blob.size / 1024 / 1024).toFixed(2)} MB)`;
+
+      $('result').classList.add('show');
+      setProgress(100);
+      setStatus(
+        `✅ Berhasil! Video ${ext.toUpperCase()} siap diunduh (${(blob.size / 1024 / 1024).toFixed(2)} MB).`,
+        'success'
+      );
+
+    } catch (err) {
+      console.error(err);
+      if (err.message === 'Dibatalkan') {
+        setStatus('⚠️ Konversi dibatalkan.');
+      } else {
+        setStatus('❌ Gagal: ' + err.message, 'error');
+      }
+      if (activeRecorder && activeRecorder.state !== 'inactive') {
+        try { activeRecorder.stop(); } catch (e) {}
+      }
+      activeRecorder = null;
+    } finally {
+      if (iframe && iframe.parentNode) iframe.remove();
+      $('convert').disabled = false;
+      $('cancel').style.display = 'none';
+    }
+  }
+
+  function pickMimeType() {
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E',
+      'video/mp4;codecs=avc1.4D401E',
+      'video/mp4;codecs=avc1.64001F',
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm'
+    ];
+    for (const c of candidates) {
+      try {
+        if (MediaRecorder.isTypeSupported(c)) return c;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function loadImage(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+})();
 </script>
 </body>
 </html>
