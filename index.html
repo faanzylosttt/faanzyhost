@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML → MP4 & Audio Transcriber</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<!-- Transformers.js untuk transkripsi audio -->
 <script type="module">
   import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0';
   window.__transformers = { pipeline, env };
@@ -125,7 +124,6 @@
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(16,185,129,.4);
   }
-  /* Transcript area */
   .transcript-box {
     margin-top: 16px; padding: 16px;
     background: #f8fafc; border-radius: 12px;
@@ -159,13 +157,12 @@
     (lirik/voice note) menjadi teks akurat. Semua diproses 100% di browser Anda.
   </p>
 
-  <!-- TABS -->
   <div class="tabs">
     <button class="tab active" data-tab="video">🎬 HTML → Video</button>
     <button class="tab" data-tab="audio">🎤 Transkrip Audio</button>
   </div>
 
-  <!-- ========== PANEL 1: HTML TO VIDEO ========== -->
+  <!-- PANEL 1: HTML TO VIDEO -->
   <div class="panel active" id="panel-video">
     <label class="drop" id="dropHtml">
       <input type="file" id="fileHtml" accept=".html,.htm">
@@ -212,7 +209,7 @@
     </div>
   </div>
 
-  <!-- ========== PANEL 2: AUDIO TRANSCRIBER ========== -->
+  <!-- PANEL 2: AUDIO TRANSCRIBER -->
   <div class="panel" id="panel-audio">
     <label class="drop" id="dropAudio">
       <input type="file" id="fileAudio" accept="audio/*,video/mp4,video/webm">
@@ -225,15 +222,15 @@
       <div class="field">
         <label>Model Whisper</label>
         <select id="whisperModel">
-          <option value="Xenova/whisper-tiny">Tiny (cepat, ~39MB)</option>
-          <option value="Xenova/whisper-base" selected>Base (seimbang, ~77MB)</option>
+          <option value="Xenova/whisper-tiny" selected>Tiny (cepat, ~39MB)</option>
+          <option value="Xenova/whisper-base">Base (seimbang, ~77MB)</option>
           <option value="Xenova/whisper-small">Small (akurat, ~250MB)</option>
         </select>
       </div>
       <div class="field">
         <label>Bahasa Audio</label>
         <select id="language">
-          <option value="indonesian">Indonesia</option>
+          <option value="indonesian" selected>Indonesia</option>
           <option value="english">English</option>
           <option value="auto">Auto-detect</option>
         </select>
@@ -270,9 +267,7 @@
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-  /* ============================================================
-     TAB SWITCHING
-  ============================================================ */
+  /* ============ TAB SWITCHING ============ */
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -282,9 +277,7 @@
     });
   });
 
-  /* ============================================================
-     BAGIAN 1: HTML → VIDEO (sama seperti sebelumnya)
-  ============================================================ */
+  /* ============ BAGIAN 1: HTML → VIDEO ============ */
   let loadedHTML = null;
   let loadedName = '';
   let cancelVideoFlag = false;
@@ -553,9 +546,7 @@
     });
   }
 
-  /* ============================================================
-     BAGIAN 2: AUDIO → TEKS (Whisper via Transformers.js)
-  ============================================================ */
+  /* ============ BAGIAN 2: AUDIO → TEKS (FIXED) ============ */
   let audioFile = null;
   let audioName = '';
   let cancelAudioFlag = false;
@@ -607,22 +598,22 @@
   async function convertAudio() {
     if (!audioFile) return;
 
-    // Pastikan Transformers.js sudah dimuat
     const TF = window.__transformers;
     if (!TF) {
       setStatusAudio('⏳ Memuat library Transformers.js...');
       await sleep(1500);
       if (!window.__transformers) {
-        setStatusAudio('❌ Library Transformers.js gagal dimuat. Periksa koneksi internet.', 'error');
+        setStatusAudio('❌ Library gagal dimuat. Periksa koneksi internet.', 'error');
         return;
       }
     }
 
     const { pipeline, env } = window.__transformers;
 
-    // Konfigurasi: izinkan model diunduh dari Hugging Face
+    // ✅ PERBAIKAN: nonaktifkan cache browser (hindari bug "Aborted()")
+    env.useBrowserCache = false;
     env.allowLocalModels = false;
-    env.useBrowserCache = true;
+    env.allowRemoteModels = true;
 
     const modelId = $('whisperModel').value;
     const langValue = $('language').value;
@@ -636,14 +627,17 @@
     setStatusAudio('⏳ Memuat model Whisper (pertama kali mungkin agak lama)...');
 
     try {
-      // 1. Muat pipeline (cache di memori agar transkrip berikutnya cepat)
       if (!transcriberCache || transcriberCache._modelId !== modelId) {
+        // ✅ PERBAIKAN: paksa WASM (bukan WebGPU) + dtype aman
         const transcriber = await pipeline(
           'automatic-speech-recognition',
           modelId,
           {
-            dtype: 'q8', // 8-bit quantized → lebih kecil & cepat
-            device: 'webgpu', // fallback otomatis ke WASM jika WebGPU tidak tersedia
+            device: 'wasm',
+            dtype: {
+              encoder_model: 'fp32',
+              decoder_model_merged: 'q4'
+            },
             progress_callback: (data) => {
               if (data.status === 'progress' && data.progress != null) {
                 const pct = Math.min(60, data.progress * 0.6);
@@ -661,34 +655,25 @@
 
       const transcriber = transcriberCache;
 
-      // 2. Siapkan URL audio dari File
       setStatusAudio('🎧 Mendekode audio...');
       const audioUrl = URL.createObjectURL(audioFile);
 
-      // 3. Opsi transkripsi
       const options = {
-        chunk_length_s: 30,   // Whisper native window; audio panjang dipecah otomatis
-        stride_length_s: 5,   // overlap agar kata di batas tidak hilang
+        chunk_length_s: 30,
+        stride_length_s: 5,
         return_timestamps: true,
-        task: mode,           // 'transcribe' atau 'translate'
+        task: mode
       };
-
-      // Language: hanya set jika bukan 'auto'
-      if (langValue !== 'auto') {
-        options.language = langValue;
-      }
+      if (langValue !== 'auto') options.language = langValue;
 
       setStatusAudio('🧠 Mentranskrip audio... (proses ini bisa beberapa detik)');
       setProgressAudio(70);
 
-      // 4. Jalankan transkripsi
       const result = await transcriber(audioUrl, options);
-
       URL.revokeObjectURL(audioUrl);
 
       if (cancelAudioFlag) throw new Error('Dibatalkan');
 
-      // 5. Tampilkan hasil
       const fullText = (result.text || '').trim();
       if (!fullText) throw new Error('Tidak ada teks yang terdeteksi dari audio');
 
@@ -699,8 +684,6 @@
         `✅ Transkrip selesai! ${fullText.split(/\s+/).length} kata terdeteksi.`,
         'success'
       );
-
-      // Simpan ke window untuk tombol copy
       window.__currentTranscript = fullText;
 
     } catch (err) {
@@ -716,7 +699,6 @@
     }
   }
 
-  // Tombol salin teks
   $('copyBtn').addEventListener('click', async () => {
     const text = window.__currentTranscript || $('transcriptText').textContent;
     try {
