@@ -565,4 +565,172 @@
   const fileAudio = $('fileAudio');
 
   ['dragenter', 'dragover'].forEach(ev =>
-    dropAudio.addEventListener(ev, e => { e.preventDefault(); dropAudio.classList.add('drag')
+    dropAudio.addEventListener(ev, e => { e.preventDefault(); dropAudio.classList.add('drag'); })
+  );
+  ['dragleave', 'drop'].forEach(ev =>
+    dropAudio.addEventListener(ev, e => { e.preventDefault(); dropAudio.classList.remove('drag'); })
+  );
+  dropAudio.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if (f) handleAudioFile(f);
+  });
+  fileAudio.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) handleAudioFile(f);
+  });
+
+  function handleAudioFile(file) {
+    if (!file.type.startsWith('audio/') && !file.type.startsWith('video/')) {
+      setStatusAudio('❌ File harus berupa audio atau video.', 'error');
+      return;
+    }
+    audioFile = file;
+    audioName = file.name.replace(/\.[^.]+$/, '');
+    setStatusAudio(`✅ File siap: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`, 'success');
+    $('convertAudio').disabled = false;
+    $('transcriptResult').style.display = 'none';
+    setProgressAudio(0);
+  }
+
+  function setStatusAudio(msg, type = '') {
+    const el = $('statusAudio');
+    el.textContent = msg;
+    el.className = 'status' + (type ? ' ' + type : '');
+  }
+  function setProgressAudio(pct) {
+    $('barAudio').style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+
+  $('convertAudio').addEventListener('click', convertAudio);
+  $('cancelAudio').addEventListener('click', () => { cancelAudioFlag = true; });
+
+  async function convertAudio() {
+    if (!audioFile) return;
+
+    // Pastikan Transformers.js sudah dimuat
+    const TF = window.__transformers;
+    if (!TF) {
+      setStatusAudio('⏳ Memuat library Transformers.js...');
+      await sleep(1500);
+      if (!window.__transformers) {
+        setStatusAudio('❌ Library Transformers.js gagal dimuat. Periksa koneksi internet.', 'error');
+        return;
+      }
+    }
+
+    const { pipeline, env } = window.__transformers;
+
+    // Konfigurasi: izinkan model diunduh dari Hugging Face
+    env.allowLocalModels = false;
+    env.useBrowserCache = true;
+
+    const modelId = $('whisperModel').value;
+    const langValue = $('language').value;
+    const mode = $('mode').value;
+
+    cancelAudioFlag = false;
+    $('convertAudio').disabled = true;
+    $('cancelAudio').style.display = 'inline-block';
+    $('transcriptResult').style.display = 'none';
+    setProgressAudio(0);
+    setStatusAudio('⏳ Memuat model Whisper (pertama kali mungkin agak lama)...');
+
+    try {
+      // 1. Muat pipeline (cache di memori agar transkrip berikutnya cepat)
+      if (!transcriberCache || transcriberCache._modelId !== modelId) {
+        const transcriber = await pipeline(
+          'automatic-speech-recognition',
+          modelId,
+          {
+            dtype: 'q8', // 8-bit quantized → lebih kecil & cepat
+            device: 'webgpu', // fallback otomatis ke WASM jika WebGPU tidak tersedia
+            progress_callback: (data) => {
+              if (data.status === 'progress' && data.progress != null) {
+                const pct = Math.min(60, data.progress * 0.6);
+                setProgressAudio(pct);
+                setStatusAudio(`📥 Mengunduh model... ${Math.round(data.progress)}%`);
+              }
+            }
+          }
+        );
+        transcriber._modelId = modelId;
+        transcriberCache = transcriber;
+      }
+
+      if (cancelAudioFlag) throw new Error('Dibatalkan');
+
+      const transcriber = transcriberCache;
+
+      // 2. Siapkan URL audio dari File
+      setStatusAudio('🎧 Mendekode audio...');
+      const audioUrl = URL.createObjectURL(audioFile);
+
+      // 3. Opsi transkripsi
+      const options = {
+        chunk_length_s: 30,   // Whisper native window; audio panjang dipecah otomatis
+        stride_length_s: 5,   // overlap agar kata di batas tidak hilang
+        return_timestamps: true,
+        task: mode,           // 'transcribe' atau 'translate'
+      };
+
+      // Language: hanya set jika bukan 'auto'
+      if (langValue !== 'auto') {
+        options.language = langValue;
+      }
+
+      setStatusAudio('🧠 Mentranskrip audio... (proses ini bisa beberapa detik)');
+      setProgressAudio(70);
+
+      // 4. Jalankan transkripsi
+      const result = await transcriber(audioUrl, options);
+
+      URL.revokeObjectURL(audioUrl);
+
+      if (cancelAudioFlag) throw new Error('Dibatalkan');
+
+      // 5. Tampilkan hasil
+      const fullText = (result.text || '').trim();
+      if (!fullText) throw new Error('Tidak ada teks yang terdeteksi dari audio');
+
+      $('transcriptText').textContent = fullText;
+      $('transcriptResult').style.display = 'block';
+      setProgressAudio(100);
+      setStatusAudio(
+        `✅ Transkrip selesai! ${fullText.split(/\s+/).length} kata terdeteksi.`,
+        'success'
+      );
+
+      // Simpan ke window untuk tombol copy
+      window.__currentTranscript = fullText;
+
+    } catch (err) {
+      console.error(err);
+      if (err.message === 'Dibatalkan') {
+        setStatusAudio('⚠️ Transkripsi dibatalkan.');
+      } else {
+        setStatusAudio('❌ Gagal: ' + err.message, 'error');
+      }
+    } finally {
+      $('convertAudio').disabled = false;
+      $('cancelAudio').style.display = 'none';
+    }
+  }
+
+  // Tombol salin teks
+  $('copyBtn').addEventListener('click', async () => {
+    const text = window.__currentTranscript || $('transcriptText').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      const btn = $('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = '✅ Tersalin!';
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    } catch (e) {
+      setStatusAudio('❌ Gagal menyalin. Salin manual dari kotak teks.', 'error');
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
