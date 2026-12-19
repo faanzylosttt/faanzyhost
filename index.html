@@ -33,6 +33,32 @@ body.drawer-open{overflow:hidden}
 .app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;
   display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
 
+/* PERMISSION BANNER */
+.perm-banner{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#1c1917;padding:12px 16px;display:none;
+  align-items:center;gap:10px;font-size:13px;font-weight:700;
+  cursor:pointer;border-bottom:2px solid #92400e;
+  box-shadow:0 4px 12px rgba(245,158,11,.35);
+  animation:slideDown .4s ease;
+}
+.perm-banner.show{display:flex}
+.perm-banner .icon{font-size:20px;flex-shrink:0}
+.perm-banner .text{flex:1;line-height:1.35}
+.perm-banner .text small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
+.perm-banner .cta{
+  background:#1c1917;color:#f59e0b;padding:7px 12px;
+  border-radius:8px;font-size:12px;font-weight:800;
+  border:none;cursor:pointer;white-space:nowrap;
+}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.perm-banner.granted{
+  background:linear-gradient(135deg,#10b981,#059669);color:#fff;
+  border-bottom-color:#065f46;
+}
+.perm-banner.granted .cta{background:#fff;color:#059669}
+
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
   padding:12px 16px;background:var(--bg);border-bottom:1px solid transparent;
   transition:border-color .2s}
@@ -80,8 +106,8 @@ body.light .progress-card{
 .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green2),var(--green));
   border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .progress-footer{display:flex;justify-content:space-between;margin-top:8px;align-items:center}
-.trend{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;display:inline-flex;
-  align-items:center;gap:3px}
+.trend{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;
+  display:inline-flex;align-items:center;gap:3px}
 .trend.up{background:rgba(16,185,129,.15);color:var(--green)}
 .trend.down{background:rgba(239,68,68,.15);color:var(--red)}
 .trend.flat{background:var(--surface2);color:var(--muted)}
@@ -229,7 +255,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .cal-day.frozen{background:rgba(59,130,246,.3);color:var(--blue)}
 .cal-day.empty-cal{background:transparent}
 
-/* HEATMAP */
 .heatmap{display:flex;flex-direction:column;gap:8px;overflow-x:auto}
 .heatmap-inner{display:flex;gap:3px;min-width:max-content;padding:4px 0}
 .heatmap-months{display:flex;gap:3px;margin-left:28px}
@@ -251,7 +276,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
   font-size:10px;color:var(--muted);justify-content:flex-end;margin-top:6px}
 .heatmap-legend span{padding:2px 6px;border-radius:5px}
 
-/* DRAWER */
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);
   z-index:85;opacity:0;pointer-events:none;transition:opacity .3s;
   backdrop-filter:blur(2px)}
@@ -310,6 +334,16 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 </head>
 <body>
 
+<!-- BANNER IZIN NOTIFIKASI -->
+<div class="perm-banner" id="permBanner">
+  <span class="icon">🔔</span>
+  <div class="text">
+    Izinkan notifikasi agar pengingat muncul di HP
+    <small>Tap di sini untuk mengizinkan</small>
+  </div>
+  <button class="cta" id="permCta">Izinkan</button>
+</div>
+
 <div class="app">
   <header class="topbar" id="topbar">
     <button class="icon-btn" id="menuBtn">☰</button>
@@ -318,7 +352,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
   </header>
 
   <main class="content">
-    <!-- BERANDA -->
     <section class="page active" data-page="home">
       <div class="card progress-card">
         <div class="date-line"><span id="todayLabel">—</span></div>
@@ -369,7 +402,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
       </div>
     </section>
 
-    <!-- RIWAYAT -->
     <section class="page" data-page="riwayat">
       <div class="card">
         <h2>📜 Riwayat Transaksi</h2>
@@ -382,30 +414,25 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
       </div>
     </section>
 
-    <!-- STATISTIK -->
     <section class="page" data-page="statistik">
       <div class="card">
         <h2>📊 7 Hari Terakhir</h2>
         <div class="chart" id="chart"></div>
       </div>
-
       <div class="card">
         <h2>🎯 Estimasi Target</h2>
         <div class="eta-box" id="eta">—</div>
       </div>
-
       <div class="card">
         <h2>📈 Statistik Bulanan</h2>
         <div class="monthly-grid" id="monthlyGrid"></div>
       </div>
-
       <div class="card">
         <h2>🏅 Achievement</h2>
         <div class="ach-grid" id="achievements"></div>
       </div>
     </section>
 
-    <!-- KALENDER -->
     <section class="page" data-page="kalender">
       <div class="card">
         <div class="card-head">
@@ -418,7 +445,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
         </div>
         <div id="calendar"></div>
       </div>
-
       <div class="card">
         <h2>🔥 Heatmap Tahun Ini</h2>
         <div class="heatmap" id="heatmap"></div>
@@ -432,7 +458,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
       </div>
     </section>
 
-    <!-- PENGATURAN -->
     <section class="page" data-page="pengaturan">
       <div class="card">
         <h2>⚙️ Pengaturan Utama</h2>
@@ -463,9 +488,12 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 
       <div class="card">
         <h2>🔔 Notifikasi</h2>
-        <button class="btn ghost" id="notifBtn">Aktifkan Notifikasi Browser</button>
+        <div id="notifStatus" class="small" style="margin-bottom:10px">Memeriksa status...</div>
+        <button class="btn" id="notifBtn">Aktifkan Notifikasi HP</button>
+        <button class="btn ghost" id="testNotifBtn">🧪 Tes Notifikasi Sekarang</button>
         <p class="small" style="margin-top:10px">
-          Pengingat muncul tiap 5 menit mulai jam pertama yang kamu atur.
+          <strong>Penting:</strong> Biarkan tab ini terbuka (boleh di background) agar pengingat tetap muncul. 
+          Jangan tutup tab atau matikan browser.
         </p>
       </div>
 
@@ -511,7 +539,7 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
     <div class="nav-group">LAINNYA</div>
     <a class="nav-item" data-target="pengaturan"><span class="nav-icon">⚙️</span><span>Pengaturan</span></a>
   </nav>
-  <div class="drawer-footer">Tabungan Harian Pro v3</div>
+  <div class="drawer-footer">Tabungan Harian Pro v4</div>
 </aside>
 
 <div class="toast" id="toast">
@@ -525,9 +553,6 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
    STATE & MIGRASI
    ========================================================= */
 const KEY = 'tabungan_harian_v3';
-const OLD_V2 = 'tabungan_harian_v2';
-const OLD_V1 = 'tabungan_harian_v1';
-
 const DEFAULT = {
   transactions: [],
   target:1000000, harian:10000,
@@ -539,37 +564,19 @@ const DEFAULT = {
   achievements:[], milestones:{},
   freezes:[],
   lastMotivationDate:'', _motivationIdx:0,
-  currentPage:'home'
+  currentPage:'home',
+  permissionAsked: false
 };
 
 let state = loadState();
-
 function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
 
 function loadState(){
   try{
-    let raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY);
     if(raw){
       const d = JSON.parse(raw);
       return {...DEFAULT, ...d, transactions:d.transactions||[]};
-    }
-    const old = localStorage.getItem(OLD_V2) || localStorage.getItem(OLD_V1);
-    if(old){
-      const d = JSON.parse(old);
-      const txs = [];
-      if(d.records){
-        for(const [date, val] of Object.entries(d.records)){
-          if(typeof val === 'number'){
-            txs.push({id:uid(), date, amount:val, note:'', tag:'harian', type:'coret'});
-          } else if(val && typeof val === 'object'){
-            txs.push({id:uid(), date, amount:val.amount||0, note:val.note||'', tag:val.tag||'harian', type:val.type||'coret'});
-          }
-        }
-      }
-      const mig = {...DEFAULT, ...d, transactions:txs};
-      delete mig.records;
-      localStorage.setItem(KEY, JSON.stringify(mig));
-      return mig;
     }
     return {...DEFAULT};
   }catch(e){ return {...DEFAULT}; }
@@ -577,7 +584,7 @@ function loadState(){
 function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 /* =========================================================
-   HELPERS
+   HELPER
    ========================================================= */
 const pad = n => String(n).padStart(2,'0');
 const dayKey = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -594,7 +601,7 @@ function hariSingkat(key){
 }
 
 /* =========================================================
-   PERHITUNGAN DARI TRANSACTIONS
+   PERHITUNGAN
    ========================================================= */
 function getTotal(){
   return state.transactions.reduce((s,t)=> {
@@ -640,7 +647,6 @@ function getRekor(){
 }
 function getTotalHari(){ return getCoretDays().size; }
 
-/* TREND */
 function getTrend(){
   const now = new Date();
   let thisWeek = 0, lastWeek = 0;
@@ -662,7 +668,6 @@ function getTrend(){
   return {pct: Math.abs(pct), dir: pct > 5 ? 'up' : pct < -5 ? 'down' : 'flat'};
 }
 
-/* FREEZE */
 function canFreeze(){
   const today = dayKey();
   if(state.freezes.includes(today)) return false;
@@ -701,8 +706,6 @@ function checkAchievements(){
   }
   return baru;
 }
-
-/* MILESTONE */
 function checkMilestones(){
   const total = getTotal(), target = state.target;
   if(target<=0) return [];
@@ -727,11 +730,8 @@ const MOTIVASI = [
   {t:"Disiplin adalah jembatan antara tujuan dan pencapaian.",a:"Jim Rohn"},
   {t:"Uang yang kamu tabung adalah kebebasan yang kamu bangun.",a:"Anonim"},
   {t:"Konsisten lebih penting daripada besar sekali.",a:"Anonim"},
-  {t:"Setiap rupiah yang disisihkan hari ini adalah masa depan yang lebih tenang.",a:"Anonim"},
-  {t:"Jangan tunggu punya banyak untuk mulai menabung.",a:"Anonim"},
   {t:"Menabung bukan soal berapa besar, tapi seberapa rutin.",a:"Anonim"},
-  {t:"Yang menghabiskan uang adalah kebiasaan, yang membangun kekayaan juga kebiasaan.",a:"Anonim"},
-  {t:"Rezeki tidak akan habis karena disedekahkan, dan tidak akan berkurang karena ditabung.",a:"Anonim"}
+  {t:"Setiap rupiah yang disisihkan hari ini adalah masa depan yang lebih tenang.",a:"Anonim"}
 ];
 function updateMotivation(){
   const today = dayKey();
@@ -767,9 +767,6 @@ function confetti(){
   setTimeout(()=>layer.remove(), 4500);
 }
 
-/* =========================================================
-   HAPTIC
-   ========================================================= */
 function haptic(ms=15){
   if(state.haptic && navigator.vibrate) navigator.vibrate(ms);
 }
@@ -788,7 +785,257 @@ function applyTheme(){
 systemTheme.addEventListener('change', ()=>{ if(state.theme==='auto') applyTheme(); });
 
 /* =========================================================
-   RENDER
+   =========================================================
+   🔔 NOTIFIKASI HP — AUTO GRANT + WAKE LOCK
+   =========================================================
+   ========================================================= */
+
+const NOTIF_ICON = 'data:image/svg+xml;base64,' + btoa(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+  '<rect width="192" height="192" rx="40" fill="#10b981"/>' +
+  '<text x="96" y="135" text-anchor="middle" font-size="105" font-weight="bold" fill="#fff" font-family="sans-serif">Rp</text>' +
+  '</svg>'
+);
+
+// Cek status notifikasi
+function updatePermBanner(){
+  const banner = document.getElementById('permBanner');
+  const cta = document.getElementById('permCta');
+  const statusEl = document.getElementById('notifStatus');
+
+  if(!('Notification' in window)){
+    banner.classList.remove('show');
+    if(statusEl) statusEl.innerHTML = '❌ Browser ini tidak mendukung notifikasi HP. Gunakan Chrome Android / Safari iOS.';
+    return;
+  }
+  const p = Notification.permission;
+  if(p === 'granted'){
+    banner.classList.remove('show');
+    if(statusEl) statusEl.innerHTML = '✅ Notifikasi HP <strong>AKTIF</strong> — notif akan muncul di notification shade meskipun tab di background.';
+  } else if(p === 'denied'){
+    banner.classList.remove('show');
+    if(statusEl) statusEl.innerHTML = '⚠️ Notifikasi <strong>DIBLOKIR</strong>. Buka pengaturan browser → situs ini → izinkan notifikasi. Setelah itu refresh halaman.';
+  } else {
+    banner.classList.add('show');
+    if(statusEl) statusEl.innerHTML = '⏳ Notifikasi belum diizinkan. Ketuk banner kuning di atas atau tap di mana saja untuk mengizinkan.';
+  }
+}
+
+// Minta izin notifikasi (dipanggil otomatis saat user gesture)
+async function requestNotifPermission(){
+  if(!('Notification' in window)) return false;
+  if(Notification.permission === 'granted') return true;
+  if(Notification.permission === 'denied') return false;
+
+  try{
+    const result = await Notification.requestPermission();
+    state.permissionAsked = true;
+    saveState();
+    updatePermBanner();
+
+    if(result === 'granted'){
+      // Tes notif selamat datang
+      try{
+        new Notification('✅ Notifikasi Aktif!', {
+          body: 'Pengingat tabungan akan muncul di HP kamu tiap 5 menit setelah jam yang ditentukan, selama belum coret.',
+          icon: NOTIF_ICON,
+          badge: NOTIF_ICON,
+          tag: 'tabungan-welcome',
+          renotify: false
+        });
+      }catch(e){}
+      return true;
+    }
+    return false;
+  }catch(e){
+    return false;
+  }
+}
+
+// AUTO REQUEST: setiap tap/klik di mana saja → minta izin
+// Ini memanfaatkan user gesture requirement browser
+function setupAutoRequest(){
+  const handler = async (e)=>{
+    // Jangan minta kalau sudah granted atau denied
+    if(Notification.permission !== 'default') return;
+    // Jangan minta kalau sudah pernah ditanya (biar tidak spam)
+    if(state.permissionAsked) return;
+
+    // Jangan minta kalau user klik tombol khusus notif (sudah ditangani)
+    if(e.target.closest('#notifBtn')) return;
+
+    await requestNotifPermission();
+  };
+
+  // Pakai pointerdown untuk respons cepat
+  document.addEventListener('pointerdown', handler, {passive: true});
+}
+
+// Banner klik
+document.getElementById('permBanner').addEventListener('click', ()=>{
+  requestNotifPermission();
+});
+document.getElementById('permCta').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  requestNotifPermission();
+});
+
+// Tombol manual
+document.getElementById('notifBtn').addEventListener('click', async ()=>{
+  const ok = await requestNotifPermission();
+  if(ok){
+    toast('Notifikasi HP aktif 🔔', 'Notif akan muncul di notification shade HP.');
+    hideToastAfter(3000);
+  } else if(Notification.permission === 'denied'){
+    alert('Notifikasi diblokir. Buka pengaturan browser → situs ini → izinkan notifikasi, lalu refresh halaman.');
+  }
+});
+
+// Tes notif
+document.getElementById('testNotifBtn').addEventListener('click', ()=>{
+  if(Notification.permission !== 'granted'){
+    alert('Izin notifikasi belum diberikan. Tap banner kuning atau tombol "Aktifkan Notifikasi HP" dulu.');
+    return;
+  }
+  kirimNotif('🧪 Tes Notifikasi', 'Kalau kamu melihat notifikasi ini di notification shade HP, berarti sudah benar!');
+});
+
+/* KIRIM NOTIFIKASI HP ASLI */
+function kirimNotif(judul, isi){
+  let ok = false;
+
+  // 1) Notification API — MUNCUL DI NOTIFIKASI SHADE HP
+  if('Notification' in window && Notification.permission === 'granted'){
+    try{
+      const opts = {
+        body: isi,
+        icon: NOTIF_ICON,
+        badge: NOTIF_ICON,
+        tag: 'tabungan-harian',   // mengganti notif lama, tidak menumpuk
+        renotify: true,           // bunyi/vibrate lagi saat mengganti
+        requireInteraction: true, // tetap terlihat sampai user dismiss
+        silent: false,
+        dir: 'auto',
+        lang: 'id'
+      };
+      // vibrate hanya didukung di beberapa browser
+      if(state.haptic) opts.vibrate = [200, 100, 200];
+
+      const n = new Notification(judul, opts);
+      n.onclick = ()=>{
+        window.focus();
+        n.close();
+      };
+      n.onshow = ()=>{
+        // auto close setelah 30 detik biar tidak menumpuk
+        setTimeout(()=>{ try{ n.close(); }catch(e){} }, 30000);
+      };
+      ok = true;
+    }catch(e){
+      console.warn('Notification API gagal:', e);
+    }
+  }
+
+  // 2) Toast di halaman — cadangan
+  toast(judul, isi, true);
+
+  // 3) Bunyi
+  beep();
+
+  // 4) Vibrate fallback
+  if(state.haptic && navigator.vibrate && !ok){
+    try{ navigator.vibrate([200, 100, 200]); }catch(e){}
+  }
+
+  return ok;
+}
+
+/* WAKE LOCK: cegah HP tidur selama tab terbuka */
+let wakeLock = null;
+async function requestWakeLock(){
+  if(!('wakeLock' in navigator)) return;
+  try{
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', ()=>{
+      // otomatis re-acquire saat tab kembali aktif
+    });
+  }catch(e){
+    console.warn('Wake lock gagal:', e);
+  }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible' && wakeLock === null){
+    requestWakeLock();
+  }
+});
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+const toastEl = document.getElementById('toast');
+const toastTitle = document.getElementById('toastTitle');
+const toastBody = document.getElementById('toastBody');
+let toastTimer = null;
+
+function toast(title, body, persistent=false){
+  clearTimeout(toastTimer);
+  toastTitle.textContent = title;
+  toastBody.textContent = body;
+  toastEl.classList.add('show');
+  if(!persistent) hideToastAfter(6000);
+}
+function hideToast(){ toastEl.classList.remove('show'); }
+function hideToastAfter(ms){ clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms); }
+document.getElementById('toastClose').addEventListener('click', hideToast);
+
+function beep(){
+  if(!state.sound) return;
+  try{
+    const Ctx = window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    const ctx = new Ctx();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type='sine'; o.frequency.value=880;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.55);
+    o.start(); o.stop(ctx.currentTime+0.6);
+    setTimeout(()=>ctx.close(),900);
+  }catch(e){}
+}
+
+/* =========================================================
+   PENGINGAT: cek tiap 20 detik
+   ========================================================= */
+const INTERVAL_NOTIF = 5*60*1000;
+function cekPengingat(){
+  const now = new Date();
+  const today = dayKey(now);
+  const sudahCoret = state.transactions.some(t=>t.date===today && t.type==='coret');
+  if(sudahCoret) return;
+  if(state.freezes.includes(today)) return;
+
+  const jamList = [state.jam];
+  if(state.jam2 && state.jam2>0) jamList.push(state.jam2);
+  const jamAwal = Math.min(...jamList);
+  if(now.getHours() < jamAwal) return;
+
+  const last = Number(state.lastNotif)||0;
+  if(now.getTime()-last < INTERVAL_NOTIF) return;
+
+  state.lastNotif = now.getTime();
+  saveState();
+
+  // Kirim notifikasi HP
+  kirimNotif(
+    '⏰ Belum coret hari ini!',
+    `Setoran ${rupiah(state.harian)} belum dicatat. Buka aplikasi & klik "Coret Hari Ini". Pengingat akan muncul lagi 5 menit kemudian bila masih belum dicoret.`
+  );
+}
+
+/* =========================================================
+   RENDER UTAMA
    ========================================================= */
 function render(){
   const today = dayKey();
@@ -806,7 +1053,6 @@ function render(){
   document.getElementById('persen').textContent = persen.toFixed(1)+'%';
   document.getElementById('sisa').textContent = target>0 ? 'Sisa '+rupiah(sisa) : '—';
 
-  // Trend
   const tr = getTrend();
   const trEl = document.getElementById('trendBadge');
   trEl.className = 'trend '+tr.dir;
@@ -814,7 +1060,6 @@ function render(){
                    : tr.dir==='down' ? '↓'+tr.pct.toFixed(0)+'%'
                    : '—';
 
-  // Tombol coret
   const btn = document.getElementById('coretBtn');
   const coretToday = state.transactions.filter(t=>t.date===today && t.type==='coret');
   const sudah = coretToday.length > 0;
@@ -827,13 +1072,11 @@ function render(){
     btn.textContent = `✅ Coret Hari Ini (${rupiah(state.harian)})`;
   }
 
-  // Stats
   document.getElementById('streak').textContent = getStreak();
   document.getElementById('bestStreak').textContent = getRekor();
   document.getElementById('totalHari').textContent = getTotalHari();
   document.getElementById('drawerSub').textContent = `${rupiah(total)} • ${getStreak()}🔥`;
 
-  // Freeze button
   const freezeBtn = document.getElementById('freezeBtn');
   const isFrozenToday = state.freezes.includes(today);
   if(isFrozenToday){
@@ -859,11 +1102,9 @@ function render(){
   renderEta();
   renderHeatmap();
   applyTheme();
+  updatePermBanner();
 }
 
-/* =========================================================
-   PRESET RENDER
-   ========================================================= */
 function renderPresets(){
   const wrap = document.getElementById('presets');
   const presets = (state.presets && state.presets.length) ? state.presets : [5000,10000,20000,50000,100000];
@@ -881,15 +1122,16 @@ document.getElementById('presets').addEventListener('click', e=>{
 });
 
 /* =========================================================
-   TRANSAKSI ACTIONS
+   TRANSAKSI
    ========================================================= */
 function addCoret(amount, opts={}){
   const today = dayKey();
   const note = opts.note ?? document.getElementById('noteInput').value.trim();
   const tag  = opts.tag  ?? document.getElementById('tagSelect').value;
-  const tx = {id:uid(), date:today, amount:Number(amount)||0,
-              note:note||'', tag:tag||'harian', type:'coret'};
-  state.transactions.push(tx);
+  state.transactions.push({
+    id:uid(), date:today, amount:Number(amount)||0,
+    note:note||'', tag:tag||'harian', type:'coret'
+  });
   const baruAch = checkAchievements();
   const baruMile = checkMilestones();
   saveState();
@@ -914,7 +1156,6 @@ function showCelebration(achs, miles){
   haptic(80);
 }
 
-/* CORE BUTTON */
 document.getElementById('coretBtn').addEventListener('click', ()=>{
   const today = dayKey();
   const coretToday = state.transactions.filter(t=>t.date===today && t.type==='coret');
@@ -931,7 +1172,6 @@ document.getElementById('coretBtn').addEventListener('click', ()=>{
   addCoret(nominal);
 });
 
-/* TOPUP */
 document.getElementById('topupBtn').addEventListener('click', ()=>{
   const input = prompt('Tambah saldo (Rp):', state.harian);
   if(input===null) return;
@@ -954,7 +1194,6 @@ document.getElementById('topupBtn').addEventListener('click', ()=>{
   }
 });
 
-/* EDIT NOMINAL HARI INI */
 document.getElementById('editBtn').addEventListener('click', ()=>{
   const today = dayKey();
   const coretToday = state.transactions.filter(t=>t.date===today && t.type==='coret');
@@ -963,7 +1202,6 @@ document.getElementById('editBtn').addEventListener('click', ()=>{
   if(input===null) return;
   const val = parseRupiah(input);
   if(val<=0){ alert('Nominal harus lebih dari 0.'); return; }
-  // hapus coret hari ini, tambah baru
   state.transactions = state.transactions.filter(t=> !(t.date===today && t.type==='coret'));
   state.transactions.push({
     id:uid(), date:today, amount:val,
@@ -975,7 +1213,6 @@ document.getElementById('editBtn').addEventListener('click', ()=>{
   hideToastAfter(2000);
 });
 
-/* FREEZE */
 document.getElementById('freezeBtn').addEventListener('click', ()=>{
   const today = dayKey();
   if(state.freezes.includes(today)){
@@ -987,7 +1224,6 @@ document.getElementById('freezeBtn').addEventListener('click', ()=>{
   }
   if(!canFreeze()){ alert('Freeze sudah dipakai dalam 7 hari terakhir.'); return; }
   state.freezes.push(today);
-  state.achievements.push('freeze'); // check via achievement anyway
   checkAchievements();
   saveState();
   haptic();
@@ -996,7 +1232,6 @@ document.getElementById('freezeBtn').addEventListener('click', ()=>{
   hideToastAfter(2500);
 });
 
-/* SHARE */
 document.getElementById('shareBtn').addEventListener('click', async ()=>{
   const total = getTotal();
   const target = Number(state.target)||0;
@@ -1015,7 +1250,7 @@ document.getElementById('shareBtn').addEventListener('click', async ()=>{
 });
 
 /* =========================================================
-   ACHIEVEMENTS RENDER
+   ACHIEVEMENTS, KALENDER, HEATMAP, DLL (sama seperti v3)
    ========================================================= */
 function renderAchievements(){
   document.getElementById('achievements').innerHTML = ACHS.map(a=>{
@@ -1027,9 +1262,6 @@ function renderAchievements(){
   }).join('');
 }
 
-/* =========================================================
-   KALENDER BULANAN
-   ========================================================= */
 let calViewMonth = new Date();
 function renderCalendar(){
   const y = calViewMonth.getFullYear(), m = calViewMonth.getMonth();
@@ -1065,29 +1297,19 @@ document.getElementById('calNext').addEventListener('click',()=>{
   calViewMonth.setMonth(calViewMonth.getMonth()+1); renderCalendar();
 });
 
-/* =========================================================
-   HEATMAP TAHUNAN
-   ========================================================= */
 function renderHeatmap(){
   const year = new Date().getFullYear();
   const wrap = document.getElementById('heatmap');
-
-  // Hitung transaksi per hari untuk tahun ini
   const perDay = {};
   state.transactions.forEach(t=>{
     if(!t.date.startsWith(year+'-')) return;
     const amt = t.type==='minus' ? -t.amount : t.amount;
     perDay[t.date] = (perDay[t.date]||0) + amt;
   });
-
-  // Nilai max untuk scaling
   const values = Object.values(perDay).filter(v=>v>0);
   const maxVal = values.length ? Math.max(...values) : 1;
-
-  // Build grid: 12 columns (bulan) × 31 rows (hari)
   const monthLabels = ['J','F','M','A','M','J','J','A','S','O','N','D'];
   let monthsHtml = '<div class="heatmap-months">' + monthLabels.map(m=>`<div class="heatmap-month">${m}</div>`).join('') + '</div>';
-
   let cols = [];
   for(let m=0; m<12; m++){
     const daysInMonth = new Date(year, m+1, 0).getDate();
@@ -1117,19 +1339,9 @@ function renderHeatmap(){
   const daysLbl = '<div class="heatmap-days">' +
     [1,5,10,15,20,25,31].map(d=>`<div class="heatmap-day-lbl">${d}</div>`).join('') +
     '</div>';
-
-  wrap.innerHTML = `
-    ${monthsHtml}
-    <div class="heatmap-inner">
-      ${daysLbl}
-      <div class="heatmap-body">${cols.join('')}</div>
-    </div>
-  `;
+  wrap.innerHTML = `${monthsHtml}<div class="heatmap-inner">${daysLbl}<div class="heatmap-body">${cols.join('')}</div></div>`;
 }
 
-/* =========================================================
-   CHART 7 HARI
-   ========================================================= */
 function renderChart(){
   const days = [];
   for(let i=6;i>=0;i--){
@@ -1149,9 +1361,6 @@ function renderChart(){
   }).join('');
 }
 
-/* =========================================================
-   STATISTIK BULANAN
-   ========================================================= */
 function renderMonthlyStats(){
   const year = new Date().getFullYear();
   const perMonth = {};
@@ -1177,16 +1386,11 @@ function renderMonthlyStats(){
   }).join('');
 }
 
-/* =========================================================
-   RIWAYAT + RANGE FILTER
-   ========================================================= */
 function renderRiwayat(){
   const q = (document.getElementById('searchInput').value||'').toLowerCase().trim();
   const start = document.getElementById('rangeStart').value;
   const end = document.getElementById('rangeEnd').value;
-
   let filtered = [...state.transactions].sort((a,b)=>b.date.localeCompare(a.date));
-
   if(start) filtered = filtered.filter(t=>t.date >= start);
   if(end) filtered = filtered.filter(t=>t.date <= end);
   if(q){
@@ -1195,13 +1399,11 @@ function renderRiwayat(){
       return s.includes(q) || t.date.includes(q);
     });
   }
-
   const wrap = document.getElementById('riwayat');
   if(filtered.length === 0){
     wrap.innerHTML = `<div class="empty">${q||start||end ? 'Tidak ada hasil' : 'Belum ada transaksi. Mulai hari ini! 💪'}</div>`;
     return;
   }
-
   wrap.innerHTML = filtered.slice(0, 100).map(t=>{
     const isMinus = t.type === 'minus';
     const sign = isMinus ? '-' : '+';
@@ -1209,10 +1411,8 @@ function renderRiwayat(){
     if(t.type === 'topup') tagClass = 'topup';
     else if(t.type === 'minus') tagClass = 'minus';
     else if(t.tag === 'bonus' || t.tag === 'hadiah') tagClass = 'bonus';
-
     const noteHtml = t.note ? `<div class="note">${escapeHtml(t.note)}</div>` : '';
     const tagHtml = t.tag ? `<span class="tag ${tagClass}">${escapeHtml(t.tag)}</span>` : '';
-
     return `<div class="riwayat-item">
       <div class="info">
         <div class="tgl">${tanggalID(t.date)}</div>
@@ -1229,9 +1429,6 @@ document.getElementById('searchInput').addEventListener('input', renderRiwayat);
 document.getElementById('rangeStart').addEventListener('change', renderRiwayat);
 document.getElementById('rangeEnd').addEventListener('change', renderRiwayat);
 
-/* =========================================================
-   ETA TARGET
-   ========================================================= */
 function renderEta(){
   const total = getTotal();
   const target = Number(state.target)||0;
@@ -1264,10 +1461,8 @@ const PAGE_TITLES = {
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('drawerOverlay');
 const drawerNav = document.getElementById('drawerNav');
-
 function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
 function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
-
 document.getElementById('menuBtn').addEventListener('click', openDrawer);
 overlay.addEventListener('click', closeDrawer);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
@@ -1287,6 +1482,7 @@ function navigateTo(target){
   if(target==='kalender'){ calViewMonth = new Date(); renderCalendar(); renderHeatmap(); }
   if(target==='statistik'){ renderChart(); renderMonthlyStats(); }
   if(target==='riwayat'){ renderRiwayat(); }
+  if(target==='pengaturan'){ updatePermBanner(); }
   state.currentPage = target; saveState();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1294,9 +1490,6 @@ window.addEventListener('scroll', ()=>{
   document.getElementById('topbar').classList.toggle('scrolled', window.scrollY>4);
 });
 
-/* =========================================================
-   THEME BUTTON
-   ========================================================= */
 document.getElementById('themeBtn').addEventListener('click', ()=>{
   state.theme = state.theme==='light'?'dark':state.theme==='dark'?'auto':'light';
   saveState(); applyTheme();
@@ -1313,11 +1506,7 @@ const inpJam2 = document.getElementById('inpJam2');
 for(let h=0;h<24;h++){
   const o1 = document.createElement('option'); o1.value=h; o1.textContent=pad(h)+':00';
   inpJam.appendChild(o1);
-  const o2 = document.createElement('option'); o2.value=h; o2.textContent=pad(h)+':00';
-  inpJam2.appendChild(o2);
 }
-const oOff = document.createElement('option'); oOff.value='0'; oOff.textContent='(Nonaktif)';
-// Actually jam2=0 conflicts with midnight; use special option
 inpJam2.innerHTML = '<option value="">(Nonaktif)</option>';
 for(let h=0;h<24;h++){
   const o = document.createElement('option'); o.value=h; o.textContent=pad(h)+':00';
@@ -1358,9 +1547,7 @@ document.getElementById('saveBtn').addEventListener('click', ()=>{
   hideToastAfter(2000);
 });
 
-/* =========================================================
-   BACKUP
-   ========================================================= */
+/* BACKUP */
 document.getElementById('exportBtn').addEventListener('click', ()=>{
   const data = JSON.stringify(state,null,2);
   const blob = new Blob([data],{type:'application/json'});
@@ -1377,11 +1564,9 @@ document.getElementById('exportBtn').addEventListener('click', ()=>{
 document.getElementById('copyBtn').addEventListener('click', async ()=>{
   try{
     await navigator.clipboard.writeText(JSON.stringify(state));
-    toast('Tersalin 📋','Data tersalin ke clipboard. Tempel di notes/chat.');
+    toast('Tersalin 📋','Data tersalin ke clipboard.');
     hideToastAfter(2500);
-  }catch(e){
-    alert('Gagal menyalin. Gunakan Export JSON.');
-  }
+  }catch(e){ alert('Gagal menyalin. Gunakan Export JSON.'); }
 });
 
 document.getElementById('importBtn').addEventListener('click', ()=>{
@@ -1395,14 +1580,6 @@ document.getElementById('importFile').addEventListener('change', e=>{
       const data = JSON.parse(ev.target.result);
       if(!confirm('Import akan MENGGANTI semua data saat ini. Lanjutkan?')) return;
       state = {...DEFAULT, ...data, transactions:data.transactions||[]};
-      if(data.records && !data.transactions){
-        const txs = [];
-        for(const [date, val] of Object.entries(data.records)){
-          if(typeof val==='number') txs.push({id:uid(),date,amount:val,note:'',tag:'harian',type:'coret'});
-        }
-        state.transactions = txs;
-        delete state.records;
-      }
       saveState();
       isiForm(); render(); navigateTo(state.currentPage||'home');
       toast('Restore berhasil ✅', `${state.transactions.length} transaksi dipulihkan.`);
@@ -1413,7 +1590,6 @@ document.getElementById('importFile').addEventListener('change', e=>{
   e.target.value = '';
 });
 
-/* RESET */
 document.getElementById('resetBtn').addEventListener('click', ()=>{
   if(!confirm('⚠️ Hapus SEMUA data? Tidak bisa dibatalkan.')) return;
   if(!confirm('Yakin? Semua transaksi & achievement akan hilang.')) return;
@@ -1424,9 +1600,7 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
   hideToastAfter(2500);
 });
 
-/* =========================================================
-   APK & PWA
-   ========================================================= */
+/* APK & PWA */
 document.getElementById('apkBtn').addEventListener('click', ()=>{
   if(state.apkUrl){
     if(confirm('Download APK dari:\n'+state.apkUrl+'\n\nLanjutkan?')){
@@ -1438,7 +1612,7 @@ document.getElementById('apkBtn').addEventListener('click', ()=>{
     '1. Deploy HTML ke Vercel (vercel.com/drop)\n'+
     '2. Buka pwabuilder.com, masukkan URL Vercel\n'+
     '3. Generate package Android\n'+
-    '4. Upload APK ke hosting (Google Drive dll)\n'+
+    '4. Upload APK ke hosting\n'+
     '5. Tempel link APK di Pengaturan → URL APK\n\n'+
     'Buka PWABuilder sekarang?';
   if(confirm(msg)) window.open('https://www.pwabuilder.com/','_blank');
@@ -1452,7 +1626,7 @@ document.getElementById('apkBtn').addEventListener('click', ()=>{
   const iconUri = 'data:image/svg+xml;base64,'+btoa(iconSvg);
   const manifest = {
     name:'Tabungan Harian Pro', short_name:'Tabungan',
-    description:'Tabungan harian dengan pengingat & achievement',
+    description:'Tabungan harian dengan pengingat HP',
     start_url:'.', display:'standalone',
     background_color:'#0a0e1a', theme_color:'#0a0e1a',
     icons:[
@@ -1465,13 +1639,14 @@ document.getElementById('apkBtn').addEventListener('click', ()=>{
   link.rel='manifest'; link.href=URL.createObjectURL(blob);
   document.head.appendChild(link);
 })();
+
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e=>{
   e.preventDefault(); deferredPrompt = e;
   document.getElementById('pwaBtn').style.display = 'block';
 });
 document.getElementById('pwaBtn').addEventListener('click', async ()=>{
-  if(!deferredPrompt){ alert('Install PWA tidak tersedia. Coba Chrome Android.'); return; }
+  if(!deferredPrompt){ alert('Install PWA tidak tersedia.'); return; }
   deferredPrompt.prompt();
   const c = await deferredPrompt.userChoice;
   deferredPrompt = null;
@@ -1482,106 +1657,38 @@ document.getElementById('pwaBtn').addEventListener('click', async ()=>{
 });
 
 /* =========================================================
-   NOTIFIKASI
-   ========================================================= */
-const toastEl = document.getElementById('toast');
-const toastTitle = document.getElementById('toastTitle');
-const toastBody = document.getElementById('toastBody');
-let toastTimer = null;
-
-function toast(title, body, persistent=false){
-  clearTimeout(toastTimer);
-  toastTitle.textContent = title;
-  toastBody.textContent = body;
-  toastEl.classList.add('show');
-  if(!persistent) hideToastAfter(6000);
-}
-function hideToast(){ toastEl.classList.remove('show'); }
-function hideToastAfter(ms){ clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms); }
-document.getElementById('toastClose').addEventListener('click', hideToast);
-
-function beep(){
-  if(!state.sound) return;
-  try{
-    const Ctx = window.AudioContext||window.webkitAudioContext;
-    if(!Ctx) return;
-    const ctx = new Ctx();
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    o.type='sine'; o.frequency.value=880;
-    g.gain.setValueAtTime(0.0001, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.55);
-    o.start(); o.stop(ctx.currentTime+0.6);
-    setTimeout(()=>ctx.close(),900);
-  }catch(e){}
-}
-function kirimNotif(judul, isi){
-  if('Notification' in window && Notification.permission==='granted'){
-    try{
-      const n = new Notification(judul,{
-        body:isi, tag:'tabungan-harian',
-        renotify:true, requireInteraction:true
-      });
-      n.onclick = ()=>{ window.focus(); n.close(); };
-    }catch(e){}
-  }
-  toast(judul, isi, true);
-  beep();
-  if(state.haptic && navigator.vibrate) navigator.vibrate([200,100,200]);
-}
-document.getElementById('notifBtn').addEventListener('click', async ()=>{
-  if(!('Notification' in window)){
-    alert('Browser tidak mendukung notifikasi.');
-    return;
-  }
-  const p = await Notification.requestPermission();
-  if(p==='granted'){
-    toast('Notifikasi aktif 🔔','Pengingat tiap 5 menit setelah jam '+pad(state.jam)+':00.');
-    hideToastAfter(3000);
-  } else alert('Izin notifikasi ditolak.');
-});
-
-/* MULTI REMINDER */
-const INTERVAL_NOTIF = 5*60*1000;
-function cekPengingat(){
-  const now = new Date();
-  const today = dayKey(now);
-  // Sudah ada coret hari ini? Skip
-  const sudahCoret = state.transactions.some(t=>t.date===today && t.type==='coret');
-  if(sudahCoret) return;
-  // Sudah freeze? Skip
-  if(state.freezes.includes(today)) return;
-
-  // Tentukan jam paling awal
-  const jamList = [state.jam];
-  if(state.jam2 && state.jam2>0) jamList.push(state.jam2);
-  const jamAwal = Math.min(...jamList);
-
-  if(now.getHours() < jamAwal) return;
-
-  const last = Number(state.lastNotif)||0;
-  if(now.getTime()-last < INTERVAL_NOTIF) return;
-
-  state.lastNotif = now.getTime();
-  saveState();
-  kirimNotif('⏰ Belum coret hari ini!',
-    `Setoran ${rupiah(state.harian)} belum dicatat. Klik "Coret Hari Ini". `+
-    `(Pengingat muncul lagi 5 menit lagi.)`);
-}
-setInterval(cekPengingat, 20000);
-window.addEventListener('focus', cekPengingat);
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) cekPengingat(); });
-
-/* =========================================================
    INIT
    ========================================================= */
 isiForm();
 updateMotivation();
 render();
 navigateTo(state.currentPage || 'home');
-setTimeout(cekPengingat, 1200);
 
+// Setup auto-request permission
+setupAutoRequest();
+
+// Cek permission saat init
+if('Notification' in window && Notification.permission === 'granted'){
+  // Minta wake lock otomatis
+  requestWakeLock();
+}
+
+// Update banner status
+updatePermBanner();
+
+// Timer pengingat
+setInterval(cekPengingat, 20000);
+window.addEventListener('focus', cekPengingat);
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden){
+    cekPengingat();
+    if(wakeLock === null) requestWakeLock();
+  }
+});
+
+setTimeout(cekPengingat, 1500);
+
+// Deteksi pergantian hari
 setInterval(()=>{
   const label = tanggalID(dayKey());
   if(document.getElementById('todayLabel').textContent !== label){
