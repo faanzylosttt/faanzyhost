@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <title>Tabungan Harian Pro</title>
 <style>
 :root{
@@ -24,49 +22,30 @@ body.light{
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg);color:var(--txt);
-  transition:background .3s,color .3s;overflow-x:hidden;
-}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--txt);transition:background .3s,color .3s;overflow-x:hidden}
 body.drawer-open{overflow:hidden}
 .app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;
   display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
 
-/* PERMISSION BANNER */
-.perm-banner{
-  position:sticky;top:0;z-index:60;
-  background:linear-gradient(135deg,#f59e0b,#d97706);
-  color:#1c1917;padding:12px 16px;display:none;
-  align-items:center;gap:10px;font-size:13px;font-weight:700;
-  cursor:pointer;border-bottom:2px solid #92400e;
-  box-shadow:0 4px 12px rgba(245,158,11,.35);
-  animation:slideDown .4s ease;
-}
+.perm-banner{position:sticky;top:0;z-index:60;
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#1c1917;
+  padding:12px 16px;display:none;align-items:center;gap:10px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  border-bottom:2px solid #92400e;box-shadow:0 4px 12px rgba(245,158,11,.35)}
 .perm-banner.show{display:flex}
 .perm-banner .icon{font-size:20px;flex-shrink:0}
 .perm-banner .text{flex:1;line-height:1.35}
 .perm-banner .text small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
-.perm-banner .cta{
-  background:#1c1917;color:#f59e0b;padding:7px 12px;
-  border-radius:8px;font-size:12px;font-weight:800;
-  border:none;cursor:pointer;white-space:nowrap;
-}
-@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
-.perm-banner.granted{
-  background:linear-gradient(135deg,#10b981,#059669);color:#fff;
-  border-bottom-color:#065f46;
-}
-.perm-banner.granted .cta{background:#fff;color:#059669}
+.perm-banner .cta{background:#1c1917;color:#f59e0b;padding:7px 12px;
+  border-radius:8px;font-size:12px;font-weight:800;border:none;cursor:pointer;white-space:nowrap}
 
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
-  padding:12px 16px;background:var(--bg);border-bottom:1px solid transparent;
-  transition:border-color .2s}
+  padding:12px 16px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
 .topbar.scrolled{border-bottom-color:var(--line)}
 .icon-btn{background:transparent;border:1px solid var(--line);color:var(--txt);
   width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:17px;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .12s,background .15s;flex-shrink:0}
+  display:flex;align-items:center;justify-content:center;transition:transform .12s,background .15s;flex-shrink:0}
 .icon-btn:active{transform:scale(.92);background:var(--surface2)}
 .page-title{flex:1;font-size:17px;font-weight:800;letter-spacing:-.4px;padding-left:2px}
 
@@ -75,39 +54,28 @@ body.drawer-open{overflow:hidden}
 .page.active{display:flex;flex-direction:column;gap:12px;animation:pageEnter .28s ease}
 @keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-.card{background:var(--surface);border:1px solid var(--line);
-  border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.card h2{font-size:11.5px;color:var(--muted);font-weight:700;
-  margin-bottom:12px;text-transform:uppercase;letter-spacing:.7px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card h2{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:.7px}
 .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .card-head h2{margin-bottom:0}
 
-.progress-card{
-  background:linear-gradient(135deg,#1a2133 0%,#131826 100%);
+.progress-card{background:linear-gradient(135deg,#1a2133 0%,#131826 100%);
   border:1px solid rgba(16,185,129,.18);position:relative;overflow:hidden}
-body.light .progress-card{
-  background:linear-gradient(135deg,#ffffff 0%,#f4f6fa 100%);
-  border-color:rgba(16,185,129,.25)}
-.progress-card::before{content:'';position:absolute;top:-60px;right:-60px;
-  width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,rgba(16,185,129,.2),transparent 70%);
-  pointer-events:none}
-.date-line{font-size:12px;color:var(--muted);margin-bottom:10px;
-  display:flex;align-items:center;gap:6px}
+body.light .progress-card{background:linear-gradient(135deg,#ffffff 0%,#f4f6fa 100%);border-color:rgba(16,185,129,.25)}
+.progress-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;
+  border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.2),transparent 70%);pointer-events:none}
+.date-line{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .date-line::before{content:'📅'}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .label{font-size:12px;color:var(--muted);font-weight:500}
 .small{font-size:12px;color:var(--muted);line-height:1.55}
-.total{font-size:32px;font-weight:800;letter-spacing:-1.2px;
-  margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.total{font-size:32px;font-weight:800;letter-spacing:-1.2px;margin:6px 0 14px;font-variant-numeric:tabular-nums}
 .total small{font-size:13.5px;font-weight:500;color:var(--muted);letter-spacing:0}
-.bar{height:10px;background:var(--surface2);border-radius:99px;
-  overflow:hidden;border:1px solid var(--line)}
+.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green2),var(--green));
   border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .progress-footer{display:flex;justify-content:space-between;margin-top:8px;align-items:center}
-.trend{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;
-  display:inline-flex;align-items:center;gap:3px}
+.trend{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:3px}
 .trend.up{background:rgba(16,185,129,.15);color:var(--green)}
 .trend.down{background:rgba(239,68,68,.15);color:var(--red)}
 .trend.flat{background:var(--surface2);color:var(--muted)}
@@ -115,23 +83,19 @@ body.light .progress-card{
 .coret{width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;
   font-size:16px;font-weight:800;color:#052e16;font-family:inherit;
   background:linear-gradient(135deg,var(--green),var(--green2));
-  transition:transform .12s,box-shadow .2s;
-  box-shadow:0 6px 20px rgba(16,185,129,.28);letter-spacing:-.2px}
+  transition:transform .12s,box-shadow .2s;box-shadow:0 6px 20px rgba(16,185,129,.28);letter-spacing:-.2px}
 .coret:active{transform:scale(.98)}
-.coret.done{background:var(--surface2);color:var(--green);
-  border:1px solid var(--green);box-shadow:none;font-weight:700;font-size:14px}
+.coret.done{background:var(--surface2);color:var(--green);border:1px solid var(--green);box-shadow:none;font-weight:700;font-size:14px}
 
 .presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
 .preset{padding:8px 4px;border-radius:9px;border:1px solid var(--line);
   background:var(--surface2);color:var(--txt);font-size:11px;font-weight:700;
-  cursor:pointer;font-family:inherit;transition:transform .12s,background .15s;
-  text-align:center}
+  cursor:pointer;font-family:inherit;transition:transform .12s,background .15s;text-align:center}
 .preset:active{transform:scale(.94);background:var(--green);color:#052e16;border-color:var(--green)}
 
 .extra-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .extra-row input,.extra-row select{padding:9px;font-size:12px;border-radius:9px;
-  border:1px solid var(--line);background:var(--surface2);color:var(--txt);
-  font-family:inherit;outline:none;width:100%}
+  border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:inherit;outline:none;width:100%}
 .extra-row input:focus,.extra-row select:focus{border-color:var(--green)}
 
 .mini-row{display:flex;gap:8px;margin-top:10px}
@@ -145,31 +109,23 @@ body.light .progress-card{
 .mini-btn.frozen{background:var(--blue);color:#fff;border-color:var(--blue)}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.stat{background:var(--surface2);border:1px solid var(--line);
-  border-radius:12px;padding:11px 8px;text-align:center}
-.stat-val{font-size:20px;font-weight:800;color:var(--green);
-  font-variant-numeric:tabular-nums;line-height:1.1}
-.stat-lbl{font-size:10px;color:var(--muted);margin-top:4px;
-  text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}
+.stat-val{font-size:20px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
 
-.motivation{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(168,85,247,.12));
-  border:1px solid rgba(59,130,246,.28)}
+.motivation{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(168,85,247,.12));border:1px solid rgba(59,130,246,.28)}
 body.light .motivation{background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(168,85,247,.08))}
-.motivation p{font-size:14px;font-style:italic;color:var(--txt);
-  line-height:1.6;font-weight:500}
-.motivation .author{font-size:11px;color:var(--muted);margin-top:8px;
-  text-align:right;font-style:normal;font-weight:600}
+.motivation p{font-size:14px;font-style:italic;color:var(--txt);line-height:1.6;font-weight:500}
+.motivation .author{font-size:11px;color:var(--muted);margin-top:8px;text-align:right;font-style:normal;font-weight:600}
 
 label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;font-weight:600}
 label:first-child{margin-top:0}
 input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);
-  background:var(--surface2);color:var(--txt);font-size:14px;
-  font-family:inherit;outline:none;transition:border-color .2s}
+  background:var(--surface2);color:var(--txt);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
 input:focus,select:focus{border-color:var(--green)}
 input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .checkbox-row{display:flex;align-items:center;gap:9px;cursor:pointer;
-  margin-top:14px;padding:10px;border-radius:10px;
-  background:var(--surface2);border:1px solid var(--line)}
+  margin-top:14px;padding:10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line)}
 .checkbox-row span{font-size:13.5px;font-weight:500}
 
 .btn{width:100%;margin-top:10px;padding:13px;border-radius:12px;border:none;
@@ -179,35 +135,31 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
 .btn.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
 .btn.info{background:var(--blue)}
+.btn.tg{background:#229ED9}
 
 .riwayat-item{display:flex;justify-content:space-between;align-items:flex-start;
   padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;gap:10px}
 .riwayat-item:last-child{border-bottom:none}
 .riwayat-item .info{flex:1;min-width:0}
 .riwayat-item .tgl{color:var(--muted);font-size:12.5px;line-height:1.4}
-.riwayat-item .note{color:var(--txt);font-size:12px;margin-top:3px;
-  font-style:italic;word-wrap:break-word}
+.riwayat-item .note{color:var(--txt);font-size:12px;margin-top:3px;font-style:italic;word-wrap:break-word}
 .riwayat-item .tag{display:inline-block;font-size:10px;padding:2px 7px;
-  border-radius:6px;background:var(--surface2);color:var(--muted);
-  margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  border-radius:6px;background:var(--surface2);color:var(--muted);margin-top:4px;
+  font-weight:600;text-transform:uppercase;letter-spacing:.3px}
 .riwayat-item .tag.bonus{background:rgba(245,158,11,.2);color:var(--amber)}
 .riwayat-item .tag.topup{background:rgba(59,130,246,.2);color:var(--blue)}
 .riwayat-item .tag.minus{background:rgba(239,68,68,.2);color:var(--red)}
-.riwayat-item .nom{font-weight:700;color:var(--green);
-  font-variant-numeric:tabular-nums;white-space:nowrap}
+.riwayat-item .nom{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
 .riwayat-item .nom.minus{color:var(--red)}
-.empty{font-size:13px;color:var(--muted);text-align:center;
-  padding:18px 0;font-style:italic}
+.empty{font-size:13px;color:var(--muted);text-align:center;padding:18px 0;font-style:italic}
 
 .range-filter{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .range-filter input{padding:9px;font-size:12px;border-radius:9px}
 
 .chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px 0}
-.chart-bar{flex:1;display:flex;flex-direction:column;align-items:center;
-  gap:5px;height:100%;justify-content:flex-end}
+.chart-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
 .chart-fill{width:100%;background:linear-gradient(180deg,var(--green),var(--green2));
-  border-radius:6px 6px 0 0;min-height:4px;
-  transition:height .4s cubic-bezier(.2,.8,.2,1)}
+  border-radius:6px 6px 0 0;min-height:4px;transition:height .4s cubic-bezier(.2,.8,.2,1)}
 .chart-lbl{font-size:10px;color:var(--muted);font-weight:600}
 
 .eta-box{background:var(--surface2);border:1px solid var(--line);
@@ -217,130 +169,106 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .monthly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .monthly-item{background:var(--surface2);border:1px solid var(--line);
   border-radius:10px;padding:9px 6px;text-align:center;font-size:11px}
-.monthly-item .mname{color:var(--muted);font-weight:700;font-size:10px;
-  text-transform:uppercase;letter-spacing:.4px}
-.monthly-item .mval{font-weight:800;color:var(--green);font-size:12px;
-  margin-top:4px;font-variant-numeric:tabular-nums}
+.monthly-item .mname{color:var(--muted);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.monthly-item .mval{font-weight:800;color:var(--green);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
 .monthly-item.current{border-color:var(--green);background:rgba(16,185,129,.08)}
 
 .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ach{background:var(--surface2);border:1px solid var(--line);
-  border-radius:12px;padding:10px 5px;text-align:center;
-  opacity:.32;transition:.35s}
-.ach.unlocked{opacity:1;border-color:var(--green);
-  background:rgba(16,185,129,.08);box-shadow:0 0 0 1px rgba(16,185,129,.2)}
+.ach{background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 5px;text-align:center;opacity:.32;transition:.35s}
+.ach.unlocked{opacity:1;border-color:var(--green);background:rgba(16,185,129,.08);box-shadow:0 0 0 1px rgba(16,185,129,.2)}
 .ach-icon{font-size:24px;line-height:1}
-.ach-name{font-size:9.5px;margin-top:5px;color:var(--muted);
-  font-weight:700;line-height:1.25}
+.ach-name{font-size:9.5px;margin-top:5px;color:var(--muted);font-weight:700;line-height:1.25}
 .ach.unlocked .ach-name{color:var(--green)}
 
 .cal-nav{display:flex;align-items:center;gap:6px}
-.cal-nav button{background:var(--surface2);border:1px solid var(--line);
-  color:var(--txt);width:28px;height:28px;border-radius:8px;
-  cursor:pointer;font-size:14px;font-weight:700;
+.cal-nav button{background:var(--surface2);border:1px solid var(--line);color:var(--txt);
+  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;
   display:flex;align-items:center;justify-content:center;transition:.12s}
 .cal-nav button:active{transform:scale(.9);background:var(--surface)}
-#calMonthLabel{font-size:12.5px;font-weight:700;min-width:110px;
-  text-align:center;color:var(--txt)}
+#calMonthLabel{font-size:12.5px;font-weight:700;min-width:110px;text-align:center;color:var(--txt)}
 #calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11.5px}
-.cal-head{color:var(--muted);text-align:center;padding:6px 0;
-  font-weight:700;font-size:10.5px}
+.cal-head{color:var(--muted);text-align:center;padding:6px 0;font-weight:700;font-size:10.5px}
 .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
   border-radius:9px;color:var(--txt);background:var(--surface2);
-  border:1px solid transparent;font-weight:600;font-variant-numeric:tabular-nums;
-  position:relative}
+  border:1px solid transparent;font-weight:600;font-variant-numeric:tabular-nums;position:relative}
 .cal-day.today{border-color:var(--amber);color:var(--amber)}
-.cal-day.done{background:linear-gradient(135deg,var(--green2),var(--green));
-  color:#052e16;font-weight:800}
+.cal-day.done{background:linear-gradient(135deg,var(--green2),var(--green));color:#052e16;font-weight:800}
 .cal-day.frozen{background:rgba(59,130,246,.3);color:var(--blue)}
 .cal-day.empty-cal{background:transparent}
 
 .heatmap{display:flex;flex-direction:column;gap:8px;overflow-x:auto}
 .heatmap-inner{display:flex;gap:3px;min-width:max-content;padding:4px 0}
 .heatmap-months{display:flex;gap:3px;margin-left:28px}
-.heatmap-month{width:16px;text-align:center;font-size:9px;
-  color:var(--muted);font-weight:700}
+.heatmap-month{width:16px;text-align:center;font-size:9px;color:var(--muted);font-weight:700}
 .heatmap-body{display:flex;gap:3px}
 .heatmap-days{display:flex;flex-direction:column;gap:3px;padding-right:4px}
-.heatmap-day-lbl{width:22px;height:14px;font-size:9px;color:var(--muted);
-  text-align:right;line-height:14px;font-weight:600}
+.heatmap-day-lbl{width:22px;height:14px;font-size:9px;color:var(--muted);text-align:right;line-height:14px;font-weight:600}
 .heatmap-col{display:flex;flex-direction:column;gap:3px}
-.heatmap-cell{width:14px;height:14px;border-radius:3px;
-  background:var(--surface2);border:1px solid var(--line)}
+.heatmap-cell{width:14px;height:14px;border-radius:3px;background:var(--surface2);border:1px solid var(--line)}
 .heatmap-cell.level1{background:rgba(16,185,129,.25);border-color:rgba(16,185,129,.35)}
 .heatmap-cell.level2{background:rgba(16,185,129,.55);border-color:rgba(16,185,129,.6)}
 .heatmap-cell.level3{background:rgba(16,185,129,.85);border-color:var(--green)}
 .heatmap-cell.level4{background:var(--green);border-color:var(--green)}
 .heatmap-cell.frozen{background:rgba(59,130,246,.35);border-color:rgba(59,130,246,.5)}
-.heatmap-legend{display:flex;gap:8px;align-items:center;
-  font-size:10px;color:var(--muted);justify-content:flex-end;margin-top:6px}
+.heatmap-legend{display:flex;gap:8px;align-items:center;font-size:10px;color:var(--muted);
+  justify-content:flex-end;margin-top:6px}
 .heatmap-legend span{padding:2px 6px;border-radius:5px}
 
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);
-  z-index:85;opacity:0;pointer-events:none;transition:opacity .3s;
-  backdrop-filter:blur(2px)}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:85;
+  opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
 .drawer-overlay.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:80vw;
-  background:var(--surface);border-right:1px solid var(--line);
-  z-index:90;transform:translateX(-100%);
-  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  background:var(--surface);border-right:1px solid var(--line);z-index:90;
+  transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
   display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0);
   box-shadow:4px 0 24px rgba(0,0,0,.3)}
 .drawer.open{transform:translateX(0)}
-.drawer-header{padding:20px 18px;display:flex;align-items:center;gap:12px;
-  border-bottom:1px solid var(--line)}
+.drawer-header{padding:20px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .drawer-avatar{width:44px;height:44px;border-radius:12px;
   background:linear-gradient(135deg,var(--green),var(--green2));
   display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 .drawer-name{font-size:14px;font-weight:800;letter-spacing:-.3px}
-.drawer-sub{font-size:11.5px;color:var(--muted);margin-top:2px;
-  font-variant-numeric:tabular-nums}
-.drawer-nav{flex:1;overflow-y:auto;padding:12px 10px;
-  display:flex;flex-direction:column;gap:2px}
-.nav-group{font-size:10px;color:var(--muted);font-weight:700;
-  letter-spacing:.7px;padding:12px 12px 6px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;
-  border-radius:11px;color:var(--txt);text-decoration:none;
-  font-size:13.5px;font-weight:600;cursor:pointer;
+.drawer-sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.drawer-nav{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.nav-group{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.7px;padding:12px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;
+  color:var(--txt);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer;
   transition:background .15s,color .15s;position:relative}
 .nav-item:hover{background:var(--surface2)}
 .nav-item.active{background:rgba(16,185,129,.12);color:var(--green)}
-.nav-item.active::before{content:'';position:absolute;left:0;top:50%;
-  transform:translateY(-50%);width:3px;height:20px;
-  background:var(--green);border-radius:0 3px 3px 0}
-.nav-icon{width:24px;height:24px;display:flex;align-items:center;
-  justify-content:center;font-size:16px}
-.drawer-footer{padding:14px 18px;border-top:1px solid var(--line);
-  font-size:11px;color:var(--muted);text-align:center}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:20px;background:var(--green);border-radius:0 3px 3px 0}
+.nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.drawer-footer{padding:14px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-align:center}
 
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);
   width:calc(100% - 32px);max-width:448px;background:var(--surface);
   border:1px solid var(--amber);border-radius:16px;padding:14px 16px;
-  box-shadow:var(--shadow-lg);z-index:100;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  box-shadow:var(--shadow-lg);z-index:100;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast-title{font-size:13.5px;font-weight:800;color:var(--amber);margin-bottom:4px}
 .toast-body{font-size:12.5px;color:var(--txt);line-height:1.5}
 .toast button{margin-top:10px;width:100%;padding:9px;border-radius:10px;
-  border:1px solid var(--line);background:var(--surface2);
-  color:var(--txt);font-size:12.5px;font-weight:700;
-  cursor:pointer;font-family:inherit}
+  border:1px solid var(--line);background:var(--surface2);color:var(--txt);
+  font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 
 .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
 .confetti{position:absolute;width:10px;height:10px;top:-20px;
   animation:confettiFall 2.5s linear forwards;border-radius:2px}
 @keyframes confettiFall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+.tg-status{font-size:12px;padding:10px 12px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--line);margin-bottom:10px;line-height:1.5}
+.tg-status.ok{border-color:var(--green);background:rgba(16,185,129,.08);color:var(--green)}
+.tg-status.err{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
 </style>
 </head>
 <body>
 
-<!-- BANNER IZIN NOTIFIKASI -->
 <div class="perm-banner" id="permBanner">
   <span class="icon">🔔</span>
-  <div class="text">
-    Izinkan notifikasi agar pengingat muncul di HP
-    <small>Tap di sini untuk mengizinkan</small>
-  </div>
+  <div class="text">Izinkan notifikasi HP<small>Tap untuk mengizinkan</small></div>
   <button class="cta" id="permCta">Izinkan</button>
 </div>
 
@@ -415,22 +343,10 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
     </section>
 
     <section class="page" data-page="statistik">
-      <div class="card">
-        <h2>📊 7 Hari Terakhir</h2>
-        <div class="chart" id="chart"></div>
-      </div>
-      <div class="card">
-        <h2>🎯 Estimasi Target</h2>
-        <div class="eta-box" id="eta">—</div>
-      </div>
-      <div class="card">
-        <h2>📈 Statistik Bulanan</h2>
-        <div class="monthly-grid" id="monthlyGrid"></div>
-      </div>
-      <div class="card">
-        <h2>🏅 Achievement</h2>
-        <div class="ach-grid" id="achievements"></div>
-      </div>
+      <div class="card"><h2>📊 7 Hari Terakhir</h2><div class="chart" id="chart"></div></div>
+      <div class="card"><h2>🎯 Estimasi Target</h2><div class="eta-box" id="eta">—</div></div>
+      <div class="card"><h2>📈 Statistik Bulanan</h2><div class="monthly-grid" id="monthlyGrid"></div></div>
+      <div class="card"><h2>🏅 Achievement</h2><div class="ach-grid" id="achievements"></div></div>
     </section>
 
     <section class="page" data-page="kalender">
@@ -481,20 +397,46 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
         <select id="inpTheme">
           <option value="dark">Gelap</option>
           <option value="light">Terang</option>
-          <option value="auto">Auto (ikuti sistem)</option>
+          <option value="auto">Auto</option>
         </select>
         <button class="btn" id="saveBtn">Simpan Pengaturan</button>
       </div>
 
+      <!-- ============ BOT TELEGRAM ============ -->
       <div class="card">
-        <h2>🔔 Notifikasi</h2>
-        <div id="notifStatus" class="small" style="margin-bottom:10px">Memeriksa status...</div>
-        <button class="btn" id="notifBtn">Aktifkan Notifikasi HP</button>
-        <button class="btn ghost" id="testNotifBtn">🧪 Tes Notifikasi Sekarang</button>
-        <p class="small" style="margin-top:10px">
-          <strong>Penting:</strong> Biarkan tab ini terbuka (boleh di background) agar pengingat tetap muncul. 
-          Jangan tutup tab atau matikan browser.
+        <h2>🤖 Bot Telegram</h2>
+        <p class="small" style="margin-bottom:10px">
+          Notif dikirim lewat Telegram. Bisa muncul meski browser di background selama tab <strong>masih terbuka</strong>.
+          Setelah 50 menit tanpa coret, bot akan mengirim <strong>mode panggilan darurat</strong> (3 pesan beruntun).
         </p>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="inpTgEnabled">
+          <span>Aktifkan notifikasi Telegram</span>
+        </label>
+
+        <label>Bot Token</label>
+        <input type="text" id="inpTgToken" placeholder="1234567890:ABC..." autocomplete="off">
+
+        <label>Chat ID (pisah koma untuk multi-penerima)</label>
+        <input type="text" id="inpTgChatId" placeholder="123456789,987654321" autocomplete="off">
+
+        <label>Jam laporan harian</label>
+        <select id="inpTgSummaryHour"></select>
+
+        <div id="tgStatus" class="tg-status" style="margin-top:12px">Belum diuji</div>
+
+        <button class="btn tg" id="tgSaveBtn">💾 Simpan Konfigurasi Bot</button>
+        <button class="btn ghost" id="tgTestBtn">🧪 Test Koneksi Bot</button>
+        <button class="btn ghost" id="tgDetectBtn">🔍 Deteksi Chat ID Otomatis</button>
+        <button class="btn ghost" id="tgBackupBtn">📦 Kirim Backup ke Telegram</button>
+        <button class="btn ghost" id="tgSummaryBtn">📊 Kirim Laporan Sekarang</button>
+      </div>
+
+      <div class="card">
+        <h2>🔔 Notifikasi Browser</h2>
+        <button class="btn ghost" id="notifBtn">Aktifkan Notifikasi HP</button>
+        <button class="btn ghost" id="testNotifBtn">🧪 Tes Notifikasi Sekarang</button>
       </div>
 
       <div class="card">
@@ -539,7 +481,7 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
     <div class="nav-group">LAINNYA</div>
     <a class="nav-item" data-target="pengaturan"><span class="nav-icon">⚙️</span><span>Pengaturan</span></a>
   </nav>
-  <div class="drawer-footer">Tabungan Harian Pro v4</div>
+  <div class="drawer-footer">Tabungan Harian Pro v5</div>
 </aside>
 
 <div class="toast" id="toast">
@@ -550,22 +492,33 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 
 <script>
 /* =========================================================
-   STATE & MIGRASI
+   STATE
    ========================================================= */
-const KEY = 'tabungan_harian_v3';
+const KEY = 'tabungan_harian_v5';
+const OLD_KEYS = ['tabungan_harian_v3','tabungan_harian_v2','tabungan_harian_v1'];
+
+const DEFAULT_TG_TOKEN = '9243214236:AAEnKjga4L4_oVXNLSeZEsH_IejAGONObCQ';
+
 const DEFAULT = {
   transactions: [],
   target:1000000, harian:10000,
   jam:18, jam2:0,
   presets:[5000,10000,20000,50000,100000],
-  lastNotif:0, lastNotif2:0,
+  lastNotif:0,
   theme:'dark', sound:true, haptic:true,
   apkUrl:'',
   achievements:[], milestones:{},
   freezes:[],
   lastMotivationDate:'', _motivationIdx:0,
   currentPage:'home',
-  permissionAsked: false
+  permissionAsked: false,
+  // Telegram
+  tgToken: DEFAULT_TG_TOKEN,
+  tgChatId: '',
+  tgEnabled: false,
+  tgSummaryHour: 21,
+  tgLastSummaryDate: '',
+  tgLastSent: 0
 };
 
 let state = loadState();
@@ -577,6 +530,16 @@ function loadState(){
     if(raw){
       const d = JSON.parse(raw);
       return {...DEFAULT, ...d, transactions:d.transactions||[]};
+    }
+    // Migrasi dari versi lama
+    for(const k of OLD_KEYS){
+      const old = localStorage.getItem(k);
+      if(old){
+        const d = JSON.parse(old);
+        const mig = {...DEFAULT, ...d, transactions:d.transactions||[]};
+        localStorage.setItem(KEY, JSON.stringify(mig));
+        return mig;
+      }
     }
     return {...DEFAULT};
   }catch(e){ return {...DEFAULT}; }
@@ -590,7 +553,6 @@ const pad = n => String(n).padStart(2,'0');
 const dayKey = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const rupiah = n => 'Rp ' + Math.round(Number(n||0)).toLocaleString('id-ID');
 const parseRupiah = s => Number(String(s).replace(/[^0-9]/g,''))||0;
-
 function tanggalID(key){
   const d = new Date(key+'T00:00:00');
   return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -601,13 +563,10 @@ function hariSingkat(key){
 }
 
 /* =========================================================
-   PERHITUNGAN
+   HITUNGAN
    ========================================================= */
 function getTotal(){
-  return state.transactions.reduce((s,t)=> {
-    const amt = Number(t.amount)||0;
-    return s + (t.type==='minus' ? -amt : amt);
-  }, 0);
+  return state.transactions.reduce((s,t)=> s + (t.type==='minus' ? -t.amount : t.amount), 0);
 }
 function getCoretDays(){
   const days = new Set();
@@ -615,25 +574,22 @@ function getCoretDays(){
   return days;
 }
 function getStreak(){
-  const days = getCoretDays();
-  const freezes = new Set(state.freezes);
+  const days = getCoretDays(), freezes = new Set(state.freezes);
   let d = new Date();
   const todayK = dayKey(d);
-  const todayCounts = days.has(todayK) || freezes.has(todayK);
-  if(!todayCounts) d.setDate(d.getDate()-1);
+  if(!(days.has(todayK)||freezes.has(todayK))) d.setDate(d.getDate()-1);
   let s = 0;
   while(true){
     const k = dayKey(d);
-    if(!(days.has(k) || freezes.has(k))) break;
-    s++;
-    d.setDate(d.getDate()-1);
-    if(s > 3650) break;
+    if(!(days.has(k)||freezes.has(k))) break;
+    s++; d.setDate(d.getDate()-1);
+    if(s>3650) break;
   }
   return s;
 }
 function getRekor(){
-  const allDays = new Set([...getCoretDays(), ...state.freezes]);
-  const keys = [...allDays].sort();
+  const all = new Set([...getCoretDays(), ...state.freezes]);
+  const keys = [...all].sort();
   let best=0, cur=0, prev=null;
   for(const k of keys){
     if(prev){
@@ -646,28 +602,24 @@ function getRekor(){
   return best;
 }
 function getTotalHari(){ return getCoretDays().size; }
-
 function getTrend(){
   const now = new Date();
-  let thisWeek = 0, lastWeek = 0;
+  let tw=0, lw=0;
   for(let i=0;i<7;i++){
     const d = new Date(now); d.setDate(d.getDate()-i);
     const k = dayKey(d);
-    thisWeek += state.transactions.filter(t=>t.date===k)
-      .reduce((s,t)=> s + (t.type==='minus'?-t.amount:t.amount), 0);
+    tw += state.transactions.filter(t=>t.date===k).reduce((s,t)=> s+(t.type==='minus'?-t.amount:t.amount),0);
   }
   for(let i=7;i<14;i++){
     const d = new Date(now); d.setDate(d.getDate()-i);
     const k = dayKey(d);
-    lastWeek += state.transactions.filter(t=>t.date===k)
-      .reduce((s,t)=> s + (t.type==='minus'?-t.amount:t.amount), 0);
+    lw += state.transactions.filter(t=>t.date===k).reduce((s,t)=> s+(t.type==='minus'?-t.amount:t.amount),0);
   }
-  if(lastWeek===0 && thisWeek===0) return {pct:0, dir:'flat'};
-  if(lastWeek===0) return {pct:100, dir:'up'};
-  const pct = ((thisWeek - lastWeek) / lastWeek) * 100;
-  return {pct: Math.abs(pct), dir: pct > 5 ? 'up' : pct < -5 ? 'down' : 'flat'};
+  if(lw===0&&tw===0) return {pct:0,dir:'flat'};
+  if(lw===0) return {pct:100,dir:'up'};
+  const pct = ((tw-lw)/lw)*100;
+  return {pct:Math.abs(pct), dir:pct>5?'up':pct<-5?'down':'flat'};
 }
-
 function canFreeze(){
   const today = dayKey();
   if(state.freezes.includes(today)) return false;
@@ -700,8 +652,7 @@ function checkAchievements(){
   const baru = [];
   for(const a of ACHS){
     if(!state.achievements.includes(a.id) && a.check()){
-      state.achievements.push(a.id);
-      baru.push(a);
+      state.achievements.push(a.id); baru.push(a);
     }
   }
   return baru;
@@ -714,8 +665,7 @@ function checkMilestones(){
   for(const m of [25,50,75,100]){
     const key = 'm'+m;
     if(pct>=m && !state.milestones[key]){
-      state.milestones[key] = true;
-      achieved.push(m);
+      state.milestones[key] = true; achieved.push(m);
     }
   }
   return achieved;
@@ -728,8 +678,6 @@ const MOTIVASI = [
   {t:"Sedikit demi sedikit, lama-lama menjadi bukit.",a:"Pepatah"},
   {t:"Menabung hari ini adalah ketenangan di hari esok.",a:"Anonim"},
   {t:"Disiplin adalah jembatan antara tujuan dan pencapaian.",a:"Jim Rohn"},
-  {t:"Uang yang kamu tabung adalah kebebasan yang kamu bangun.",a:"Anonim"},
-  {t:"Konsisten lebih penting daripada besar sekali.",a:"Anonim"},
   {t:"Menabung bukan soal berapa besar, tapi seberapa rutin.",a:"Anonim"},
   {t:"Setiap rupiah yang disisihkan hari ini adalah masa depan yang lebih tenang.",a:"Anonim"}
 ];
@@ -737,8 +685,7 @@ function updateMotivation(){
   const today = dayKey();
   if(state.lastMotivationDate !== today){
     state._motivationIdx = Math.floor(Math.random()*MOTIVASI.length);
-    state.lastMotivationDate = today;
-    saveState();
+    state.lastMotivationDate = today; saveState();
   }
   const m = MOTIVASI[state._motivationIdx] || MOTIVASI[0];
   document.getElementById('motivation').textContent = '"'+m.t+'"';
@@ -746,7 +693,7 @@ function updateMotivation(){
 }
 
 /* =========================================================
-   CONFETTI
+   CONFETTI & HAPTIC
    ========================================================= */
 function confetti(){
   const layer = document.createElement('div');
@@ -766,10 +713,7 @@ function confetti(){
   }
   setTimeout(()=>layer.remove(), 4500);
 }
-
-function haptic(ms=15){
-  if(state.haptic && navigator.vibrate) navigator.vibrate(ms);
-}
+function haptic(ms=15){ if(state.haptic && navigator.vibrate) navigator.vibrate(ms); }
 
 /* =========================================================
    THEME
@@ -785,11 +729,241 @@ function applyTheme(){
 systemTheme.addEventListener('change', ()=>{ if(state.theme==='auto') applyTheme(); });
 
 /* =========================================================
-   =========================================================
-   🔔 NOTIFIKASI HP — AUTO GRANT + WAKE LOCK
-   =========================================================
+   TELEGRAM BOT — CORE
    ========================================================= */
+const TG_BASE = 'https://api.telegram.org/bot';
 
+function tgConfig(){
+  return {
+    token: state.tgToken || DEFAULT_TG_TOKEN,
+    chatIds: (state.tgChatId||'').split(',').map(s=>s.trim()).filter(Boolean)
+  };
+}
+
+async function sendTelegramMessage(chatId, text, opts={}){
+  const { token } = tgConfig();
+  const res = await fetch(`${TG_BASE}${token}/sendMessage`, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      ...opts
+    })
+  });
+  return await res.json();
+}
+
+async function sendTelegram(text){
+  const { token, chatIds } = tgConfig();
+  if(!token) return {ok:false, error:'Token kosong'};
+  if(chatIds.length===0) return {ok:false, error:'Chat ID kosong'};
+  let anyOk = false;
+  for(const cid of chatIds){
+    try{
+      const r = await sendTelegramMessage(cid, text);
+      if(r.ok) anyOk = true;
+      else console.warn('TG fail:', cid, r.description);
+    }catch(e){ console.warn('TG error:', e); }
+  }
+  return {ok: anyOk};
+}
+
+// Mode panggilan darurat — 3 pesan beruntun untuk menarik perhatian
+async function sendTelegramUrgent(text){
+  const { token, chatIds } = tgConfig();
+  if(!token || chatIds.length===0) return;
+
+  for(const cid of chatIds){
+    try{
+      await sendTelegramMessage(cid, '📞 <b>CALLING...</b>\n\n<i>Kamu belum coret tabungan!</i>');
+      await new Promise(r=>setTimeout(r, 700));
+      await sendTelegramMessage(cid, `☎️ <b>ANGKAT!</b>\n\n${text}`);
+      await new Promise(r=>setTimeout(r, 700));
+      await sendTelegramMessage(cid, '🚨 <b>URGENT!</b>\n\nBuka aplikasi dan klik <b>Coret Hari Ini</b> sekarang juga!');
+    }catch(e){
+      console.warn('Urgent fail:', cid, e);
+    }
+  }
+}
+
+/* FITUR BARU #1: Test Bot Connection */
+async function testBotConnection(){
+  const statusEl = document.getElementById('tgStatus');
+  const { token } = tgConfig();
+  if(!token){ statusEl.className='tg-status err'; statusEl.textContent='❌ Token kosong'; return; }
+  statusEl.className='tg-status'; statusEl.textContent='⏳ Menguji koneksi bot...';
+
+  try{
+    const res = await fetch(`${TG_BASE}${token}/getMe`);
+    const data = await res.json();
+    if(!data.ok){
+      statusEl.className='tg-status err';
+      statusEl.textContent = '❌ Token tidak valid: ' + (data.description||'unknown');
+      return;
+    }
+    const botName = data.result.username || data.result.first_name || 'Bot';
+    statusEl.className='tg-status ok';
+    statusEl.textContent = `✅ Bot terhubung: @${botName}\n` +
+      `Sekarang klik "Deteksi Chat ID" untuk mendapatkan chat ID.`;
+  }catch(e){
+    statusEl.className='tg-status err';
+    statusEl.textContent = '❌ Error jaringan: ' + e.message;
+  }
+}
+
+/* FITUR BARU #2: Deteksi Chat ID Otomatis */
+async function detectChatId(){
+  const statusEl = document.getElementById('tgStatus');
+  const { token } = tgConfig();
+  if(!token){ alert('Token belum diisi'); return; }
+
+  statusEl.className='tg-status'; statusEl.textContent='⏳ Mengambil chat ID dari getUpdates...';
+
+  try{
+    const res = await fetch(`${TG_BASE}${token}/getUpdates?limit=100`);
+    const data = await res.json();
+    if(!data.ok){
+      statusEl.className='tg-status err';
+      statusEl.textContent='❌ Error: ' + (data.description||'unknown');
+      return;
+    }
+
+    const chats = new Map();
+    for(const update of (data.result||[])){
+      const msg = update.message || update.channel_post ||
+                  (update.callback_query && update.callback_query.message);
+      if(msg && msg.chat){
+        const chat = msg.chat;
+        const name = chat.title || chat.first_name ||
+                     (chat.username ? '@'+chat.username : String(chat.id));
+        chats.set(String(chat.id), name);
+      }
+    }
+
+    if(chats.size === 0){
+      statusEl.className='tg-status err';
+      statusEl.innerHTML = '⚠️ Belum ada chat.<br><br>' +
+        '<b>Cara:</b><br>' +
+        '1. Buka Telegram<br>' +
+        '2. Cari bot kamu (klik "Test Bot" untuk lihat username)<br>' +
+        '3. Klik <b>Start</b> atau kirim <code>/start</code><br>' +
+        '4. Klik "Deteksi Chat ID" lagi';
+      return;
+    }
+
+    const list = Array.from(chats.entries())
+      .map(([id, name], i) => `${i+1}. ${name}\n   ID: <code>${id}</code>`)
+      .join('\n\n');
+
+    statusEl.className='tg-status ok';
+    statusEl.innerHTML = `✅ Ditemukan ${chats.size} chat:<br><br>${list}<br><br>` +
+      `Klik OK untuk menyalin ID pertama ke kolom Chat ID, atau batalkan untuk edit manual.`;
+
+    const firstId = Array.from(chats.keys())[0];
+    if(confirm(`Ditemukan ${chats.size} chat.\n\nSalin ID "${firstId}" ke kolom Chat ID?\n\n(Bisa diedit manual setelahnya)`)){
+      state.tgChatId = firstId;
+      saveState();
+      document.getElementById('inpTgChatId').value = firstId;
+      toast('Chat ID terdeteksi ✅', 'Siap menerima notifikasi.');
+      hideToastAfter(2500);
+    }
+  }catch(e){
+    statusEl.className='tg-status err';
+    statusEl.textContent = '❌ Error: ' + e.message;
+  }
+}
+
+/* FITUR BARU #3: Kirim Backup ke Telegram */
+async function sendBackupViaTelegram(){
+  const { token, chatIds } = tgConfig();
+  if(!token || chatIds.length===0){
+    alert('Set token & chat ID dulu.');
+    return;
+  }
+
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const filename = `tabungan-backup-${new Date().toISOString().slice(0,10)}.json`;
+
+  for(const cid of chatIds){
+    try{
+      const formData = new FormData();
+      formData.append('chat_id', cid);
+      formData.append('document', blob, filename);
+      formData.append('caption', '📦 <b>Backup Tabungan Harian Pro</b>\n\nImport file ini lewat menu Backup di aplikasi.', true);
+      formData.append('parse_mode', 'HTML');
+
+      const res = await fetch(`${TG_BASE}${token}/sendDocument`, {
+        method:'POST',
+        body: formData
+      });
+      const result = await res.json();
+      if(result.ok){
+        toast('Backup terkirim 📦', `File dikirim ke chat ${cid}`);
+        hideToastAfter(2500);
+        return;
+      } else {
+        alert('Gagal: ' + (result.description||'unknown'));
+      }
+    }catch(e){
+      alert('Error: ' + e.message);
+    }
+  }
+}
+
+/* FITUR BARU #4: Laporan Harian */
+async function sendDailySummary(){
+  const { chatIds } = tgConfig();
+  if(chatIds.length===0) return;
+
+  const total = getTotal();
+  const target = state.target;
+  const streak = getStreak();
+  const todayTotal = state.transactions
+    .filter(t=>t.date===dayKey())
+    .reduce((s,t)=> s + (t.type==='minus'?-t.amount:t.amount), 0);
+  const persen = target>0 ? ((total/target)*100).toFixed(1) : '0';
+
+  const lines = [
+    '📊 <b>Laporan Harian — Tabungan</b>',
+    '',
+    `📅 Tanggal: ${tanggalID(dayKey())}`,
+    `💰 Total: <b>${rupiah(total)}</b>`,
+    target>0 ? `🎯 Target: ${rupiah(target)} (${persen}%)` : '🎯 Target: belum diatur',
+    `📈 Hari ini: ${todayTotal>0 ? rupiah(todayTotal) : '<i>belum coret</i>'}`,
+    `🔥 Streak: ${streak} hari`,
+    `📚 Total hari coret: ${getTotalHari()} hari`
+  ].join('\n');
+
+  await sendTelegram(lines);
+  state.tgLastSummaryDate = dayKey();
+  saveState();
+}
+
+/* FITUR BARU #5: Konfirmasi Setelah Coret */
+async function sendConfirmAfterCoret(amount){
+  if(!state.tgEnabled) return;
+  const total = getTotal();
+  const target = state.target;
+  const persen = target>0 ? ((total/target)*100).toFixed(1) : '0';
+  const text = [
+    '✅ <b>Berhasil Dicoret!</b>',
+    '',
+    `💰 Nominal: ${rupiah(amount)}`,
+    `📊 Total: <b>${rupiah(total)}</b>`,
+    target>0 ? `🎯 Progress: ${persen}%` : '',
+    `🔥 Streak: ${getStreak()} hari`
+  ].filter(Boolean).join('\n');
+
+  await sendTelegram(text);
+}
+
+/* =========================================================
+   NOTIFIKASI BROWSER
+   ========================================================= */
 const NOTIF_ICON = 'data:image/svg+xml;base64,' + btoa(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
   '<rect width="192" height="192" rx="40" fill="#10b981"/>' +
@@ -797,180 +971,81 @@ const NOTIF_ICON = 'data:image/svg+xml;base64,' + btoa(
   '</svg>'
 );
 
-// Cek status notifikasi
 function updatePermBanner(){
   const banner = document.getElementById('permBanner');
-  const cta = document.getElementById('permCta');
-  const statusEl = document.getElementById('notifStatus');
-
-  if(!('Notification' in window)){
+  if(!('Notification' in window)){ banner.classList.remove('show'); return; }
+  if(Notification.permission === 'granted' || Notification.permission === 'denied'){
     banner.classList.remove('show');
-    if(statusEl) statusEl.innerHTML = '❌ Browser ini tidak mendukung notifikasi HP. Gunakan Chrome Android / Safari iOS.';
-    return;
-  }
-  const p = Notification.permission;
-  if(p === 'granted'){
-    banner.classList.remove('show');
-    if(statusEl) statusEl.innerHTML = '✅ Notifikasi HP <strong>AKTIF</strong> — notif akan muncul di notification shade meskipun tab di background.';
-  } else if(p === 'denied'){
-    banner.classList.remove('show');
-    if(statusEl) statusEl.innerHTML = '⚠️ Notifikasi <strong>DIBLOKIR</strong>. Buka pengaturan browser → situs ini → izinkan notifikasi. Setelah itu refresh halaman.';
   } else {
     banner.classList.add('show');
-    if(statusEl) statusEl.innerHTML = '⏳ Notifikasi belum diizinkan. Ketuk banner kuning di atas atau tap di mana saja untuk mengizinkan.';
   }
 }
 
-// Minta izin notifikasi (dipanggil otomatis saat user gesture)
 async function requestNotifPermission(){
   if(!('Notification' in window)) return false;
   if(Notification.permission === 'granted') return true;
   if(Notification.permission === 'denied') return false;
-
   try{
-    const result = await Notification.requestPermission();
-    state.permissionAsked = true;
-    saveState();
+    const r = await Notification.requestPermission();
+    state.permissionAsked = true; saveState();
     updatePermBanner();
-
-    if(result === 'granted'){
-      // Tes notif selamat datang
-      try{
-        new Notification('✅ Notifikasi Aktif!', {
-          body: 'Pengingat tabungan akan muncul di HP kamu tiap 5 menit setelah jam yang ditentukan, selama belum coret.',
-          icon: NOTIF_ICON,
-          badge: NOTIF_ICON,
-          tag: 'tabungan-welcome',
-          renotify: false
-        });
-      }catch(e){}
-      return true;
-    }
-    return false;
-  }catch(e){
-    return false;
-  }
+    return r === 'granted';
+  }catch(e){ return false; }
 }
 
-// AUTO REQUEST: setiap tap/klik di mana saja → minta izin
-// Ini memanfaatkan user gesture requirement browser
 function setupAutoRequest(){
-  const handler = async (e)=>{
-    // Jangan minta kalau sudah granted atau denied
+  document.addEventListener('pointerdown', async (e)=>{
     if(Notification.permission !== 'default') return;
-    // Jangan minta kalau sudah pernah ditanya (biar tidak spam)
     if(state.permissionAsked) return;
-
-    // Jangan minta kalau user klik tombol khusus notif (sudah ditangani)
     if(e.target.closest('#notifBtn')) return;
-
     await requestNotifPermission();
-  };
-
-  // Pakai pointerdown untuk respons cepat
-  document.addEventListener('pointerdown', handler, {passive: true});
+  }, {passive:true});
 }
 
-// Banner klik
-document.getElementById('permBanner').addEventListener('click', ()=>{
-  requestNotifPermission();
-});
-document.getElementById('permCta').addEventListener('click', (e)=>{
-  e.stopPropagation();
-  requestNotifPermission();
-});
-
-// Tombol manual
+document.getElementById('permBanner').addEventListener('click', ()=> requestNotifPermission());
+document.getElementById('permCta').addEventListener('click', (e)=>{ e.stopPropagation(); requestNotifPermission(); });
 document.getElementById('notifBtn').addEventListener('click', async ()=>{
   const ok = await requestNotifPermission();
-  if(ok){
-    toast('Notifikasi HP aktif 🔔', 'Notif akan muncul di notification shade HP.');
-    hideToastAfter(3000);
-  } else if(Notification.permission === 'denied'){
-    alert('Notifikasi diblokir. Buka pengaturan browser → situs ini → izinkan notifikasi, lalu refresh halaman.');
-  }
+  if(ok){ toast('Notif HP aktif 🔔','Akan muncul di notification shade.'); hideToastAfter(2500); }
+  else alert('Notif diblokir. Cek setting browser.');
 });
-
-// Tes notif
 document.getElementById('testNotifBtn').addEventListener('click', ()=>{
-  if(Notification.permission !== 'granted'){
-    alert('Izin notifikasi belum diberikan. Tap banner kuning atau tombol "Aktifkan Notifikasi HP" dulu.');
-    return;
-  }
-  kirimNotif('🧪 Tes Notifikasi', 'Kalau kamu melihat notifikasi ini di notification shade HP, berarti sudah benar!');
+  if(Notification.permission !== 'granted'){ alert('Belum diizinkan.'); return; }
+  kirimNotifBrowser('🧪 Tes Notifikasi', 'Kalau muncul di notif HP, berarti sudah benar!');
 });
 
-/* KIRIM NOTIFIKASI HP ASLI */
-function kirimNotif(judul, isi){
-  let ok = false;
-
-  // 1) Notification API — MUNCUL DI NOTIFIKASI SHADE HP
+function kirimNotifBrowser(judul, isi){
   if('Notification' in window && Notification.permission === 'granted'){
     try{
       const opts = {
-        body: isi,
-        icon: NOTIF_ICON,
-        badge: NOTIF_ICON,
-        tag: 'tabungan-harian',   // mengganti notif lama, tidak menumpuk
-        renotify: true,           // bunyi/vibrate lagi saat mengganti
-        requireInteraction: true, // tetap terlihat sampai user dismiss
-        silent: false,
-        dir: 'auto',
-        lang: 'id'
+        body: isi, icon: NOTIF_ICON, badge: NOTIF_ICON,
+        tag: 'tabungan-harian', renotify: true,
+        requireInteraction: true, silent: false
       };
-      // vibrate hanya didukung di beberapa browser
       if(state.haptic) opts.vibrate = [200, 100, 200];
-
       const n = new Notification(judul, opts);
-      n.onclick = ()=>{
-        window.focus();
-        n.close();
-      };
-      n.onshow = ()=>{
-        // auto close setelah 30 detik biar tidak menumpuk
-        setTimeout(()=>{ try{ n.close(); }catch(e){} }, 30000);
-      };
-      ok = true;
-    }catch(e){
-      console.warn('Notification API gagal:', e);
-    }
+      n.onclick = ()=>{ window.focus(); n.close(); };
+      n.onshow = ()=>{ setTimeout(()=>{ try{ n.close(); }catch(e){} }, 30000); };
+    }catch(e){}
   }
-
-  // 2) Toast di halaman — cadangan
   toast(judul, isi, true);
-
-  // 3) Bunyi
   beep();
-
-  // 4) Vibrate fallback
-  if(state.haptic && navigator.vibrate && !ok){
-    try{ navigator.vibrate([200, 100, 200]); }catch(e){}
-  }
-
-  return ok;
 }
 
-/* WAKE LOCK: cegah HP tidur selama tab terbuka */
+/* =========================================================
+   WAKE LOCK
+   ========================================================= */
 let wakeLock = null;
 async function requestWakeLock(){
   if(!('wakeLock' in navigator)) return;
-  try{
-    wakeLock = await navigator.wakeLock.request('screen');
-    wakeLock.addEventListener('release', ()=>{
-      // otomatis re-acquire saat tab kembali aktif
-    });
-  }catch(e){
-    console.warn('Wake lock gagal:', e);
-  }
+  try{ wakeLock = await navigator.wakeLock.request('screen'); }catch(e){}
 }
 document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'visible' && wakeLock === null){
-    requestWakeLock();
-  }
+  if(document.visibilityState === 'visible' && wakeLock === null) requestWakeLock();
 });
 
 /* =========================================================
-   TOAST
+   TOAST & BEEP
    ========================================================= */
 const toastEl = document.getElementById('toast');
 const toastTitle = document.getElementById('toastTitle');
@@ -1006,36 +1081,82 @@ function beep(){
 }
 
 /* =========================================================
-   PENGINGAT: cek tiap 20 detik
+   PENGINGAT UTAMA — browser + Telegram + call mode
    ========================================================= */
-const INTERVAL_NOTIF = 5*60*1000;
-function cekPengingat(){
+const INTERVAL_NOTIF = 5*60*1000;   // 5 menit
+const CALL_MODE_AFTER_MIN = 50;      // 50 menit sejak jam pengingat
+
+async function cekPengingat(){
   const now = new Date();
   const today = dayKey(now);
-  const sudahCoret = state.transactions.some(t=>t.date===today && t.type==='coret');
-  if(sudahCoret) return;
+
+  // Sudah coret → stop
+  if(state.transactions.some(t=>t.date===today && t.type==='coret')) return;
+  // Freeze → stop
   if(state.freezes.includes(today)) return;
 
-  const jamList = [state.jam];
-  if(state.jam2 && state.jam2>0) jamList.push(state.jam2);
-  const jamAwal = Math.min(...jamList);
-  if(now.getHours() < jamAwal) return;
+  // Belum masuk jam pengingat?
+  const nowMinutes = now.getHours()*60 + now.getMinutes();
+  const jamMinutes = state.jam*60;
+  if(nowMinutes < jamMinutes) return;
 
+  // Jeda 5 menit?
   const last = Number(state.lastNotif)||0;
-  if(now.getTime()-last < INTERVAL_NOTIF) return;
+  if(now.getTime() - last < INTERVAL_NOTIF) return;
+
+  // Tentukan apakah sudah masuk mode panggilan darurat
+  const elapsedSinceJam = nowMinutes - jamMinutes;
+  const callMode = elapsedSinceJam >= CALL_MODE_AFTER_MIN;
+  const elapsedText = elapsedSinceJam >= 60
+    ? `${Math.floor(elapsedSinceJam/60)} jam ${elapsedSinceJam%60} menit`
+    : `${elapsedSinceJam} menit`;
 
   state.lastNotif = now.getTime();
   saveState();
 
-  // Kirim notifikasi HP
-  kirimNotif(
-    '⏰ Belum coret hari ini!',
-    `Setoran ${rupiah(state.harian)} belum dicatat. Buka aplikasi & klik "Coret Hari Ini". Pengingat akan muncul lagi 5 menit kemudian bila masih belum dicoret.`
-  );
+  // === 1) BROWSER NOTIFIKASI ===
+  if(callMode){
+    kirimNotifBrowser('📞 CALLING... Belum coret!',
+      `Sudah ${elapsedText} kamu belum coret. Buka aplikasi sekarang!`);
+  } else {
+    kirimNotifBrowser('⏰ Belum coret hari ini!',
+      `Setoran ${rupiah(state.harian)} belum dicatat. Klik "Coret Hari Ini".`);
+  }
+
+  // === 2) TELEGRAM ===
+  if(state.tgEnabled){
+    const { chatIds } = tgConfig();
+    if(chatIds.length > 0){
+      if(callMode){
+        await sendTelegramUrgent(`Sudah <b>${elapsedText}</b> kamu belum coret!`);
+      } else {
+        await sendTelegram(
+          `⏰ <b>Belum coret hari ini!</b>\n\n` +
+          `Setoran ${rupiah(state.harian)} belum dicatat.\n` +
+          `Buka aplikasi dan klik <b>Coret Hari Ini</b>.\n\n` +
+          `<i>Pengingat muncul lagi 5 menit kemudian.</i>`
+        );
+      }
+    }
+  }
+
+  // === 3) HAPTIC ===
+  if(state.haptic && navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+
+/* Cek laporan harian */
+async function cekLaporanHarian(){
+  if(!state.tgEnabled) return;
+  const now = new Date();
+  const hour = now.getHours();
+  const today = dayKey();
+  if(hour === state.tgSummaryHour && state.tgLastSummaryDate !== today){
+    await sendDailySummary();
+  }
 }
 
 /* =========================================================
-   RENDER UTAMA
+   RENDER
    ========================================================= */
 function render(){
   const today = dayKey();
@@ -1045,10 +1166,8 @@ function render(){
   const sisa = Math.max(0, target-total);
 
   document.getElementById('todayLabel').textContent = tanggalID(today);
-  document.getElementById('total').innerHTML =
-    rupiah(total) + (target>0 ? ` <small>/ ${rupiah(target)}</small>` : '');
-  document.getElementById('targetInfo').textContent =
-    target>0 ? 'Target '+rupiah(target) : 'Target belum diatur';
+  document.getElementById('total').innerHTML = rupiah(total) + (target>0 ? ` <small>/ ${rupiah(target)}</small>` : '');
+  document.getElementById('targetInfo').textContent = target>0 ? 'Target '+rupiah(target) : 'Target belum diatur';
   document.getElementById('barFill').style.width = persen+'%';
   document.getElementById('persen').textContent = persen.toFixed(1)+'%';
   document.getElementById('sisa').textContent = target>0 ? 'Sisa '+rupiah(sisa) : '—';
@@ -1056,14 +1175,11 @@ function render(){
   const tr = getTrend();
   const trEl = document.getElementById('trendBadge');
   trEl.className = 'trend '+tr.dir;
-  trEl.textContent = tr.dir==='up' ? '↑'+tr.pct.toFixed(0)+'%'
-                   : tr.dir==='down' ? '↓'+tr.pct.toFixed(0)+'%'
-                   : '—';
+  trEl.textContent = tr.dir==='up'?'↑'+tr.pct.toFixed(0)+'%':tr.dir==='down'?'↓'+tr.pct.toFixed(0)+'%':'—';
 
   const btn = document.getElementById('coretBtn');
   const coretToday = state.transactions.filter(t=>t.date===today && t.type==='coret');
-  const sudah = coretToday.length > 0;
-  if(sudah){
+  if(coretToday.length > 0){
     const jumlah = coretToday.reduce((s,t)=>s+t.amount,0);
     btn.classList.add('done');
     btn.textContent = `✓ Sudah dicoret (${rupiah(jumlah)}) — klik untuk batalkan`;
@@ -1078,10 +1194,9 @@ function render(){
   document.getElementById('drawerSub').textContent = `${rupiah(total)} • ${getStreak()}🔥`;
 
   const freezeBtn = document.getElementById('freezeBtn');
-  const isFrozenToday = state.freezes.includes(today);
-  if(isFrozenToday){
+  if(state.freezes.includes(today)){
     freezeBtn.classList.add('frozen');
-    freezeBtn.textContent = '❄️ Sedang Frozen — klik untuk batalkan';
+    freezeBtn.textContent = '❄️ Frozen — klik batalkan';
     freezeBtn.disabled = false;
   } else if(!canFreeze()){
     freezeBtn.classList.remove('frozen');
@@ -1106,19 +1221,16 @@ function render(){
 }
 
 function renderPresets(){
-  const wrap = document.getElementById('presets');
   const presets = (state.presets && state.presets.length) ? state.presets : [5000,10000,20000,50000,100000];
-  wrap.innerHTML = presets.map(p=>{
+  document.getElementById('presets').innerHTML = presets.map(p=>{
     const lbl = p>=1000000 ? (p/1000000)+'jt' : p>=1000 ? (p/1000)+'rb' : p;
     return `<button class="preset" data-amt="${p}">${lbl}</button>`;
   }).join('');
 }
 document.getElementById('presets').addEventListener('click', e=>{
-  const btn = e.target.closest('.preset');
-  if(!btn) return;
+  const btn = e.target.closest('.preset'); if(!btn) return;
   const amt = Number(btn.dataset.amt)||0;
-  if(amt<=0) return;
-  addCoret(amt);
+  if(amt>0) addCoret(amt);
 });
 
 /* =========================================================
@@ -1134,11 +1246,16 @@ function addCoret(amount, opts={}){
   });
   const baruAch = checkAchievements();
   const baruMile = checkMilestones();
+  state.lastNotif = 0;   // reset timer pengingat
   saveState();
   document.getElementById('noteInput').value = '';
   haptic();
   render();
   showCelebration(baruAch, baruMile);
+
+  // FITUR: Konfirmasi via Telegram
+  if(state.tgEnabled) sendConfirmAfterCoret(Number(amount)||0);
+
   if(baruAch.length===0 && baruMile.length===0){
     toast('Tercatat ✅', `${rupiah(amount)} berhasil disimpan.`);
     hideToastAfter(2000);
@@ -1160,10 +1277,9 @@ document.getElementById('coretBtn').addEventListener('click', ()=>{
   const today = dayKey();
   const coretToday = state.transactions.filter(t=>t.date===today && t.type==='coret');
   if(coretToday.length > 0){
-    if(!confirm('Batalkan coretan hari ini? Semua setoran hari ini akan dihapus.')) return;
+    if(!confirm('Batalkan coretan hari ini?')) return;
     state.transactions = state.transactions.filter(t=> !(t.date===today && t.type==='coret'));
-    saveState();
-    render();
+    saveState(); render();
     toast('Dibatalkan','Coretan hari ini dihapus.');
     return;
   }
@@ -1178,15 +1294,10 @@ document.getElementById('topupBtn').addEventListener('click', ()=>{
   const val = parseRupiah(input);
   if(val<=0){ alert('Nominal tidak valid.'); return; }
   const note = prompt('Catatan top-up (opsional):', '') || '';
-  state.transactions.push({
-    id:uid(), date:dayKey(), amount:val,
-    note:note.trim(), tag:'topup', type:'topup'
-  });
+  state.transactions.push({ id:uid(), date:dayKey(), amount:val, note:note.trim(), tag:'topup', type:'topup' });
   const baruAch = checkAchievements();
   const baruMile = checkMilestones();
-  saveState();
-  haptic();
-  render();
+  saveState(); haptic(); render();
   showCelebration(baruAch, baruMile);
   if(baruAch.length===0 && baruMile.length===0){
     toast('Top-up berhasil 💰', `${rupiah(val)} ditambahkan.`);
@@ -1203,12 +1314,8 @@ document.getElementById('editBtn').addEventListener('click', ()=>{
   const val = parseRupiah(input);
   if(val<=0){ alert('Nominal harus lebih dari 0.'); return; }
   state.transactions = state.transactions.filter(t=> !(t.date===today && t.type==='coret'));
-  state.transactions.push({
-    id:uid(), date:today, amount:val,
-    note:'', tag:'harian', type:'coret'
-  });
-  saveState();
-  render();
+  state.transactions.push({ id:uid(), date:today, amount:val, note:'', tag:'harian', type:'coret' });
+  saveState(); render();
   toast('Tersimpan ✅', `Coretan hari ini: ${rupiah(val)}`);
   hideToastAfter(2000);
 });
@@ -1217,40 +1324,33 @@ document.getElementById('freezeBtn').addEventListener('click', ()=>{
   const today = dayKey();
   if(state.freezes.includes(today)){
     state.freezes = state.freezes.filter(f=>f!==today);
-    saveState();
-    render();
+    saveState(); render();
     toast('Freeze dibatalkan', 'Streak kembali normal.');
     return;
   }
   if(!canFreeze()){ alert('Freeze sudah dipakai dalam 7 hari terakhir.'); return; }
   state.freezes.push(today);
   checkAchievements();
-  saveState();
-  haptic();
-  render();
-  toast('❄️ Streak dibekukan', 'Hari ini tidak dihitung putus. Streak tetap jalan.');
+  saveState(); haptic(); render();
+  toast('❄️ Streak dibekukan', 'Streak tetap jalan.');
   hideToastAfter(2500);
 });
 
 document.getElementById('shareBtn').addEventListener('click', async ()=>{
   const total = getTotal();
   const target = Number(state.target)||0;
-  const text = `💰 Tabungan Harian Pro\n`+
-    `Total: ${rupiah(total)}\n`+
-    (target>0?`Target: ${rupiah(target)} (${((total/target)*100).toFixed(1)}%)\n`:'')+
+  const text = `💰 Tabungan Harian Pro\nTotal: ${rupiah(total)}\n` +
+    (target>0?`Target: ${rupiah(target)} (${((total/target)*100).toFixed(1)}%)\n`:'') +
     `Streak: ${getStreak()} hari 🔥\n#TabunganHarian`;
   if(navigator.share){
     try{ await navigator.share({title:'Tabungan Harian Pro', text}); return; }catch(e){}
   }
-  try{
-    await navigator.clipboard.writeText(text);
-    toast('Disalin 📋','Progress disalin ke clipboard.');
-    hideToastAfter(2500);
-  }catch(e){ alert(text); }
+  try{ await navigator.clipboard.writeText(text); toast('Disalin 📋','Progress disalin.'); hideToastAfter(2500); }
+  catch(e){ alert(text); }
 });
 
 /* =========================================================
-   ACHIEVEMENTS, KALENDER, HEATMAP, DLL (sama seperti v3)
+   ACHIEVEMENTS, KALENDER, HEATMAP, CHART, DLL
    ========================================================= */
 function renderAchievements(){
   document.getElementById('achievements').innerHTML = ACHS.map(a=>{
@@ -1268,8 +1368,7 @@ function renderCalendar(){
   const firstDay = new Date(y,m,1).getDay();
   const daysInMonth = new Date(y,m+1,0).getDate();
   const todayK = dayKey();
-  const coretDays = getCoretDays();
-  const freezes = new Set(state.freezes);
+  const coretDays = getCoretDays(), freezes = new Set(state.freezes);
 
   document.getElementById('calMonthLabel').textContent =
     new Date(y,m,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
@@ -1279,23 +1378,16 @@ function renderCalendar(){
   for(let i=0;i<firstDay;i++) html += `<div class="cal-day empty-cal"></div>`;
   for(let d=1;d<=daysInMonth;d++){
     const key = `${y}-${pad(m+1)}-${pad(d)}`;
-    const done = coretDays.has(key);
-    const isFrozen = freezes.has(key);
-    const isToday = key===todayK;
+    const done = coretDays.has(key), isFrozen = freezes.has(key), isToday = key===todayK;
     let cls = 'cal-day';
-    if(done) cls += ' done';
-    else if(isFrozen) cls += ' frozen';
+    if(done) cls += ' done'; else if(isFrozen) cls += ' frozen';
     if(isToday) cls += ' today';
     html += `<div class="${cls}" title="${tanggalID(key)}">${d}</div>`;
   }
   document.getElementById('calendar').innerHTML = html;
 }
-document.getElementById('calPrev').addEventListener('click',()=>{
-  calViewMonth.setMonth(calViewMonth.getMonth()-1); renderCalendar();
-});
-document.getElementById('calNext').addEventListener('click',()=>{
-  calViewMonth.setMonth(calViewMonth.getMonth()+1); renderCalendar();
-});
+document.getElementById('calPrev').addEventListener('click', ()=>{ calViewMonth.setMonth(calViewMonth.getMonth()-1); renderCalendar(); });
+document.getElementById('calNext').addEventListener('click', ()=>{ calViewMonth.setMonth(calViewMonth.getMonth()+1); renderCalendar(); });
 
 function renderHeatmap(){
   const year = new Date().getFullYear();
@@ -1303,8 +1395,7 @@ function renderHeatmap(){
   const perDay = {};
   state.transactions.forEach(t=>{
     if(!t.date.startsWith(year+'-')) return;
-    const amt = t.type==='minus' ? -t.amount : t.amount;
-    perDay[t.date] = (perDay[t.date]||0) + amt;
+    perDay[t.date] = (perDay[t.date]||0) + (t.type==='minus'?-t.amount:t.amount);
   });
   const values = Object.values(perDay).filter(v=>v>0);
   const maxVal = values.length ? Math.max(...values) : 1;
@@ -1315,30 +1406,24 @@ function renderHeatmap(){
     const daysInMonth = new Date(year, m+1, 0).getDate();
     let col = '<div class="heatmap-col">';
     for(let d=1; d<=31; d++){
-      if(d > daysInMonth){
-        col += `<div class="heatmap-cell" style="visibility:hidden"></div>`;
-        continue;
-      }
+      if(d > daysInMonth){ col += `<div class="heatmap-cell" style="visibility:hidden"></div>`; continue; }
       const key = `${year}-${pad(m+1)}-${pad(d)}`;
-      const val = perDay[key] || 0;
+      const val = perDay[key]||0;
       const isFrozen = state.freezes.includes(key);
       let cls = 'heatmap-cell';
       if(isFrozen) cls += ' frozen';
       else if(val > 0){
-        const ratio = val / maxVal;
-        if(ratio >= 0.75) cls += ' level4';
-        else if(ratio >= 0.5) cls += ' level3';
-        else if(ratio >= 0.25) cls += ' level2';
+        const r = val/maxVal;
+        if(r>=0.75) cls += ' level4';
+        else if(r>=0.5) cls += ' level3';
+        else if(r>=0.25) cls += ' level2';
         else cls += ' level1';
       }
       col += `<div class="${cls}" title="${tanggalID(key)}: ${rupiah(val)}"></div>`;
     }
-    col += '</div>';
-    cols.push(col);
+    col += '</div>'; cols.push(col);
   }
-  const daysLbl = '<div class="heatmap-days">' +
-    [1,5,10,15,20,25,31].map(d=>`<div class="heatmap-day-lbl">${d}</div>`).join('') +
-    '</div>';
+  const daysLbl = '<div class="heatmap-days">' + [1,5,10,15,20,25,31].map(d=>`<div class="heatmap-day-lbl">${d}</div>`).join('') + '</div>';
   wrap.innerHTML = `${monthsHtml}<div class="heatmap-inner">${daysLbl}<div class="heatmap-body">${cols.join('')}</div></div>`;
 }
 
@@ -1347,8 +1432,7 @@ function renderChart(){
   for(let i=6;i>=0;i--){
     const d = new Date(); d.setDate(d.getDate()-i);
     const k = dayKey(d);
-    const val = state.transactions.filter(t=>t.date===k)
-      .reduce((s,t)=> s + (t.type==='minus'?-t.amount:t.amount), 0);
+    const val = state.transactions.filter(t=>t.date===k).reduce((s,t)=> s+(t.type==='minus'?-t.amount:t.amount),0);
     days.push({key:k, val, label:hariSingkat(k)});
   }
   const max = Math.max(...days.map(d=>d.val), 1);
@@ -1367,22 +1451,16 @@ function renderMonthlyStats(){
   state.transactions.forEach(t=>{
     if(!t.date.startsWith(year+'-')) return;
     const m = t.date.slice(5,7);
-    if(!perMonth[m]) perMonth[m] = {total:0, count:0, max:0};
-    const amt = t.type==='minus' ? -t.amount : t.amount;
-    perMonth[m].total += amt;
-    perMonth[m].count++;
-    perMonth[m].max = Math.max(perMonth[m].max, amt);
+    if(!perMonth[m]) perMonth[m] = {total:0};
+    perMonth[m].total += (t.type==='minus'?-t.amount:t.amount);
   });
-  const monthNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  const currentMonth = pad(new Date().getMonth()+1);
-  document.getElementById('monthlyGrid').innerHTML = monthNames.map((name, i)=>{
-    const m = pad(i+1);
-    const data = perMonth[m] || {total:0, count:0, max:0};
-    const cls = m === currentMonth ? 'monthly-item current' : 'monthly-item';
-    return `<div class="${cls}">
-      <div class="mname">${name}</div>
-      <div class="mval">${data.total>0 ? rupiah(data.total) : '—'}</div>
-    </div>`;
+  const names = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const cur = pad(new Date().getMonth()+1);
+  document.getElementById('monthlyGrid').innerHTML = names.map((name,i)=>{
+    const m = pad(i+1), data = perMonth[m]||{total:0};
+    const cls = m===cur ? 'monthly-item current' : 'monthly-item';
+    return `<div class="${cls}"><div class="mname">${name}</div>
+      <div class="mval">${data.total>0 ? rupiah(data.total) : '—'}</div></div>`;
   }).join('');
 }
 
@@ -1408,17 +1486,13 @@ function renderRiwayat(){
     const isMinus = t.type === 'minus';
     const sign = isMinus ? '-' : '+';
     let tagClass = '';
-    if(t.type === 'topup') tagClass = 'topup';
-    else if(t.type === 'minus') tagClass = 'minus';
-    else if(t.tag === 'bonus' || t.tag === 'hadiah') tagClass = 'bonus';
+    if(t.type==='topup') tagClass='topup';
+    else if(t.type==='minus') tagClass='minus';
+    else if(t.tag==='bonus'||t.tag==='hadiah') tagClass='bonus';
     const noteHtml = t.note ? `<div class="note">${escapeHtml(t.note)}</div>` : '';
     const tagHtml = t.tag ? `<span class="tag ${tagClass}">${escapeHtml(t.tag)}</span>` : '';
     return `<div class="riwayat-item">
-      <div class="info">
-        <div class="tgl">${tanggalID(t.date)}</div>
-        ${noteHtml}
-        ${tagHtml}
-      </div>
+      <div class="info"><div class="tgl">${tanggalID(t.date)}</div>${noteHtml}${tagHtml}</div>
       <div class="nom ${isMinus?'minus':''}">${sign} ${rupiah(t.amount)}</div>
     </div>`;
   }).join('');
@@ -1430,17 +1504,16 @@ document.getElementById('rangeStart').addEventListener('change', renderRiwayat);
 document.getElementById('rangeEnd').addEventListener('change', renderRiwayat);
 
 function renderEta(){
-  const total = getTotal();
-  const target = Number(state.target)||0;
+  const total = getTotal(), target = Number(state.target)||0;
   const box = document.getElementById('eta');
   if(target<=0){ box.innerHTML = 'Atur target dulu di Pengaturan.'; return; }
   if(total>=target){
-    box.innerHTML = `🎉 <strong>Target tercapai!</strong><br><span class="small">Kamu berhasil mengumpulkan ${rupiah(total)}</span>`;
+    box.innerHTML = `🎉 <strong>Target tercapai!</strong><br><span class="small">${rupiah(total)}</span>`;
     return;
   }
   const sisa = target - total;
   const coretDays = getCoretDays().size;
-  const avg = coretDays >= 3 ? total/coretDays : Number(state.harian)||0;
+  const avg = coretDays>=3 ? total/coretDays : Number(state.harian)||0;
   if(avg<=0){ box.innerHTML = 'Atur setoran harian dulu.'; return; }
   const hari = Math.ceil(sisa/avg);
   const tglSelesai = new Date();
@@ -1448,19 +1521,17 @@ function renderEta(){
   const tglStr = tglSelesai.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
   box.innerHTML = `Sisa <strong>${rupiah(sisa)}</strong><br>
     <span class="small">Rata-rata ${rupiah(avg)}/hari → <strong>± ${hari} hari lagi</strong><br>
-    Estimasi selesai: ${tglStr}</span>`;
+    Estimasi: ${tglStr}</span>`;
 }
 
 /* =========================================================
    DRAWER NAV
    ========================================================= */
-const PAGE_TITLES = {
-  home:'Beranda', riwayat:'Riwayat', statistik:'Statistik',
-  kalender:'Kalender', pengaturan:'Pengaturan'
-};
+const PAGE_TITLES = {home:'Beranda', riwayat:'Riwayat', statistik:'Statistik', kalender:'Kalender', pengaturan:'Pengaturan'};
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('drawerOverlay');
 const drawerNav = document.getElementById('drawerNav');
+
 function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
 function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
 document.getElementById('menuBtn').addEventListener('click', openDrawer);
@@ -1472,17 +1543,12 @@ drawerNav.addEventListener('click', e=>{
 });
 function navigateTo(target){
   if(!PAGE_TITLES[target]) target = 'home';
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.toggle('active', p.dataset.page===target);
-  });
-  drawerNav.querySelectorAll('.nav-item').forEach(a=>{
-    a.classList.toggle('active', a.dataset.target===target);
-  });
+  document.querySelectorAll('.page').forEach(p=> p.classList.toggle('active', p.dataset.page===target));
+  drawerNav.querySelectorAll('.nav-item').forEach(a=> a.classList.toggle('active', a.dataset.target===target));
   document.getElementById('pageTitle').textContent = PAGE_TITLES[target];
   if(target==='kalender'){ calViewMonth = new Date(); renderCalendar(); renderHeatmap(); }
   if(target==='statistik'){ renderChart(); renderMonthlyStats(); }
   if(target==='riwayat'){ renderRiwayat(); }
-  if(target==='pengaturan'){ updatePermBanner(); }
   state.currentPage = target; saveState();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1493,8 +1559,7 @@ window.addEventListener('scroll', ()=>{
 document.getElementById('themeBtn').addEventListener('click', ()=>{
   state.theme = state.theme==='light'?'dark':state.theme==='dark'?'auto':'light';
   saveState(); applyTheme();
-  const names = {dark:'Gelap', light:'Terang', auto:'Auto'};
-  toast('Tema: '+names[state.theme], 'Tema aplikasi diubah.');
+  toast('Tema: '+{dark:'Gelap', light:'Terang', auto:'Auto'}[state.theme], 'Tema diubah.');
   hideToastAfter(1500);
 });
 
@@ -1503,14 +1568,20 @@ document.getElementById('themeBtn').addEventListener('click', ()=>{
    ========================================================= */
 const inpJam = document.getElementById('inpJam');
 const inpJam2 = document.getElementById('inpJam2');
+const inpTgSummaryHour = document.getElementById('inpTgSummaryHour');
+
 for(let h=0;h<24;h++){
-  const o1 = document.createElement('option'); o1.value=h; o1.textContent=pad(h)+':00';
-  inpJam.appendChild(o1);
+  const o = document.createElement('option'); o.value=h; o.textContent=pad(h)+':00';
+  inpJam.appendChild(o);
 }
 inpJam2.innerHTML = '<option value="">(Nonaktif)</option>';
 for(let h=0;h<24;h++){
   const o = document.createElement('option'); o.value=h; o.textContent=pad(h)+':00';
   inpJam2.appendChild(o);
+}
+for(let h=6;h<24;h++){
+  const o = document.createElement('option'); o.value=h; o.textContent=pad(h)+':00';
+  inpTgSummaryHour.appendChild(o);
 }
 
 function isiForm(){
@@ -1523,14 +1594,18 @@ function isiForm(){
   document.getElementById('inpHaptic').checked = !!state.haptic;
   document.getElementById('inpTheme').value = state.theme;
   document.getElementById('inpApkUrl').value = state.apkUrl || '';
+  // Telegram
+  document.getElementById('inpTgEnabled').checked = !!state.tgEnabled;
+  document.getElementById('inpTgToken').value = state.tgToken || DEFAULT_TG_TOKEN;
+  document.getElementById('inpTgChatId').value = state.tgChatId || '';
+  inpTgSummaryHour.value = state.tgSummaryHour || 21;
 }
 
 document.getElementById('saveBtn').addEventListener('click', ()=>{
   const t = Number(document.getElementById('inpTarget').value);
   const h = Number(document.getElementById('inpHarian').value);
   if(t<=0||h<=0){ alert('Target dan setoran harus lebih dari 0.'); return; }
-  const presetsRaw = document.getElementById('inpPresets').value;
-  const presets = presetsRaw.split(',').map(s=>parseRupiah(s)).filter(n=>n>0);
+  const presets = document.getElementById('inpPresets').value.split(',').map(s=>parseRupiah(s)).filter(n=>n>0);
   state.target = t;
   state.harian = h;
   state.presets = presets.length ? presets : [5000,10000,20000,50000,100000];
@@ -1540,11 +1615,31 @@ document.getElementById('saveBtn').addEventListener('click', ()=>{
   state.haptic = document.getElementById('inpHaptic').checked;
   state.theme = document.getElementById('inpTheme').value;
   state.apkUrl = document.getElementById('inpApkUrl').value.trim();
-  saveState();
-  applyTheme();
-  render();
+  saveState(); applyTheme(); render();
   toast('Tersimpan ✅', 'Pengaturan diperbarui.');
   hideToastAfter(2000);
+});
+
+/* Telegram settings */
+document.getElementById('tgSaveBtn').addEventListener('click', ()=>{
+  state.tgEnabled = document.getElementById('inpTgEnabled').checked;
+  state.tgToken = document.getElementById('inpTgToken').value.trim();
+  state.tgChatId = document.getElementById('inpTgChatId').value.trim();
+  state.tgSummaryHour = Number(inpTgSummaryHour.value) || 21;
+  saveState();
+  toast('Konfigurasi bot tersimpan 🤖', state.tgEnabled ? 'Notif Telegram aktif.' : 'Notif Telegram nonaktif.');
+  hideToastAfter(2500);
+});
+
+document.getElementById('tgTestBtn').addEventListener('click', testBotConnection);
+document.getElementById('tgDetectBtn').addEventListener('click', detectChatId);
+document.getElementById('tgBackupBtn').addEventListener('click', sendBackupViaTelegram);
+document.getElementById('tgSummaryBtn').addEventListener('click', async ()=>{
+  const { chatIds } = tgConfig();
+  if(chatIds.length===0){ alert('Set chat ID dulu.'); return; }
+  await sendDailySummary();
+  toast('Laporan terkirim 📊', 'Cek Telegram kamu.');
+  hideToastAfter(2500);
 });
 
 /* BACKUP */
@@ -1566,22 +1661,19 @@ document.getElementById('copyBtn').addEventListener('click', async ()=>{
     await navigator.clipboard.writeText(JSON.stringify(state));
     toast('Tersalin 📋','Data tersalin ke clipboard.');
     hideToastAfter(2500);
-  }catch(e){ alert('Gagal menyalin. Gunakan Export JSON.'); }
+  }catch(e){ alert('Gagal menyalin.'); }
 });
 
-document.getElementById('importBtn').addEventListener('click', ()=>{
-  document.getElementById('importFile').click();
-});
+document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change', e=>{
   const file = e.target.files[0]; if(!file) return;
   const reader = new FileReader();
   reader.onload = ev=>{
     try{
       const data = JSON.parse(ev.target.result);
-      if(!confirm('Import akan MENGGANTI semua data saat ini. Lanjutkan?')) return;
+      if(!confirm('Import akan MENGGANTI semua data. Lanjutkan?')) return;
       state = {...DEFAULT, ...data, transactions:data.transactions||[]};
-      saveState();
-      isiForm(); render(); navigateTo(state.currentPage||'home');
+      saveState(); isiForm(); render(); navigateTo(state.currentPage||'home');
       toast('Restore berhasil ✅', `${state.transactions.length} transaksi dipulihkan.`);
       hideToastAfter(3000);
     }catch(err){ alert('File tidak valid: '+err.message); }
@@ -1591,9 +1683,8 @@ document.getElementById('importFile').addEventListener('change', e=>{
 });
 
 document.getElementById('resetBtn').addEventListener('click', ()=>{
-  if(!confirm('⚠️ Hapus SEMUA data? Tidak bisa dibatalkan.')) return;
+  if(!confirm('⚠️ Hapus SEMUA data?')) return;
   if(!confirm('Yakin? Semua transaksi & achievement akan hilang.')) return;
-  if(!confirm('Konfirmasi terakhir: hapus semua data?')) return;
   state = {...DEFAULT};
   saveState(); isiForm(); render();
   toast('Data direset','Semua data berhasil dihapus.');
@@ -1603,18 +1694,10 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
 /* APK & PWA */
 document.getElementById('apkBtn').addEventListener('click', ()=>{
   if(state.apkUrl){
-    if(confirm('Download APK dari:\n'+state.apkUrl+'\n\nLanjutkan?')){
-      window.open(state.apkUrl,'_blank');
-    }
+    if(confirm('Download APK dari:\n'+state.apkUrl+'\n\nLanjutkan?')) window.open(state.apkUrl,'_blank');
     return;
   }
-  const msg = 'Untuk membuat APK:\n\n'+
-    '1. Deploy HTML ke Vercel (vercel.com/drop)\n'+
-    '2. Buka pwabuilder.com, masukkan URL Vercel\n'+
-    '3. Generate package Android\n'+
-    '4. Upload APK ke hosting\n'+
-    '5. Tempel link APK di Pengaturan → URL APK\n\n'+
-    'Buka PWABuilder sekarang?';
+  const msg = 'Untuk membuat APK:\n\n1. Deploy ke Vercel\n2. Buka pwabuilder.com\n3. Generate package Android\n4. Upload & tempel link di sini\n\nBuka PWABuilder?';
   if(confirm(msg)) window.open('https://www.pwabuilder.com/','_blank');
 });
 
@@ -1626,7 +1709,7 @@ document.getElementById('apkBtn').addEventListener('click', ()=>{
   const iconUri = 'data:image/svg+xml;base64,'+btoa(iconSvg);
   const manifest = {
     name:'Tabungan Harian Pro', short_name:'Tabungan',
-    description:'Tabungan harian dengan pengingat HP',
+    description:'Tabungan harian dengan pengingat',
     start_url:'.', display:'standalone',
     background_color:'#0a0e1a', theme_color:'#0a0e1a',
     icons:[
@@ -1639,7 +1722,6 @@ document.getElementById('apkBtn').addEventListener('click', ()=>{
   link.rel='manifest'; link.href=URL.createObjectURL(blob);
   document.head.appendChild(link);
 })();
-
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e=>{
   e.preventDefault(); deferredPrompt = e;
@@ -1650,10 +1732,7 @@ document.getElementById('pwaBtn').addEventListener('click', async ()=>{
   deferredPrompt.prompt();
   const c = await deferredPrompt.userChoice;
   deferredPrompt = null;
-  if(c.outcome==='accepted'){
-    toast('Terinstall 🎉','Ditambahkan ke home screen.');
-    hideToastAfter(2500);
-  }
+  if(c.outcome==='accepted'){ toast('Terinstall 🎉','Ditambahkan ke home screen.'); hideToastAfter(2500); }
 });
 
 /* =========================================================
@@ -1663,37 +1742,26 @@ isiForm();
 updateMotivation();
 render();
 navigateTo(state.currentPage || 'home');
-
-// Setup auto-request permission
 setupAutoRequest();
-
-// Cek permission saat init
-if('Notification' in window && Notification.permission === 'granted'){
-  // Minta wake lock otomatis
-  requestWakeLock();
-}
-
-// Update banner status
 updatePermBanner();
+if('Notification' in window && Notification.permission === 'granted') requestWakeLock();
 
-// Timer pengingat
+// Timer utama: pengingat (cek tiap 20 detik)
 setInterval(cekPengingat, 20000);
 window.addEventListener('focus', cekPengingat);
 document.addEventListener('visibilitychange', ()=>{
-  if(!document.hidden){
-    cekPengingat();
-    if(wakeLock === null) requestWakeLock();
-  }
+  if(!document.hidden){ cekPengingat(); if(wakeLock===null) requestWakeLock(); }
 });
-
 setTimeout(cekPengingat, 1500);
+
+// Timer laporan harian (cek tiap 1 menit)
+setInterval(cekLaporanHarian, 60000);
 
 // Deteksi pergantian hari
 setInterval(()=>{
   const label = tanggalID(dayKey());
   if(document.getElementById('todayLabel').textContent !== label){
-    updateMotivation();
-    render();
+    updateMotivation(); render();
   }
 }, 60000);
 </script>
