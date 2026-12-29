@@ -1,10 +1,16 @@
 // ============================================
-// KONFIGURASI SUPABASE
+// KONFIGURASI SUPABASE - ZYANOX PORTFOLIO
+// Ganti kunci di sini jika diperlukan
 // ============================================
-// Hanya publishable/anon key di sini. Aman untuk client.
-// SUPABASE_SECRET_KEY hanya untuk server/edge function.
-// Segera rotate secret key yang pernah bocor di chat publik.
-// ============================================
+const SUPABASE_CONFIG = {
+  url: "https://dmnvrorzgteksqcgvbsv.supabase.co",
+  publishableKey: "sb_publishable_Pm7Wl4gm9F2HEwVyFUZdMg_yu2vKrEp",
+  // SECRET KEY tidak boleh dipakai di frontend. Hanya untuk server/edge function.
+  jwksUrl: "https://dmnvrorzgteksqcgvbsv.supabase.co/auth/v1/.well-known/jwks.json",
+};
 
-export const SUPABASE_URL = "https://dmnvrorzgteksqcgvbsv.supabase.co";
-export const SUPABASE_ANON_KEY = "sb_publishable_9lXeeQK5J-soRNstsO03VQ_4lyd8N27";
+// Inisialisasi client Supabase
+const sb = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey);
+
+// ===== KONFIGURASI ADMIN =====
+const ADMIN_PASSWORD = "admin123"; // GANTI password admin kamu di sini
