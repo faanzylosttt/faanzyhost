@@ -502,32 +502,75 @@
 
     // ============ DATA LOADING ============
     async function loadAll() {
-      const [settingsRes, linksRes, productsRes, testiRes, faqRes] = await Promise.all([
-        supabase.from('settings').select('key, value'),
-        supabase.from('links').select('*').eq('is_active', true).order('sort_order').order('id'),
-        supabase.from('products').select('*').eq('is_active', true).order('sort_order').order('id'),
-        supabase.from('testimonials').select('*').eq('is_active', true).order('sort_order').order('id'),
-        supabase.from('faq').select('*').eq('is_active', true).order('sort_order').order('id')
-      ]);
-      const map = {};
-      (settingsRes.data || []).forEach(r => map[r.key] = r.value);
-      state.site = map.site || {};
-      state.appearance = map.appearance || {};
-      state.seo = map.seo || {};
-      state.links = linksRes.data || [];
-      state.products = productsRes.data || [];
-      state.testimonials = testiRes.data || [];
-      state.faq = faqRes.data || [];
-    }
+  const queries = await Promise.all([
+    supabase.from('settings')
+      .select('key, value')
+      .eq('is_public', true),
 
-    async function trackView() {
-      try {
-        await supabase.from('page_views').insert({
-          path: location.pathname,
-          referrer: document.referrer || null
-        });
-      } catch (_) {}
+    supabase.from('links')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order')
+      .order('id'),
+
+    supabase.from('products')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order')
+      .order('id'),
+
+    supabase.from('testimonials')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order')
+      .order('id'),
+
+    supabase.from('faq')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order')
+      .order('id')
+  ]);
+
+  const names = [
+    'settings',
+    'links',
+    'products',
+    'testimonials',
+    'faq'
+  ];
+
+  queries.forEach((res, index) => {
+    if (res.error) {
+      console.error(
+        `Supabase error [${names[index]}]:`,
+        res.error
+      );
+      throw new Error(
+        `${names[index]}: ${res.error.message}`
+      );
     }
+  });
+
+  const [settingsRes, linksRes, productsRes, testiRes, faqRes] = queries;
+
+  const map = {};
+
+  (settingsRes.data || []).forEach(r => {
+    map[r.key] = r.value;
+  });
+
+  state.site = map.site || {};
+  state.appearance = map.appearance || {};
+  state.seo = map.seo || {};
+
+  state.links = linksRes.data || [];
+  state.products = productsRes.data || [];
+  state.testimonials = testiRes.data || [];
+  state.faq = faqRes.data || [];
+
+  console.log('Supabase berhasil dimuat:', state);
+}
 
     // ============ RENDER: MAINTENANCE ============
     function renderMaintenance() {
