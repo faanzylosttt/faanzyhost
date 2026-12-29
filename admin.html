@@ -8,84 +8,100 @@
 <script src="config.js"></script>
 <style>
 :root{
-  --bg:#07070d; --card:rgba(255,255,255,.045); --border:rgba(255,255,255,.09);
-  --text:#f2f3f7; --muted:#9aa0b4; --accent:#7c6cff; --accent2:#00e0c6; --red:#ff5c7a;
-  --grad:linear-gradient(135deg,#7c6cff,#00e0c6);
+  --bg:#0a0a12; --card:#12121f; --card2:#181828; --border:rgba(255,255,255,.08);
+  --text:#f4f5fa; --muted:#a0a5bb; --accent:#6d5df6; --accent2:#22d3b6; --red:#ff5c7a; --amber:#fbbf24;
+  --grad:linear-gradient(120deg,#6d5df6,#22d3b6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;font-size:.92rem}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Sora',system-ui,sans-serif}
-
-/* ===== LOGIN ===== */
-#loginScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(124,108,255,.25),transparent 55%),radial-gradient(circle at 75% 85%,rgba(0,224,198,.18),transparent 55%),var(--bg);z-index:10}
-.login-box{width:min(380px,90%);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;backdrop-filter:blur(10px)}
-.login-box h2{font-size:1.3rem;margin-bottom:6px}
-.login-box p{color:var(--muted);font-size:.85rem;margin-bottom:22px}
-.login-box input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.92rem;outline:none;margin-bottom:14px}
-.login-box input:focus{border-color:var(--accent)}
-.login-box button{width:100%;padding:12px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;font-size:.92rem;cursor:pointer}
-.login-err{color:var(--red);font-size:.8rem;margin-top:10px;display:none}
-
-/* ===== LAYOUT ===== */
-.layout{display:none}
-header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,7,13,.8);border-bottom:1px solid var(--border);z-index:5}
-.hd{max-width:1180px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Sora'}
-.tabs{display:flex;gap:6px;padding:14px 22px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
-.tab{padding:9px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
-.tab.active{background:var(--grad);color:#fff;border-color:transparent}
-main{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
-.panel{display:none}
-.panel.active{display:block;animation:fade .3s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:22px}
-.card h3{font-size:1rem;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{font-size:.76rem;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
-input,select,textarea{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.9rem;outline:none;font-family:inherit}
+h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;letter-spacing:-.02em}
+input,select,textarea{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.88rem;outline:none;font-family:inherit;transition:.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 textarea{resize:vertical;min-height:80px}
-.btn{padding:10px 22px;border:none;border-radius:11px;font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s}
-.btn-p{background:var(--grad);color:#fff}
-.btn-p:hover{transform:translateY(-2px)}
+label{font-size:.72rem;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.btn{padding:10px 20px;border:none;border-radius:11px;font-weight:700;font-size:.84rem;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:7px}
+.btn-p{background:var(--grad);color:#fff}.btn-p:hover{transform:translateY(-2px)}
 .btn-d{background:rgba(255,92,122,.12);color:var(--red);border:1px solid rgba(255,92,122,.3)}
 .btn-d:hover{background:rgba(255,92,122,.22)}
-.btn-s{background:var(--card);border:1px solid var(--border);color:var(--text)}
-.btn-xs{padding:6px 12px;font-size:.76rem;border-radius:8px}
-.row-actions{display:flex;gap:8px}
-table{width:100%;border-collapse:collapse;font-size:.86rem}
-th{text-align:left;padding:11px 12px;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
-td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.btn-s{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.btn-s:hover{border-color:var(--accent)}
+.btn-xs{padding:6px 12px;font-size:.74rem;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h3{font-size:.98rem;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{font-size:.78rem;color:var(--muted);background:rgba(109,93,246,.08);border:1px solid rgba(109,93,246,.22);padding:12px 16px;border-radius:11px;margin-bottom:16px;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;padding:10px 12px;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
 tr:hover td{background:rgba(255,255,255,.02)}
-.thumb{width:36px;height:36px;border-radius:9px;object-fit:cover;background:rgba(124,108,255,.15);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem}
-.badge-type{font-size:.7rem;padding:4px 10px;border-radius:999px;background:rgba(0,224,198,.12);color:var(--accent2);font-weight:600}
-.note{font-size:.78rem;color:var(--muted);background:rgba(124,108,255,.08);border:1px solid rgba(124,108,255,.2);padding:12px 16px;border-radius:11px;margin-bottom:16px;line-height:1.6}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#16162a;border:1px solid var(--border);padding:12px 22px;border-radius:12px;font-size:.85rem;opacity:0;transition:.35s;z-index:99}
+.thumb{width:36px;height:36px;border-radius:9px;object-fit:cover;background:rgba(109,93,246,.15);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+.badge-type{font-size:.68rem;padding:4px 10px;border-radius:999px;background:rgba(34,211,182,.12);color:var(--accent2);font-weight:700}
+.badge-red{background:rgba(255,92,122,.12);color:var(--red)}
+.badge-amber{background:rgba(251,191,36,.12);color:var(--amber)}
+.row-actions{display:flex;gap:7px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#191930;border:1px solid var(--border);padding:13px 24px;border-radius:13px;font-size:.85rem;opacity:0;transition:.35s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .toast.err{border-color:var(--red)}
-@media(max-width:720px){.grid2{grid-template-columns:1fr}.hd h1{font-size:.9rem}}
+.mono{font-family:monospace;font-size:.78rem}
+
+/* login */
+#loginScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(109,93,246,.22),transparent 55%),radial-gradient(circle at 75% 85%,rgba(34,211,182,.15),transparent 55%),var(--bg);z-index:10}
+.login-box{width:min(380px,90%);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px}
+.login-box h2{font-size:1.25rem;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:.84rem;margin-bottom:22px}
+.login-box button{width:100%;padding:12px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer}
+.login-err{color:var(--red);font-size:.8rem;margin-top:10px;display:none}
+
+/* layout */
+.layout{display:none}
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hd{max-width:1220px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Sora';font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tabs{display:flex;gap:6px;padding:14px 22px;max-width:1220px;margin:0 auto;flex-wrap:wrap}
+.tab{padding:8px 17px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent}
+main{max-width:1220px;margin:0 auto;padding:24px 22px 80px}
+.panel{display:none}.panel.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* dashboard stats */
+.stat-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.scard .si{font-size:1.3rem;margin-bottom:8px}
+.scard b{font-family:'Sora';font-size:1.45rem;display:block}
+.scard span{font-size:.73rem;color:var(--muted)}
+.msg-item{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin-bottom:12px;background:var(--card2)}
+.msg-item .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px}
+.msg-item .mh b{font-size:.88rem}
+.msg-item .mh time{font-size:.72rem;color:var(--muted)}
+.msg-item p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.msg-item .mc{font-size:.76rem;color:var(--accent2);margin-top:6px}
+.unread{border-color:rgba(34,211,182,.4)}
+.empty-box{text-align:center;color:var(--muted);padding:32px;font-size:.85rem}
+@media(max-width:1000px){.stat-cards{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.stat-cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- ===== LOGIN ===== -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
     <h2>🔐 Admin Login</h2>
-    <p>Masuk untuk mengelola portofolio Zyanox Studio</p>
+    <p>Masuk untuk mengelola website Zyanox Studio</p>
     <input type="password" id="passInput" placeholder="Password admin" onkeydown="if(event.key==='Enter')doLogin()">
     <button onclick="doLogin()">Masuk Dashboard</button>
     <div class="login-err" id="loginErr">Password salah!</div>
-    <p style="margin-top:18px;font-size:.75rem">Ganti password di <b>config.js</b> → <code>ADMIN_PASSWORD</code></p>
+    <p style="margin-top:18px;font-size:.73rem">Ganti password di <b>config.js</b> → <code>ADMIN_PASSWORD</code></p>
   </div>
 </div>
 
-<!-- ===== DASHBOARD ===== -->
+<!-- DASHBOARD -->
 <div class="layout" id="layout">
 <header><div class="hd">
-  <span class="logo">ZYANOX ADMIN</span>
+  <span class="logo">⚡ ZYANOX ADMIN</span>
   <div style="display:flex;gap:10px;align-items:center">
     <a href="index.html" target="_blank" class="btn btn-s btn-xs">👁 Lihat Website</a>
     <button class="btn btn-d btn-xs" onclick="doLogout()">Keluar</button>
@@ -93,143 +109,269 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </div></header>
 
 <div class="tabs">
-  <div class="tab active" data-tab="links" onclick="switchTab('links',this)">🔗 Kelola Link</div>
-  <div class="tab" data-tab="products" onclick="switchTab('products',this)">🛍️ Kelola Produk</div>
-  <div class="tab" data-tab="settings" onclick="switchTab('settings',this)">⚙️ Pengaturan & Telegram</div>
+  <div class="tab active" data-tab="dash" onclick="switchTab('dash',this)">📊 Dashboard</div>
+  <div class="tab" data-tab="links" onclick="switchTab('links',this)">🔗 Kelola Link</div>
+  <div class="tab" data-tab="products" onclick="switchTab('products',this)">🛍️ Produk</div>
+  <div class="tab" data-tab="features" onclick="switchTab('features',this)">✨ Fitur "Kenapa Kami"</div>
+  <div class="tab" data-tab="messages" onclick="switchTab('messages',this)">📩 Pesan <span id="msgBadge"></span></div>
+  <div class="tab" data-tab="orders" onclick="switchTab('orders',this)">🧾 Pesanan</div>
+  <div class="tab" data-tab="content" onclick="switchTab('content',this)">📝 Konten Website</div>
+  <div class="tab" data-tab="settings" onclick="switchTab('settings',this)">⚙️ Telegram</div>
+  <div class="tab" data-tab="backup" onclick="switchTab('backup',this)">💾 Backup</div>
 </div>
 
 <main>
-  <!-- ===== TAB LINKS ===== -->
-  <div class="panel active" id="panel-links">
+  <!-- ===== DASHBOARD ===== -->
+  <div class="panel active" id="panel-dash">
+    <div class="stat-cards">
+      <div class="scard"><div class="si">🔗</div><b id="dLinks">0</b><span>Total Link</span></div>
+      <div class="scard"><div class="si">🛍️</div><b id="dProds">0</b><span>Total Produk</span></div>
+      <div class="scard"><div class="si">👁</div><b id="dClicks">0</b><span>Klik Link</span></div>
+      <div class="scard"><div class="si">📩</div><b id="dMsgs">0</b><span>Pesan Masuk</span></div>
+      <div class="scard"><div class="si">🧾</div><b id="dOrders">0</b><span>Pesanan</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>📩 Pesan Terbaru</h3><div id="dashMsgs"><div class="empty-box">Memuat...</div></div></div>
+      <div class="card"><h3>🧾 Pesanan Terbaru</h3><div id="dashOrders"><div class="empty-box">Memuat...</div></div>
+        <h3 style="margin-top:22px">🔗 Link Terpopuler</h3><div id="dashTopLinks"><div class="empty-box">Memuat...</div></div></div>
+    </div>
+  </div>
+
+  <!-- ===== LINKS ===== -->
+  <div class="panel" id="panel-links">
     <div class="card">
       <h3 id="linkFormTitle">➕ Tambah Link / Platform</h3>
-      <div class="note">Tipe <b>Platform</b> tampil di bagian "Platform Kami". Tipe <b>Link</b> tampil di bagian "Semua Link". Icon bisa berupa emoji atau URL gambar. Gunakan kolom <b>Urutan</b> untuk mengatur posisi (angka kecil = atas).</div>
+      <div class="note">Tipe <b>Platform</b> tampil di bagian "Platform Kami" + ikon sosial di kartu profil. Tipe <b>Link</b> tampil di "Semua Link". Icon berupa emoji atau URL gambar. Kolom <b>Urutan</b>: angka kecil tampil lebih atas.</div>
       <input type="hidden" id="linkId">
-      <div class="grid2">
-        <div><label>Judul / Nama</label><input id="l_title" placeholder="mis: Instagram"></div>
-        <div><label>URL</label><input id="l_url" placeholder="https://..."></div>
-        <div><label>Tipe</label>
-          <select id="l_type"><option value="link">Link (umum)</option><option value="platform">Platform</option></select>
-        </div>
-        <div><label>Icon (emoji atau URL gambar)</label><input id="l_icon" placeholder="📸 atau https://..."></div>
+      <div class="grid3">
+        <div><label>Judul / Nama *</label><input id="l_title" placeholder="mis: Instagram"></div>
+        <div><label>URL *</label><input id="l_url" placeholder="https://..."></div>
+        <div><label>Tipe</label><select id="l_type"><option value="link">Link (umum)</option><option value="platform">Platform</option></select></div>
+        <div><label>Icon (emoji / URL gambar)</label><input id="l_icon" placeholder="📸 atau https://..."></div>
         <div><label>Deskripsi Link</label><input id="l_desc" placeholder="mis: Follow Instagram kami"></div>
         <div><label>Urutan</label><input id="l_order" type="number" placeholder="1"></div>
       </div>
-      <div style="margin-top:16px;display:flex;gap:10px">
+      <div style="margin-top:15px;display:flex;gap:10px">
         <button class="btn btn-p" id="linkSaveBtn" onclick="saveLink()">💾 Simpan Link</button>
         <button class="btn btn-s" onclick="resetLinkForm()" style="display:none" id="linkCancelBtn">Batal</button>
       </div>
     </div>
     <div class="card">
-      <h3>📋 Semua Link <span style="font-size:.78rem;color:var(--muted)" id="linksCount"></span></h3>
-      <table><thead><tr><th>Icon</th><th>Judul</th><th>Tipe</th><th>Deskripsi</th><th>Urutan</th><th>Aksi</th></tr></thead>
+      <h3>📋 Semua Link <span style="font-size:.76rem;color:var(--muted)" id="linksCount"></span></h3>
+      <table><thead><tr><th>Icon</th><th>Judul</th><th>Tipe</th><th>Deskripsi</th><th>Klik</th><th>Urutan</th><th>Aksi</th></tr></thead>
       <tbody id="linksTable"></tbody></table>
     </div>
   </div>
 
-  <!-- ===== TAB PRODUCTS ===== -->
+  <!-- ===== PRODUCTS ===== -->
   <div class="panel" id="panel-products">
     <div class="card">
       <h3 id="prodFormTitle">➕ Tambah Produk</h3>
       <input type="hidden" id="prodId">
-      <div class="grid2">
-        <div><label>Nama Produk</label><input id="p_name" placeholder="mis: VPS 2GB"></div>
-        <div><label>Kategori</label>
-          <select id="p_cat"><option>Top Up Game</option><option>Token AI</option><option>VPS</option><option>Hosting</option><option>Domain</option><option>Lainnya</option></select>
-        </div>
+      <div class="grid3">
+        <div><label>Nama Produk *</label><input id="p_name" placeholder="mis: VPS 2GB"></div>
+        <div><label>Kategori</label><select id="p_cat"><option>Top Up Game</option><option>Token AI</option><option>VPS</option><option>Hosting</option><option>Domain</option><option>Lainnya</option></select></div>
         <div><label>Harga (Rp, kosongkan = hubungi kami)</label><input id="p_price" type="number" placeholder="50000"></div>
-        <div><label>URL Produk / Tombol Pesan</label><input id="p_url" placeholder="https://zyantopup.fireflazz.com"></div>
+        <div><label>URL Produk</label><input id="p_url" placeholder="https://zyantopup.fireflazz.com"></div>
         <div><label>Gambar (URL, opsional)</label><input id="p_img" placeholder="https://..."></div>
         <div><label>Urutan</label><input id="p_order" type="number" placeholder="1"></div>
       </div>
-      <div style="margin-top:14px"><label>Deskripsi Produk</label><textarea id="p_desc" placeholder="Deskripsi singkat produk..."></textarea></div>
-      <div style="margin-top:16px;display:flex;gap:10px">
+      <div style="margin-top:13px"><label>Deskripsi Produk</label><textarea id="p_desc" placeholder="Deskripsi singkat produk..."></textarea></div>
+      <div style="margin-top:15px;display:flex;gap:10px">
         <button class="btn btn-p" id="prodSaveBtn" onclick="saveProduct()">💾 Simpan Produk</button>
         <button class="btn btn-s" onclick="resetProdForm()" style="display:none" id="prodCancelBtn">Batal</button>
       </div>
     </div>
     <div class="card">
-      <h3>📦 Semua Produk <span style="font-size:.78rem;color:var(--muted)" id="prodsCount"></span></h3>
+      <h3>📦 Semua Produk <span style="font-size:.76rem;color:var(--muted)" id="prodsCount"></span></h3>
       <table><thead><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Urutan</th><th>Aksi</th></tr></thead>
       <tbody id="prodsTable"></tbody></table>
     </div>
   </div>
 
-  <!-- ===== TAB SETTINGS ===== -->
+  <!-- ===== FEATURES ===== -->
+  <div class="panel" id="panel-features">
+    <div class="card">
+      <h3 id="featFormTitle">➕ Tambah Fitur "Kenapa Pilih Kami"</h3>
+      <div class="note">Fitur-fitur ini tampil di section <b>"Kenapa Pilih Zyanox?"</b> di halaman utama.</div>
+      <input type="hidden" id="featId">
+      <div class="grid3">
+        <div><label>Icon (emoji / URL)</label><input id="f_icon" placeholder="⚡ atau https://..."></div>
+        <div><label>Judul *</label><input id="f_title" placeholder="mis: Proses Cepat"></div>
+        <div><label>Urutan</label><input id="f_order" type="number" placeholder="1"></div>
+      </div>
+      <div style="margin-top:13px"><label>Deskripsi</label><textarea id="f_desc" placeholder="Jelaskan keunggulannya..."></textarea></div>
+      <div style="margin-top:15px;display:flex;gap:10px">
+        <button class="btn btn-p" onclick="saveFeature()">💾 Simpan Fitur</button>
+        <button class="btn btn-s" onclick="resetFeatForm()" style="display:none" id="featCancelBtn">Batal</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>✨ Daftar Fitur <span style="font-size:.76rem;color:var(--muted)" id="featsCount"></span></h3>
+      <table><thead><tr><th>Icon</th><th>Judul</th><th>Deskripsi</th><th>Urutan</th><th>Aksi</th></tr></thead>
+      <tbody id="featsTable"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ===== MESSAGES ===== -->
+  <div class="panel" id="panel-messages">
+    <div class="card">
+      <h3>📩 Pesan Masuk <span style="font-size:.76rem;color:var(--muted)">dari form kontak website</span>
+        <button class="btn btn-s btn-xs" onclick="loadMessages()">🔄 Refresh</button></h3>
+      <div id="msgList"><div class="empty-box">Memuat...</div></div>
+    </div>
+  </div>
+
+  <!-- ===== ORDERS ===== -->
+  <div class="panel" id="panel-orders">
+    <div class="card">
+      <h3>🧾 Pesanan Masuk <span style="font-size:.76rem;color:var(--muted)">tercatat saat pengunjung klik "Pesan" produk</span>
+        <button class="btn btn-s btn-xs" onclick="loadOrders()">🔄 Refresh</button></h3>
+      <div id="orderList"><div class="empty-box">Memuat...</div></div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="panel" id="panel-content">
+    <div class="card">
+      <h3>🦸 Hero Section</h3>
+      <div class="grid2">
+        <div><label>Teks Badge (status atas)</label><input id="s_badge" placeholder="Online & melayani setiap hari"></div>
+        <div><label>Judul Hero (bisa pakai 
+ untuk baris baru)</label><input id="s_herotitle" placeholder="Solusi Digital Terpercaya..."></div>
+      </div>
+      <div style="margin-top:13px"><label>Subjudul / Tagline</label><textarea id="s_tagline" placeholder="Top up game termurah..."></textarea></div>
+      <div style="margin-top:13px"><label>URL Tombol "Top Up Sekarang"</label><input id="s_topupurl" placeholder="https://zyantopup.fireflazz.com"></div>
+    </div>
+    <div class="card">
+      <h3>📢 Announcement Bar</h3>
+      <div class="note">Banner pengumuman di paling atas website. Kosongkan untuk menyembunyikan.</div>
+      <input id="s_announcement" placeholder="mis: 🎉 Promo diskon 10% semua produk bulan ini!">
+    </div>
+    <div class="card">
+      <h3>👤 Tentang Kami</h3>
+      <div><label>Judul</label><input id="s_abouttitle" placeholder="Partner Digital Terpercaya Kamu"></div>
+      <div style="margin-top:13px"><label>Deskripsi</label><textarea id="s_aboutdesc" placeholder="Zyanox Studio adalah..."></textarea></div>
+    </div>
+    <div class="card">
+      <h3>📞 Kontak & Identitas</h3>
+      <div class="grid2">
+        <div><label>Nama Website</label><input id="s_sitename" placeholder="Zyanox Studio"></div>
+        <div><label>WhatsApp (format 62851...)</label><input id="s_wa" placeholder="6285166509026"></div>
+        <div><label>Username Telegram (tanpa @)</label><input id="s_username" placeholder="Faanzy18"></div>
+        <div><label>Deskripsi Footer</label><input id="s_footdesc" placeholder="Solusi digital terpercaya..."></div>
+      </div>
+      <div style="margin-top:16px"><button class="btn btn-p" onclick="saveContent()">💾 Simpan Semua Konten</button></div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS / TELEGRAM ===== -->
   <div class="panel" id="panel-settings">
     <div class="card">
       <h3>🤖 Integrasi Telegram Bot</h3>
       <div class="note">1. Buat bot di <b>@BotFather</b> → dapatkan <b>Bot Token</b>.<br>
-      2. Chat ke bot kamu, lalu buka <b>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</b> untuk melihat <b>Chat ID</b> kamu.<br>
-      3. Isi di bawah, lalu tekan <b>Simpan</b>. Tombol Telegram melayang di website aktif otomatis.<br>
-      ⚠️ <b>Catatan keamanan:</b> simpan token bot di sini hanya untuk tombol kontak publik. Untuk notifikasi otomatis (misal pesanan masuk), lebih aman pakai Supabase Edge Function — server-side, token tidak terekspos ke browser.</div>
+      2. Chat ke bot kamu, lalu buka <code class="mono">https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> untuk melihat <b>Chat ID</b>.<br>
+      3. Isi di bawah → <b>Simpan</b> → tombol Telegram melayang di website otomatis aktif.<br>
+      🔒 Token juga dipakai untuk kirim notifikasi pesan/pesanan masuk otomatis ke Telegram kamu.</div>
       <div class="grid2">
         <div><label>Bot Token Telegram</label><input id="s_token" placeholder="123456:ABC-DEF..."></div>
-        <div><label>Chat ID</label><input id="s_chatid" placeholder="123456789"></div>
+        <div><label>Chat ID Kamu</label><input id="s_chatid" placeholder="123456789"></div>
       </div>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-p" onclick="saveSettings()">💾 Simpan Pengaturan</button>
-        <button class="btn btn-s" onclick="testTelegram()">📨 Kirim Test ke Bot</button>
-        <label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:.88rem;margin:0">
-          <input type="checkbox" id="s_visible" style="width:auto"> Tombol Telegram melayang di website
+      <div style="margin-top:15px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-p" onclick="saveTelegram()">💾 Simpan</button>
+        <button class="btn btn-s" onclick="testTelegram()">📨 Kirim Test</button>
+        <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:.86rem;margin:0;cursor:pointer">
+          <input type="checkbox" id="s_tgvisible" style="width:auto"> Tombol Telegram melayang aktif
         </label>
       </div>
-      <div id="tgStatus" style="margin-top:14px;font-size:.85rem"></div>
+      <div id="tgStatus" style="margin-top:13px;font-size:.84rem"></div>
     </div>
-
     <div class="card">
-      <h3>🌐 Pengaturan Website</h3>
-      <div class="grid2">
-        <div><label>Nama Website</label><input id="s_sitename" placeholder="Zyanox Studio"></div>
-        <div><label>Username Telegram (tanpa @)</label><input id="s_username" placeholder="Faanzy18"></div>
-        <div><label>WhatsApp (format: 62851...)</label><input id="s_wa" placeholder="6285166509026"></div>
-        <div><label>Tagline / Slogan</label><input id="s_tagline" placeholder="Solusi Digital Terpercaya"></div>
+      <h3>🔔 Notifikasi Otomatis</h3>
+      <div class="note">Saat ada pesan masuk atau pesanan baru dari website, notifikasi otomatis dikirim ke Telegram kamu (menggunakan token di atas). Karena berjalan di browser, token tersimpan di database dengan policy publik — untuk produksi skala besar disarankan pindahkan ke Supabase Edge Function.</div>
+      <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:.86rem;cursor:pointer">
+        <input type="checkbox" id="s_tgnotif" style="width:auto"> Aktifkan notifikasi pesan & pesanan masuk
+      </label>
+    </div>
+  </div>
+
+  <!-- ===== BACKUP ===== -->
+  <div class="panel" id="panel-backup">
+    <div class="card">
+      <h3>💾 Backup & Restore Data</h3>
+      <div class="note">Ekspor semua data (link, produk, fitur, pesan, pesanan, pengaturan) ke file JSON, atau impor kembali untuk restore / pindah project.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-p" onclick="exportData()">⬇️ Export Backup (JSON)</button>
+        <label class="btn btn-s" style="cursor:pointer">⬆️ Import Backup<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+        <button class="btn btn-d" onclick="resetAllData()">🗑 Reset Semua Data</button>
       </div>
-      <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSiteSettings()">💾 Simpan</button></div>
+      <div id="backupStatus" style="margin-top:14px;font-size:.84rem;color:var(--muted)"></div>
     </div>
-
     <div class="card">
-      <h3>🗄️ Skema Database</h3>
-      <div class="note">Jalankan SQL ini sekali di <b>Supabase → SQL Editor</b> untuk membuat tabel:</div>
-      <textarea readonly style="font-family:monospace;font-size:.76rem;min-height:230px;cursor:text">create table if not exists links (
+      <h3>🗄️ Skema Database Lengkap</h3>
+      <div class="note">Jalankan SQL ini sekali di <b>Supabase → SQL Editor</b> (sudah termasuk tabel baru: <b>messages</b>, <b>orders</b>, <b>features</b>, kolom <b>clicks</b>):</div>
+      <textarea readonly class="mono" style="min-height:260px;cursor:text">-- ===== TABEL =====
+create table if not exists links (
   id uuid primary key default gen_random_uuid(),
-  title text not null,
-  url text not null,
-  description text default '',
-  icon text default '🔗',
-  icon_url text default '',
+  title text not null, url text not null,
+  description text default '', icon text default '🔗', icon_url text default '',
   type text default 'link' check (type in ('link','platform')),
-  sort_order int default 0,
+  clicks int default 0, sort_order int default 0,
   created_at timestamptz default now()
 );
-
 create table if not exists products (
   id uuid primary key default gen_random_uuid(),
-  name text not null,
-  description text default '',
-  price numeric default null,
-  image_url text default '',
-  url text default '',
-  category text default 'Lainnya',
-  sort_order int default 0,
+  name text not null, description text default '',
+  price numeric default null, image_url text default '', url text default '',
+  category text default 'Lainnya', sort_order int default 0,
+  created_at timestamptz default now()
+);
+create table if not exists features (
+  id uuid primary key default gen_random_uuid(),
+  title text not null, description text default '',
+  icon text default '✨', icon_url text default '',
+  sort_order int default 0, created_at timestamptz default now()
+);
+create table if not exists settings (
+  key text primary key, value text default ''
+);
+create table if not exists messages (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, contact text default '', message text not null,
+  is_read boolean default false, created_at timestamptz default now()
+);
+create table if not exists orders (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid, product_name text not null, price numeric default null,
   created_at timestamptz default now()
 );
 
-create table if not exists settings (
-  key text primary key,
-  value text default ''
-);
+-- ===== FUNCTION & TRIGGER klik link =====
+create or replace function increment_click(row_id uuid)
+returns void language sql security definer as $$
+  update links set clicks = clicks + 1 where id = row_id;
+$$;
 
+-- ===== RLS (publik baca, admin tulis) =====
 alter table links enable row level security;
 alter table products enable row level security;
+alter table features enable row level security;
 alter table settings enable row level security;
-
-create policy "public read links" on links for select using (true);
-create policy "public read products" on products for select using (true);
-create policy "public read settings" on settings for select using (true);
-create policy "public write links" on links for all using (true) with check (true);
-create policy "public write products" on products for all using (true) with check (true);
-create policy "public write settings" on settings for all using (true) with check (true);</textarea>
+alter table messages enable row level security;
+alter table orders enable row level security;
+create policy "pub read links" on links for select using (true);
+create policy "pub write links" on links for all using (true) with check (true);
+create policy "pub read products" on products for select using (true);
+create policy "pub write products" on products for all using (true) with check (true);
+create policy "pub read features" on features for select using (true);
+create policy "pub write features" on features for all using (true) with check (true);
+create policy "pub read settings" on settings for select using (true);
+create policy "pub write settings" on settings for all using (true) with check (true);
+create policy "pub read messages" on messages for select using (true);
+create policy "pub insert messages" on messages for insert with check (true);
+create policy "pub write messages" on messages for all using (true) with check (true);
+create policy "pub read orders" on orders for select using (true);
+create policy "pub insert orders" on orders for insert with check (true);</textarea>
     </div>
   </div>
 </main>
@@ -240,169 +382,298 @@ create policy "public write settings" on settings for all using (true) with chec
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 function toast(m,err){const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtDate(d){const x=new Date(d);return x.toLocaleDateString('id-ID',{day:'2-digit',month:'short'})+' '+x.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
+function isImg(v){return /^https?:\/\//.test(v||'');}
 
-/* ===== AUTH (sederhana, client-side) ===== */
+/* ===== AUTH ===== */
 if(sessionStorage.getItem('zy_admin')==='1') showDash();
-function doLogin(){
-  if($('#passInput').value===ADMIN_PASSWORD){ sessionStorage.setItem('zy_admin','1'); showDash(); }
-  else { $('#loginErr').style.display='block'; }
-}
+function doLogin(){ if($('#passInput').value===ADMIN_PASSWORD){sessionStorage.setItem('zy_admin','1');showDash();} else $('#loginErr').style.display='block'; }
 function doLogout(){ sessionStorage.removeItem('zy_admin'); location.reload(); }
-function showDash(){ $('#loginScreen').style.display='none'; $('#layout').style.display='block'; loadAll(); }
+function showDash(){ $('#loginScreen').style.display='none'; $('#layout').style.display='block'; loadDash(); loadLinksAdmin(); loadProductsAdmin(); loadFeaturesAdmin(); loadMessages(); loadOrders(); loadSettingsAdmin(); }
 
 function switchTab(name,el){
   $$('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
   $$('.panel').forEach(p=>p.classList.remove('active')); $('#panel-'+name).classList.add('active');
+  if(name==='dash') loadDash(); if(name==='messages') loadMessages(); if(name==='orders') loadOrders();
 }
-function loadAll(){ loadLinksAdmin(); loadProductsAdmin(); loadSettingsAdmin(); }
+
+/* ===== DASHBOARD ===== */
+async function loadDash(){
+  try{
+    const [l,p,m,o]=await Promise.all([
+      sb.from('links').select('id,title,clicks',{count:'exact'}),
+      sb.from('products').select('id',{count:'exact'}),
+      sb.from('messages').select('id',{count:'exact'}),
+      sb.from('orders').select('id',{count:'exact'}),
+    ]);
+    $('#dLinks').textContent=l.count||0; $('#dProds').textContent=p.count||0;
+    $('#dMsgs').textContent=m.count||0; $('#dOrders').textContent=o.count||0;
+    $('#dClicks').textContent=(l.data||[]).reduce((a,b)=>a+(b.clicks||0),0);
+    // top links
+    const top=(l.data||[]).filter(x=>x.clicks>0).sort((a,b)=>b.clicks-a.clicks).slice(0,5);
+    $('#dashTopLinks').innerHTML=top.length?top.map((t,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.84rem"><span>${i+1}. ${esc(t.title)}</span><b style="color:var(--accent2)">${t.clicks} klik</b></div>`).join(''):'<div class="empty-box">Belum ada klik tercatat.</div>';
+  }catch(e){}
+  try{
+    const {data:msgs}=await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(4);
+    $('#dashMsgs').innerHTML=msgs&&msgs.length?msgs.map(msgHtml).join(''):'<div class="empty-box">Belum ada pesan.</div>';
+    const unread=(msgs||[]).filter(m=>!m.is_read).length;
+    $('#msgBadge').innerHTML=unread?`<span style="background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;font-size:.68rem">${unread}</span>`:'';
+  }catch(e){}
+  try{
+    const {data:ords}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(5);
+    $('#dashOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.84rem"><span>🛒 ${esc(o.product_name)}</span><span style="color:var(--muted);font-size:.74rem">${fmtDate(o.created_at)}</span></div>`).join(''):'<div class="empty-box">Belum ada pesanan.</div>';
+  }catch(e){}
+}
+function msgHtml(m){
+  return `<div class="msg-item ${m.is_read?'':'unread'}">
+    <div class="mh"><b>${esc(m.name)}</b><time>${fmtDate(m.created_at)} ${m.is_read?'':'<span class="badge-type">BARU</span>'}</time></div>
+    <p>${esc(m.message)}</p>
+    ${m.contact?`<div class="mc">📱 ${esc(m.contact)}</div>`:''}
+    <div style="margin-top:9px" class="row-actions">
+      ${m.contact?`<a class="btn btn-s btn-xs" target="_blank" href="https://wa.me/${esc(m.contact.replace(/[^0-9]/g,'').replace(/^0/,'62'))}">💬 Balas WA</a>`:''}
+      <button class="btn btn-s btn-xs" onclick="markRead('${m.id}',${!m.is_read})">${m.is_read?'↩️ Tandai Belum Dibaca':'✓ Tandai Dibaca'}</button>
+      <button class="btn btn-d btn-xs" onclick="delMsg('${m.id}')">🗑</button>
+    </div></div>`;
+}
+
+/* ===== MESSAGES ===== */
+async function loadMessages(){
+  const {data}=await sb.from('messages').select('*').order('created_at',{ascending:false});
+  $('#msgList').innerHTML=data&&data.length?data.map(msgHtml).join(''):'<div class="empty-box">Belum ada pesan masuk.</div>';
+  const unread=(data||[]).filter(m=>!m.is_read).length;
+  $('#msgBadge').innerHTML=unread?`<span style="background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;font-size:.68rem">${unread}</span>`:'';
+}
+async function markRead(id,val){ await sb.from('messages').update({is_read:val}).eq('id',id); loadMessages(); }
+async function delMsg(id){ if(!confirm('Hapus pesan ini?'))return; await sb.from('messages').delete().eq('id',id); toast('Pesan dihapus 🗑'); loadMessages(); }
+
+/* ===== ORDERS ===== */
+async function loadOrders(){
+  const {data}=await sb.from('orders').select('*').order('created_at',{ascending:false});
+  $('#orderList').innerHTML=data&&data.length?data.map(o=>`<div class="msg-item">
+    <div class="mh"><b>🛒 ${esc(o.product_name)}</b><time>${fmtDate(o.created_at)}</time></div>
+    <p>Harga: ${o.price?'Rp '+Number(o.price).toLocaleString('id-ID'):'Hubungi kami'}</p>
+    <div style="margin-top:9px"><button class="btn btn-d btn-xs" onclick="delOrder('${o.id}')">🗑 Hapus</button></div>
+  </div>`).join(''):'<div class="empty-box">Belum ada pesanan tercatat.</div>';
+}
+async function delOrder(id){ if(!confirm('Hapus pesanan ini?'))return; await sb.from('orders').delete().eq('id',id); toast('Pesanan dihapus 🗑'); loadOrders(); }
 
 /* ===== LINKS CRUD ===== */
-function isImgIcon(v){ return /^https?:\/\//.test(v||''); }
 async function loadLinksAdmin(){
-  const { data, error } = await sb.from('links').select('*').order('sort_order').order('created_at');
-  if(error){ toast('Gagal memuat link: '+error.message,true); return; }
-  $('#linksCount').textContent = `(${data.length} link)`;
-  $('#linksTable').innerHTML = data.map(l=>`
-    <tr>
-      <td><span class="thumb">${l.icon_url?`<img src="${l.icon_url}" class="thumb">`:(l.icon||'🔗')}</span></td>
-      <td><b>${esc(l.title)}</b><br><span style="font-size:.74rem;color:var(--muted)">${esc(l.url)}</span></td>
-      <td><span class="badge-type">${l.type}</span></td>
-      <td style="max-width:220px;font-size:.78rem;color:var(--muted)">${esc(l.description||'-')}</td>
-      <td>${l.sort_order}</td>
-      <td><div class="row-actions">
-        <button class="btn btn-s btn-xs" onclick="editLink('${l.id}')">✏️</button>
-        <button class="btn btn-d btn-xs" onclick="delLink('${l.id}')">🗑</button>
-      </div></td>
-    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Belum ada link. Tambahkan di atas 👆</td></tr>';
+  const {data,error}=await sb.from('links').select('*').order('sort_order').order('created_at');
+  if(error) return toast('Gagal memuat link: '+error.message,true);
+  $('#linksCount').textContent=`(${data.length} link)`;
+  $('#linksTable').innerHTML=data.map(l=>`<tr>
+    <td><span class="thumb">${l.icon_url?`<img src="${l.icon_url}" class="thumb">`:(l.icon||'🔗')}</span></td>
+    <td><b>${esc(l.title)}</b><br><span style="font-size:.72rem;color:var(--muted)">${esc(l.url)}</span></td>
+    <td><span class="badge-type">${l.type}</span></td>
+    <td style="max-width:190px;font-size:.76rem;color:var(--muted)">${esc(l.description||'-')}</td>
+    <td>${l.clicks||0}</td><td>${l.sort_order}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-s btn-xs" onclick="editLink('${l.id}')">✏️</button>
+      <button class="btn btn-d btn-xs" onclick="delLink('${l.id}')">🗑</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty-box">Belum ada link. Tambahkan di atas 👆</td></tr>';
 }
-function editLink(id){
-  sb.from('links').select('*').eq('id',id).single().then(({data:l})=>{
-    $('#linkId').value=l.id; $('#l_title').value=l.title; $('#l_url').value=l.url;
-    $('#l_type').value=l.type; $('#l_icon').value=l.icon_url?l.icon_url:(l.icon||'');
-    $('#l_desc').value=l.description||''; $('#l_order').value=l.sort_order;
-    $('#linkFormTitle').textContent='✏️ Edit Link'; $('#linkSaveBtn').textContent='💾 Update Link';
-    $('#linkCancelBtn').style.display='inline-block'; window.scrollTo({top:0,behavior:'smooth'});
-  });
-}
-function resetLinkForm(){
-  ['linkId','l_title','l_url','l_icon','l_desc','l_order'].forEach(i=>$('#'+i).value='');
-  $('#l_type').value='link'; $('#linkFormTitle').textContent='➕ Tambah Link / Platform';
-  $('#linkSaveBtn').textContent='💾 Simpan Link'; $('#linkCancelBtn').style.display='none';
-}
+function editLink(id){ sb.from('links').select('*').eq('id',id).single().then(({data:l})=>{
+  $('#linkId').value=l.id;$('#l_title').value=l.title;$('#l_url').value=l.url;$('#l_type').value=l.type;
+  $('#l_icon').value=l.icon_url?l.icon_url:(l.icon||'');$('#l_desc').value=l.description||'';$('#l_order').value=l.sort_order;
+  $('#linkFormTitle').textContent='✏️ Edit Link';$('#linkSaveBtn').textContent='💾 Update Link';$('#linkCancelBtn').style.display='inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});});}
+function resetLinkForm(){['linkId','l_title','l_url','l_icon','l_desc','l_order'].forEach(i=>$('#'+i).value='');$('#l_type').value='link';
+  $('#linkFormTitle').textContent='➕ Tambah Link / Platform';$('#linkSaveBtn').textContent='💾 Simpan Link';$('#linkCancelBtn').style.display='none';}
 async function saveLink(){
-  const title=$('#l_title').value.trim(), url=$('#l_url').value.trim();
+  const title=$('#l_title').value.trim(),url=$('#l_url').value.trim();
   if(!title||!url) return toast('Judul dan URL wajib diisi!',true);
-  const iconVal=$('#l_icon').value.trim();
-  const payload={ title, url, description:$('#l_desc').value.trim(), type:$('#l_type').value,
-    icon_url:isImgIcon(iconVal)?iconVal:'', icon:isImgIcon(iconVal)?'':(iconVal||'🔗'),
-    sort_order:parseInt($('#l_order').value)||0 };
+  const ic=$('#l_icon').value.trim();
+  const payload={title,url,description:$('#l_desc').value.trim(),type:$('#l_type').value,
+    icon_url:isImg(ic)?ic:'',icon:isImg(ic)?'':(ic||'🔗'),sort_order:parseInt($('#l_order').value)||0};
   const id=$('#linkId').value;
-  const res = id ? await sb.from('links').update(payload).eq('id',id) : await sb.from('links').insert(payload);
-  if(res.error) return toast('Gagal menyimpan: '+res.error.message,true);
-  toast(id?'Link diperbarui ✅':'Link ditambahkan ✅'); resetLinkForm(); loadLinksAdmin();
+  const r=id?await sb.from('links').update(payload).eq('id',id):await sb.from('links').insert(payload);
+  if(r.error) return toast('Gagal: '+r.error.message,true);
+  toast(id?'Link diperbarui ✅':'Link ditambahkan ✅');resetLinkForm();loadLinksAdmin();loadDash();
 }
-async function delLink(id){
-  if(!confirm('Hapus link ini?')) return;
-  const { error } = await sb.from('links').delete().eq('id',id);
-  if(error) return toast('Gagal hapus: '+error.message,true);
-  toast('Link dihapus 🗑'); loadLinksAdmin();
-}
+async function delLink(id){ if(!confirm('Hapus link ini?'))return; const{error}=await sb.from('links').delete().eq('id',id);
+  if(error)return toast('Gagal: '+error.message,true); toast('Link dihapus 🗑');loadLinksAdmin();loadDash(); }
 
 /* ===== PRODUCTS CRUD ===== */
 async function loadProductsAdmin(){
-  const { data, error } = await sb.from('products').select('*').order('sort_order').order('created_at');
-  if(error){ toast('Gagal memuat produk: '+error.message,true); return; }
-  $('#prodsCount').textContent = `(${data.length} produk)`;
-  $('#prodsTable').innerHTML = data.map(p=>`
-    <tr>
-      <td><span class="thumb">${p.image_url?`<img src="${p.image_url}" class="thumb">`:'🛍️'}</span></td>
-      <td><b>${esc(p.name)}</b><br><span style="font-size:.74rem;color:var(--muted)">${esc((p.description||'').slice(0,60))}</span></td>
-      <td><span class="badge-type">${esc(p.category)}</span></td>
-      <td>${p.price?'Rp '+Number(p.price).toLocaleString('id-ID'):'—'}</td>
-      <td>${p.sort_order}</td>
-      <td><div class="row-actions">
-        <button class="btn btn-s btn-xs" onclick="editProduct('${p.id}')">✏️</button>
-        <button class="btn btn-d btn-xs" onclick="delProduct('${p.id}')">🗑</button>
-      </div></td>
-    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Belum ada produk.</td></tr>';
+  const {data,error}=await sb.from('products').select('*').order('sort_order').order('created_at');
+  if(error) return toast('Gagal: '+error.message,true);
+  $('#prodsCount').textContent=`(${data.length} produk)`;
+  $('#prodsTable').innerHTML=data.map(p=>`<tr>
+    <td><span class="thumb">${p.image_url?`<img src="${p.image_url}" class="thumb">`:'🛍️'}</span></td>
+    <td><b>${esc(p.name)}</b><br><span style="font-size:.72rem;color:var(--muted)">${esc((p.description||'').slice(0,55))}</span></td>
+    <td><span class="badge-type">${esc(p.category)}</span></td>
+    <td>${p.price?'Rp '+Number(p.price).toLocaleString('id-ID'):'—'}</td><td>${p.sort_order}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-s btn-xs" onclick="editProduct('${p.id}')">✏️</button>
+      <button class="btn btn-d btn-xs" onclick="delProduct('${p.id}')">🗑</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty-box">Belum ada produk.</td></tr>';
 }
-function editProduct(id){
-  sb.from('products').select('*').eq('id',id).single().then(({data:p})=>{
-    $('#prodId').value=p.id; $('#p_name').value=p.name; $('#p_cat').value=p.category;
-    $('#p_price').value=p.price||''; $('#p_url').value=p.url||''; $('#p_img').value=p.image_url||'';
-    $('#p_desc').value=p.description||''; $('#p_order').value=p.sort_order;
-    $('#prodFormTitle').textContent='✏️ Edit Produk'; $('#prodSaveBtn').textContent='💾 Update Produk';
-    $('#prodCancelBtn').style.display='inline-block'; window.scrollTo({top:0,behavior:'smooth'});
-  });
-}
-function resetProdForm(){
-  ['prodId','p_name','p_price','p_url','p_img','p_desc','p_order'].forEach(i=>$('#'+i).value='');
-  $('#p_cat').value='Lainnya'; $('#prodFormTitle').textContent='➕ Tambah Produk';
-  $('#prodSaveBtn').textContent='💾 Simpan Produk'; $('#prodCancelBtn').style.display='none';
-}
+function editProduct(id){ sb.from('products').select('*').eq('id',id).single().then(({data:p})=>{
+  $('#prodId').value=p.id;$('#p_name').value=p.name;$('#p_cat').value=p.category;$('#p_price').value=p.price||'';
+  $('#p_url').value=p.url||'';$('#p_img').value=p.image_url||'';$('#p_desc').value=p.description||'';$('#p_order').value=p.sort_order;
+  $('#prodFormTitle').textContent='✏️ Edit Produk';$('#prodSaveBtn').textContent='💾 Update Produk';$('#prodCancelBtn').style.display='inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});});}
+function resetProdForm(){['prodId','p_name','p_price','p_url','p_img','p_desc','p_order'].forEach(i=>$('#'+i).value='');$('#p_cat').value='Lainnya';
+  $('#prodFormTitle').textContent='➕ Tambah Produk';$('#prodSaveBtn').textContent='💾 Simpan Produk';$('#prodCancelBtn').style.display='none';}
 async function saveProduct(){
-  const name=$('#p_name').value.trim();
-  if(!name) return toast('Nama produk wajib diisi!',true);
-  const priceVal=$('#p_price').value;
-  const payload={ name, category:$('#p_cat').value, url:$('#p_url').value.trim(),
-    image_url:$('#p_img').value.trim(), description:$('#p_desc').value.trim(),
-    price:(priceVal===''?null:parseFloat(priceVal)), sort_order:parseInt($('#p_order').value)||0 };
+  const name=$('#p_name').value.trim(); if(!name) return toast('Nama produk wajib!',true);
+  const pv=$('#p_price').value;
+  const payload={name,category:$('#p_cat').value,url:$('#p_url').value.trim(),image_url:$('#p_img').value.trim(),
+    description:$('#p_desc').value.trim(),price:(pv===''?null:parseFloat(pv)),sort_order:parseInt($('#p_order').value)||0};
   const id=$('#prodId').value;
-  const res = id ? await sb.from('products').update(payload).eq('id',id) : await sb.from('products').insert(payload);
-  if(res.error) return toast('Gagal menyimpan: '+res.error.message,true);
-  toast(id?'Produk diperbarui ✅':'Produk ditambahkan ✅'); resetProdForm(); loadProductsAdmin();
+  const r=id?await sb.from('products').update(payload).eq('id',id):await sb.from('products').insert(payload);
+  if(r.error) return toast('Gagal: '+r.error.message,true);
+  toast(id?'Produk diperbarui ✅':'Produk ditambahkan ✅');resetProdForm();loadProductsAdmin();loadDash();
 }
-async function delProduct(id){
-  if(!confirm('Hapus produk ini?')) return;
-  const { error } = await sb.from('products').delete().eq('id',id);
-  if(error) return toast('Gagal hapus: '+error.message,true);
-  toast('Produk dihapus 🗑'); loadProductsAdmin();
-}
+async function delProduct(id){ if(!confirm('Hapus produk ini?'))return; const{error}=await sb.from('products').delete().eq('id',id);
+  if(error)return toast('Gagal: '+error.message,true); toast('Produk dihapus 🗑');loadProductsAdmin();loadDash(); }
 
-/* ===== SETTINGS ===== */
-const SET_KEYS=['telegram_token','telegram_chat_id','telegram_visible','telegram_username','site_name','whatsapp','tagline'];
+/* ===== FEATURES CRUD ===== */
+async function loadFeaturesAdmin(){
+  const {data,error}=await sb.from('features').select('*').order('sort_order').order('created_at');
+  if(error) return toast('Gagal: '+error.message,true);
+  $('#featsCount').textContent=`(${data.length} fitur)`;
+  $('#featsTable').innerHTML=data.map(f=>`<tr>
+    <td><span class="thumb">${f.icon_url?`<img src="${f.icon_url}" class="thumb">`:(f.icon||'✨')}</span></td>
+    <td><b>${esc(f.title)}</b></td>
+    <td style="max-width:260px;font-size:.78rem;color:var(--muted)">${esc(f.description||'-')}</td>
+    <td>${f.sort_order}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-s btn-xs" onclick="editFeature('${f.id}')">✏️</button>
+      <button class="btn btn-d btn-xs" onclick="delFeature('${f.id}')">🗑</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty-box">Belum ada fitur. Tambahkan di atas 👆</td></tr>';
+}
+function editFeature(id){ sb.from('features').select('*').eq('id',id).single().then(({data:f})=>{
+  $('#featId').value=f.id;$('#f_title').value=f.title;$('#f_desc').value=f.description||'';
+  $('#f_icon').value=f.icon_url?f.icon_url:(f.icon||'');$('#f_order').value=f.sort_order;
+  $('#featFormTitle').textContent='✏️ Edit Fitur';$('#featCancelBtn').style.display='inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});});}
+function resetFeatForm(){['featId','f_title','f_desc','f_icon','f_order'].forEach(i=>$('#'+i).value='');
+  $('#featFormTitle').textContent='➕ Tambah Fitur "Kenapa Pilih Kami"';$('#featCancelBtn').style.display='none';}
+async function saveFeature(){
+  const title=$('#f_title').value.trim(); if(!title) return toast('Judul fitur wajib!',true);
+  const ic=$('#f_icon').value.trim();
+  const payload={title,description:$('#f_desc').value.trim(),icon_url:isImg(ic)?ic:'',icon:isImg(ic)?'':(ic||'✨'),sort_order:parseInt($('#f_order').value)||0};
+  const id=$('#featId').value;
+  const r=id?await sb.from('features').update(payload).eq('id',id):await sb.from('features').insert(payload);
+  if(r.error) return toast('Gagal: '+r.error.message,true);
+  toast('Fitur disimpan ✅');resetFeatForm();loadFeaturesAdmin();
+}
+async function delFeature(id){ if(!confirm('Hapus fitur ini?'))return; await sb.from('features').delete().eq('id',id); toast('Fitur dihapus 🗑');loadFeaturesAdmin(); }
+
+/* ===== CONTENT SETTINGS ===== */
 async function loadSettingsAdmin(){
-  const { data } = await sb.from('settings').select('key,value');
-  const s = Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
-  $('#s_token').value=s.telegram_token||''; $('#s_chatid').value=s.telegram_chat_id||'';
-  $('#s_visible').checked=s.telegram_visible==='true';
-  $('#s_username').value=s.telegram_username||'Faanzy18';
-  $('#s_sitename').value=s.site_name||'Zyanox Studio'; $('#s_wa').value=s.whatsapp||'6285166509026';
-  $('#s_tagline').value=s.tagline||'';
+  const {data}=await sb.from('settings').select('key,value');
+  const s=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+  $('#s_token').value=s.telegram_token||'';$('#s_chatid').value=s.telegram_chat_id||'';
+  $('#s_tgvisible').checked=s.telegram_visible==='true';$('#s_tgnotif').checked=s.telegram_notif==='true';
+  $('#s_sitename').value=s.site_name||'Zyanox Studio';$('#s_wa').value=s.whatsapp||'6285166509026';
+  $('#s_username').value=s.telegram_username||'Faanzy18';$('#s_tagline').value=s.tagline||'';
+  $('#s_badge').value=s.badge_text||'';$('#s_herotitle').value=s.hero_title||'';
+  $('#s_topupurl').value=s.topup_url||'https://zyantopup.fireflazz.com';
+  $('#s_announcement').value=s.announcement||'';$('#s_abouttitle').value=s.about_title||'';
+  $('#s_aboutdesc').value=s.about_desc||'';$('#s_footdesc').value=s.footer_desc||'';
 }
-async function upsertSetting(key,value){
-  await sb.from('settings').upsert({key,value:String(value)},{onConflict:'key'});
+async function upsert(k,v){ await sb.from('settings').upsert({key:k,value:String(v)},{onConflict:'key'}); }
+async function saveContent(){
+  await Promise.all([
+    upsert('badge_text',$('#s_badge').value.trim()),upsert('hero_title',$('#s_herotitle').value.trim()),
+    upsert('tagline',$('#s_tagline').value.trim()),upsert('topup_url',$('#s_topupurl').value.trim()),
+    upsert('announcement',$('#s_announcement').value.trim()),upsert('about_title',$('#s_abouttitle').value.trim()),
+    upsert('about_desc',$('#s_aboutdesc').value.trim()),upsert('site_name',$('#s_sitename').value.trim()),
+    upsert('whatsapp',$('#s_wa').value.trim()),upsert('telegram_username',$('#s_username').value.trim()),
+    upsert('footer_desc',$('#s_footdesc').value.trim()),
+  ]);
+  toast('Semua konten disimpan ✅');
 }
-async function saveSettings(){
-  await upsertSetting('telegram_token',$('#s_token').value.trim());
-  await upsertSetting('telegram_chat_id',$('#s_chatid').value.trim());
-  await upsertSetting('telegram_visible',$('#s_visible').checked);
+async function saveTelegram(){
+  await Promise.all([
+    upsert('telegram_token',$('#s_token').value.trim()),upsert('telegram_chat_id',$('#s_chatid').value.trim()),
+    upsert('telegram_visible',$('#s_tgvisible').checked),upsert('telegram_notif',$('#s_tgnotif').checked),
+  ]);
   toast('Pengaturan Telegram disimpan ✅');
 }
-async function saveSiteSettings(){
-  await upsertSetting('site_name',$('#s_sitename').value.trim());
-  await upsertSetting('whatsapp',$('#s_wa').value.trim());
-  await upsertSetting('telegram_username',$('#s_username').value.trim());
-  await upsertSetting('tagline',$('#s_tagline').value.trim());
-  toast('Pengaturan website disimpan ✅');
+async function tgNotify(text){
+  const {data}=await sb.from('settings').select('key,value').in('key',['telegram_token','telegram_chat_id','telegram_notif']);
+  const s=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+  if(s.telegram_notif!=='true'||!s.telegram_token||!s.telegram_chat_id) return;
+  try{ await fetch(`https://api.telegram.org/bot${s.telegram_token}/sendMessage`,{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:s.telegram_chat_id,text,parse_mode:'HTML'})}); }catch(e){}
 }
-async function testTelegram(){
-  const token=$('#s_token').value.trim(), chatId=$('#s_chatid').value.trim();
-  if(!token||!chatId) return toast('Isi Bot Token & Chat ID dulu!',true);
-  const st=$('#tgStatus'); st.textContent='Mengirim test...'; st.style.color='var(--muted)';
+// Notifikasi otomatis: cek pesan/pesanan baru tiap 30 detik
+let lastMsgCheck=Date.now(), lastOrderCheck=Date.now();
+async function pollNotif(){
   try{
-    const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
+    const {data:msgs}=await sb.from('messages').select('*').gte('created_at',new Date(lastMsgCheck).toISOString());
+    (msgs||[]).forEach(m=>{ if(new Date(m.created_at).getTime()>lastMsgCheck){ tgNotify(`📩 <b>PESAN BARU!</b>
+
+👤 ${m.name}
+📱 ${m.contact||'-'}
+
+💬 ${m.message}`); toast('📩 Pesan baru masuk!'); }});
+    if(msgs&&msgs.length) lastMsgCheck=Date.now();
+    const {data:ords}=await sb.from('orders').select('*').gte('created_at',new Date(lastOrderCheck).toISOString());
+    (ords||[]).forEach(o=>{ if(new Date(o.created_at).getTime()>lastOrderCheck){ tgNotify(`🧾 <b>PESANAN BARU!</b>
+
+🛒 ${o.product_name}
+💰 ${o.price?'Rp '+Number(o.price).toLocaleString('id-ID'):'Hubungi kami'}`); toast('🧾 Pesanan baru masuk!'); }});
+    if(ords&&ords.length) lastOrderCheck=Date.now();
+  }catch(e){}
+}
+setInterval(pollNotif,30000);
+
+async function testTelegram(){
+  const token=$('#s_token').value.trim(),chatId=$('#s_chatid').value.trim();
+  if(!token||!chatId) return toast('Isi Bot Token & Chat ID dulu!',true);
+  const st=$('#tgStatus');st.textContent='Mengirim test...';st.style.color='var(--muted)';
+  try{
+    const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({chat_id:chatId,text:'✅ Koneksi Telegram Bot ↔ Website Zyanox Studio BERHASIL!
 
-Pesan ini dikirim dari dashboard admin.'})
-    });
+Pesan ini dikirim dari dashboard admin.'})});
     const j=await r.json();
-    if(j.ok){ st.textContent='✅ Test terkirim! Cek chat Telegram kamu.'; st.style.color='var(--accent2)'; toast('Test terkirim 📨'); }
-    else { st.textContent='❌ Gagal: '+(j.description||'error'); st.style.color='var(--red)'; }
-  }catch(e){ st.textContent='❌ Error: '+e.message; st.style.color='var(--red)'; }
+    if(j.ok){st.textContent='✅ Test terkirim! Cek chat Telegram kamu.';st.style.color='var(--accent2)';toast('Test terkirim 📨');}
+    else{st.textContent='❌ Gagal: '+(j.description||'error');st.style.color='var(--red)';}
+  }catch(e){st.textContent='❌ Error: '+e.message;st.style.color='var(--red)';}
 }
-function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ===== BACKUP ===== */
+async function exportData(){
+  const [l,p,f,s,m,o]=await Promise.all([
+    sb.from('links').select('*'),sb.from('products').select('*'),sb.from('features').select('*'),
+    sb.from('settings').select('*'),sb.from('messages').select('*'),sb.from('orders').select('*')]);
+  const dump={exported_at:new Date().toISOString(),links:l.data,products:p.data,features:f.data,settings:s.data,messages:m.data,orders:o.data};
+  const blob=new Blob([JSON.stringify(dump,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='zyanox-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  $('#backupStatus').textContent='✅ Backup berhasil diunduh.';toast('Backup diexport ⬇️');
+}
+async function importData(ev){
+  const file=ev.target.files[0]; if(!file) return;
+  try{
+    const dump=JSON.parse(await file.text());
+    if(!dump.links&&!dump.products) throw new Error('File bukan backup valid');
+    let n=0;
+    if(dump.links&&dump.links.length){ // upsert tanpa id agar aman
+      const rows=dump.links.map(({id,...r})=>r); const{error}=await sb.from('links').insert(rows); if(!error)n+=rows.length; }
+    if(dump.products&&dump.products.length){ const rows=dump.products.map(({id,...r})=>r); const{error}=await sb.from('products').insert(rows); if(!error)n+=rows.length; }
+    if(dump.features&&dump.features.length){ const rows=dump.features.map(({id,...r})=>r); const{error}=await sb.from('features').insert(rows); if(!error)n+=rows.length; }
+    if(dump.settings&&dump.settings.length){ await sb.from('settings').upsert(dump.settings,{onConflict:'key'}); }
+    $('#backupStatus').textContent=`✅ Import selesai (${n} baris ditambahkan). Refresh halaman.`;toast('Import berhasil ✅');
+    setTimeout(()=>location.reload(),1500);
+  }catch(e){ $('#backupStatus').textContent='❌ Import gagal: '+e.message; toast('Import gagal!',true); }
+  ev.target.value='';
+}
+async function resetAllData(){
+  if(!confirm('⚠️ Yakin hapus SEMUA data (link, produk, fitur, pesan, pesanan)? Tindakan ini tidak bisa dibatalkan!')) return;
+  if(!confirm('Ketik yakin sekali lagi: semua data akan hilang!')) return;
+  await Promise.all([sb.from('links').delete().neq('id','00000000-0000-0000-0000-000000000000'),
+    sb.from('products').delete().neq('id','00000000-0000-0000-0000-000000000000'),
+    sb.from('features').delete().neq('id','00000000-0000-0000-0000-000000000000'),
+    sb.from('messages').delete().neq('id','00000000-0000-0000-0000-000000000000'),
+    sb.from('orders').delete().neq('id','00000000-0000-0000-0000-000000000000')]);
+  toast('Semua data direset 🗑'); setTimeout(()=>location.reload(),1000);
+}
 </script>
 </body>
 </html>
