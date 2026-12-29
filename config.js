@@ -7,4 +7,4 @@
 // ============================================
 
 export const SUPABASE_URL = "https://dmnvrorzgteksqcgvbsv.supabase.co";
-export const SUPABASE_ANON_KEY = "sb_publishable_Pm7Wl4gm9F2HEwVyFUZdMg_yu2vKrEp";
+export const SUPABASE_ANON_KEY = "sb_publishable_9lXeeQK5J-soRNstsO03VQ_4lyd8N27";
