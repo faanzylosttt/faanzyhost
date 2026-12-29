@@ -3,143 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zyanox Studio — Portofolio & Jasa Digital</title>
-<meta name="description" content="Portofolio resmi Zyanox Studio. Top up game, token AI, VPS, Hosting, Domain, dan layanan digital lainnya.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Zyanox Studio — Portofolio & Layanan Digital</title>
+<meta name="description" content="Zyanox Studio — Top up game, Token AI, VPS, Hosting, Domain. Solusi digital terpercaya, proses cepat, harga terbaik.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <style>
 :root{
-  --bg:#07070d; --bg2:#0c0c16; --card:rgba(255,255,255,.045);
-  --border:rgba(255,255,255,.09); --text:#f2f3f7; --muted:#9aa0b4;
-  --accent:#7c6cff; --accent2:#00e0c6; --grad:linear-gradient(135deg,#7c6cff 0%,#00e0c6 100%);
+  --bg:#0a0a12; --bg2:#10101c; --card:#12121f; --card2:#181828;
+  --border:rgba(255,255,255,.08); --text:#f4f5fa; --muted:#a0a5bb;
+  --accent:#6d5df6; --accent2:#22d3b6;
+  --grad:linear-gradient(120deg,#6d5df6,#22d3b6);
+  --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.35);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
-h1,h2,h3,.logo{font-family:'Sora',sans-serif}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none}
-.container{max-width:1080px;margin:0 auto;padding:0 22px}
+img{max-width:100%}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
 
-/* ambient glow */
-.glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;pointer-events:none}
-.g1{width:480px;height:480px;background:#5a3ee6;top:-160px;left:-120px}
-.g2{width:420px;height:420px;background:#00b39a;bottom:-180px;right:-140px}
-main,header,footer{position:relative;z-index:1}
+/* ===== ambient background ===== */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 100%);}
+.glow{position:fixed;border-radius:50%;filter:blur(130px);opacity:.28;z-index:0;pointer-events:none}
+.g1{width:460px;height:460px;background:#5540e0;top:-140px;left:-120px}
+.g2{width:400px;height:400px;background:#0d9e88;bottom:-160px;right:-120px}
 
-/* nav */
-header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,7,13,.72);border-bottom:1px solid var(--border);z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-weight:800;font-size:1.15rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:26px;font-size:.9rem;color:var(--muted)}
+/* ===== announcement bar ===== */
+#announce{position:relative;z-index:20;background:var(--grad);color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:9px 40px;display:none}
+#announceClose{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;opacity:.8}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,18,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Sora';font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:9px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:800}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:30px;font-size:.88rem;color:var(--muted)}
+.nav-links a{position:relative;transition:.2s}
 .nav-links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.88rem;cursor:pointer;border:none;transition:.25s}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 24px rgba(124,108,255,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,224,198,.35)}
-.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);border-radius:2px;transition:.25s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:12px;font-weight:600;font-size:.87rem;border:none;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 22px rgba(109,93,246,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,211,182,.35)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);background:rgba(109,93,246,.08)}
+#hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
 
-/* hero */
-.hero{text-align:center;padding:92px 22px 70px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:.8rem;color:var(--muted);margin-bottom:26px}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
-.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.12;font-weight:800}
-.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{max-width:560px;margin:20px auto 34px;color:var(--muted);line-height:1.7;font-size:1.02rem}
+/* ===== hero ===== */
+.hero{padding:96px 24px 84px;text-align:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.04);font-size:.78rem;color:var(--muted);margin-bottom:26px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.14;font-weight:800}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{max-width:600px;margin:22px auto 36px;color:var(--muted);font-size:1.03rem}
 .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;gap:44px;justify-content:center;margin-top:56px;flex-wrap:wrap}
-.stat b{font-family:'Sora';font-size:1.6rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.stat span{font-size:.8rem;color:var(--muted)}
+.trust{display:flex;gap:10px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.trust span{font-size:.76rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 15px;background:rgba(255,255,255,.03)}
+.trust b{color:var(--accent2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:60px auto 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 14px}
+.stat b{font-family:'Sora';font-size:1.55rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{font-size:.76rem;color:var(--muted)}
 
-section{padding:72px 0}
-.sec-title{text-align:center;margin-bottom:44px}
-.sec-title small{color:var(--accent2);letter-spacing:3px;text-transform:uppercase;font-size:.72rem;font-weight:600}
-.sec-title h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-top:8px}
+/* ===== section ===== */
+section{padding:76px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head small{display:inline-block;color:var(--accent2);letter-spacing:3px;text-transform:uppercase;font-size:.7rem;font-weight:700;margin-bottom:10px;padding:5px 14px;border:1px solid rgba(34,211,182,.25);border-radius:999px;background:rgba(34,211,182,.06)}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:.92rem}
 
-/* platforms */
-.plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.plat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 12px;background:var(--card);border:1px solid var(--border);border-radius:18px;transition:.25s;text-align:center}
-.plat:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 36px rgba(124,108,255,.18)}
-.plat .ico{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:rgba(124,108,255,.14);font-size:1.3rem}
-.plat b{font-size:.92rem}
+/* ===== platforms ===== */
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 16px;text-align:center;transition:.25s}
+.plat:hover{transform:translateY(-5px);border-color:rgba(109,93,246,.5);box-shadow:var(--shadow)}
+.plat .ico{width:50px;height:50px;margin:0 auto 12px;border-radius:14px;background:rgba(109,93,246,.13);display:flex;align-items:center;justify-content:center;font-size:1.35rem;overflow:hidden}
+.plat .ico img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.plat b{font-size:.92rem;display:block}
 .plat span{font-size:.74rem;color:var(--muted)}
 
-/* links */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.link-card{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:.25s}
-.link-card:hover{transform:translateY(-3px);border-color:var(--accent2)}
-.link-card .ico{width:44px;height:44px;border-radius:12px;background:rgba(0,224,198,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden;flex-shrink:0}
+/* ===== links ===== */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.link-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;transition:.25s}
+.link-card:hover{transform:translateY(-3px);border-color:rgba(34,211,182,.45)}
+.link-card .ico{width:44px;height:44px;border-radius:12px;background:rgba(34,211,182,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden;flex-shrink:0}
 .link-card .ico img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.link-card b{font-size:.92rem;display:block}
-.link-card span{font-size:.78rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
-.link-card .arrow{margin-left:auto;color:var(--muted)}
+.link-card .t{min-width:0}
+.link-card b{font-size:.9rem;display:block}
+.link-card span{font-size:.76rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.link-card .arr{margin-left:auto;color:var(--muted);transition:.2s;flex-shrink:0}
+.link-card:hover .arr{transform:translateX(4px);color:var(--accent2)}
 
-/* products */
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.prod{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
-.prod:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(124,108,255,.2);border-color:var(--accent)}
-.prod-img{height:150px;background:linear-gradient(135deg,rgba(124,108,255,.25),rgba(0,224,198,.15));display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+/* ===== products ===== */
+.filters{display:flex;gap:10px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
+.filter{padding:8px 18px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.filter.active,.filter:hover{color:#fff;border-color:transparent}
+.filter.active{background:var(--grad)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prod{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(109,93,246,.45)}
+.prod-img{height:150px;background:linear-gradient(135deg,rgba(109,93,246,.22),rgba(34,211,182,.14));display:flex;align-items:center;justify-content:center;font-size:2.6rem}
 .prod-img img{width:100%;height:100%;object-fit:cover}
-.prod-body{padding:18px;flex:1;display:flex;flex-direction:column}
-.prod-cat{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:600}
+.prod-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.prod-cat{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:700}
 .prod-body h3{font-size:1rem;margin:8px 0 6px}
-.prod-body p{font-size:.82rem;color:var(--muted);line-height:1.55;flex:1}
-.prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
-.prod-foot b{font-family:'Sora';font-size:.98rem}
-.prod-foot a{font-size:.8rem;font-weight:600;color:var(--accent2)}
+.prod-body p{font-size:.82rem;color:var(--muted);flex:1}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.prod-foot b{font-family:'Sora';font-size:.95rem}
+.prod-foot a{font-size:.82rem;font-weight:700;color:var(--accent2)}
+.prod-foot a:hover{text-decoration:underline}
 
-.empty{text-align:center;color:var(--muted);padding:40px;font-size:.9rem}
+/* ===== why us ===== */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 20px;transition:.25s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(34,211,182,.4)}
+.feat .fi{font-size:1.6rem;margin-bottom:12px}
+.feat b{display:block;font-family:'Sora';font-size:.94rem;margin-bottom:6px}
+.feat span{font-size:.8rem;color:var(--muted)}
 
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:44px}
-.about p{color:var(--muted);line-height:1.75;font-size:.94rem;margin-top:14px}
-.about .avatar{width:100%;aspect-ratio:1;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:3rem;color:#fff}
+/* ===== about ===== */
+.about{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px;text-align:center}
+.about-card .avatar{width:110px;height:110px;border-radius:50%;background:var(--grad);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:2.2rem;color:#fff;box-shadow:0 10px 30px rgba(109,93,246,.4)}
+.about-card b{font-family:'Sora';font-size:1.1rem}
+.about-card p{color:var(--muted);font-size:.82rem;margin-top:4px}
+.about-card .soc{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.about-card .soc a{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.2s}
+.about-card .soc a:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+.about-txt p{color:var(--muted);font-size:.94rem;margin-top:14px;line-height:1.75}
+.about-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 
-footer{border-top:1px solid var(--border);padding:34px 0;text-align:center;color:var(--muted);font-size:.82rem}
-footer a{color:var(--accent2)}
+/* ===== contact ===== */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+.contact-info{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px}
+.contact-info h3{font-size:1.05rem;margin-bottom:8px}
+.contact-info>p{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.ci:last-of-type{border:none}
+.ci .ic{width:38px;height:38px;border-radius:11px;background:rgba(109,93,246,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci span{color:var(--muted);font-size:.74rem;display:block}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px}
+.contact-form .fld{margin-bottom:14px}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 15px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.28);color:var(--text);font-size:.9rem;outline:none;font-family:inherit;transition:.2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
+.contact-form textarea{min-height:100px;resize:vertical}
 
-/* toast */
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#16162a;border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:12px;font-size:.85rem;opacity:0;transition:.35s;z-index:99}
+/* ===== footer ===== */
+footer{border-top:1px solid var(--border);padding:40px 0 30px;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.foot-grid p{color:var(--muted);font-size:.83rem;margin-top:10px;line-height:1.7}
+.foot-grid h4{font-size:.85rem;margin-bottom:14px}
+.foot-grid a{display:block;color:var(--muted);font-size:.83rem;padding:4px 0;transition:.2s}
+.foot-grid a:hover{color:var(--accent2)}
+.copyright{text-align:center;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);padding-top:22px}
+
+/* ===== misc ===== */
+.empty{text-align:center;color:var(--muted);padding:36px;font-size:.88rem;grid-column:1/-1}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px);background:#191930;border:1px solid var(--border);color:var(--text);padding:13px 24px;border-radius:13px;font-size:.85rem;opacity:0;transition:.35s;z-index:99;box-shadow:var(--shadow)}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-
-/* telegram float */
-#tgFloat{position:fixed;bottom:24px;right:24px;width:54px;height:54px;border-radius:50%;background:#229ED9;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(34,158,217,.45);z-index:90;transition:.25s}
+#tgFloat{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#229ED9;display:none;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(34,158,217,.45);z-index:90;transition:.25s}
 #tgFloat:hover{transform:scale(1.1)}
-#tgFloat svg{width:26px;height:26px;fill:#fff}
+#tgFloat svg{width:27px;height:27px;fill:#fff}
+.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
 
-@media(max-width:720px){.nav-links{display:none}.about{grid-template-columns:1fr;padding:30px}}
+@media(max-width:860px){
+  .plats{grid-template-columns:repeat(2,1fr)}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .about,.contact-wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  #hamburger{display:block}
+  #mobileMenu{display:none;flex-direction:column;gap:4px;padding:12px 24px 18px;border-bottom:1px solid var(--border);background:rgba(10,10,18,.97)}
+  #mobileMenu.open{display:flex}
+  #mobileMenu a{padding:11px 4px;color:var(--muted);font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.05)}
+  .products{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:64px 20px 56px}
+}
+@media(min-width:601px){#mobileMenu{display:none!important}}
 </style>
 </head>
 <body>
+<div class="bg-grid"></div>
 <div class="glow g1"></div><div class="glow g2"></div>
 
+<!-- announcement -->
+<div id="announce"><span id="announceText"></span><button id="announceClose" onclick="closeAnnounce()">✕</button></div>
+
+<!-- header -->
 <header>
   <div class="container nav">
-    <a class="logo" href="#">ZYANOX STUDIO</a>
+    <a class="logo" href="#"><span class="logo-mark">Z</span><span id="siteName">ZYANOX STUDIO</span></a>
     <nav class="nav-links">
       <a href="#platform">Platform</a>
-      <a href="#links">Link</a>
+      <a href="#link">Link</a>
       <a href="#produk">Produk</a>
       <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
     </nav>
-    <a href="#produk" class="btn btn-primary">Lihat Produk</a>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="#produk" class="btn btn-primary" style="padding:9px 18px">Pesan Sekarang</a>
+      <button id="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu">
+    <a href="#platform" onclick="closeMenu()">Platform</a>
+    <a href="#link" onclick="closeMenu()">Link</a>
+    <a href="#produk" onclick="closeMenu()">Produk</a>
+    <a href="#tentang" onclick="closeMenu()">Tentang</a>
+    <a href="#kontak" onclick="closeMenu()">Kontak</a>
   </div>
 </header>
 
 <main>
   <!-- HERO -->
-  <section class="hero">
-    <div class="badge"><span class="dot"></span> Melayani pelanggan setiap hari</div>
-    <h1>Solusi Digital <span>Terpercaya</span><br>Untuk Kebutuhan Kamu</h1>
-    <p>Top up game termurah &amp; tercepat, token AI premium, VPS, hosting, domain, dan berbagai layanan digital profesional lainnya.</p>
+  <section class="hero" id="beranda">
+    <div class="badge"><span class="dot"></span> <span id="badgeText">Online & melayani setiap hari</span></div>
+    <h1 id="heroTitle">Solusi Digital <span class="grad">Terpercaya</span><br>Untuk Semua Kebutuhan Kamu</h1>
+    <p class="sub" id="heroSub">Top up game termurah &amp; tercepat, token AI premium, VPS, hosting, domain, dan layanan digital profesional lainnya dengan dukungan penuh 24/7.</p>
     <div class="hero-cta">
-      <a href="https://zyantopup.fireflazz.com" target="_blank" class="btn btn-primary">🚀 ZyanTopUp — Top Up Game</a>
-      <a href="#produk" class="btn btn-ghost">Jelajahi Layanan</a>
+      <a id="ctaTopup" href="https://zyantopup.fireflazz.com" target="_blank" class="btn btn-primary">🚀 Top Up Sekarang</a>
+      <a href="#produk" class="btn btn-outline">Jelajahi Layanan</a>
+    </div>
+    <div class="trust" id="trustBadges">
+      <span>⚡ Proses <b>Otomatis</b></span><span>💰 Harga <b>Terbaik</b></span><span>🛡️ <b>100%</b> Aman</span><span>🎧 Support <b>24/7</b></span>
     </div>
     <div class="stats">
       <div class="stat"><b id="stProducts">0</b><span>Produk Layanan</span></div>
-      <div class="stat"><b id="stLinks">0</b><span>Platform Kami</span></div>
+      <div class="stat"><b id="stLinks">0</b><span>Platform & Link</span></div>
       <div class="stat"><b>24/7</b><span>Support Online</span></div>
     </div>
   </section>
@@ -147,125 +249,258 @@ footer a{color:var(--accent2)}
   <!-- PLATFORM -->
   <section id="platform">
     <div class="container">
-      <div class="sec-title"><small>Find Us</small><h2>Platform Kami</h2></div>
-      <div class="plats" id="platformGrid"><div class="empty">Memuat...</div></div>
+      <div class="sec-head reveal"><small>Find Us</small><h2>Platform Kami</h2><p>Terhubung dengan kami di semua platform favorit kamu</p></div>
+      <div class="plats reveal" id="platformGrid"></div>
     </div>
   </section>
 
   <!-- LINKS -->
-  <section id="links">
+  <section id="link">
     <div class="container">
-      <div class="sec-title"><small>All Links</small><h2>Semua Link</h2></div>
-      <div class="links" id="linksGrid"><div class="empty">Memuat...</div></div>
+      <div class="sec-head reveal"><small>All Links</small><h2>Semua Link</h2><p>Akses semua website dan layanan kami dalam satu tempat</p></div>
+      <div class="links reveal" id="linksGrid"></div>
     </div>
   </section>
 
-  <!-- PRODUK -->
+  <!-- PRODUCTS -->
   <section id="produk">
     <div class="container">
-      <div class="sec-title"><small>Our Services</small><h2>Produk &amp; Layanan</h2></div>
-      <div class="products" id="productsGrid"><div class="empty">Memuat...</div></div>
+      <div class="sec-head reveal"><small>Our Services</small><h2>Produk &amp; Layanan</h2><p>Pilih layanan yang kamu butuhkan, kami siap membantu</p></div>
+      <div class="filters reveal" id="prodFilters"></div>
+      <div class="products reveal" id="productsGrid"></div>
     </div>
   </section>
 
-  <!-- TENTANG -->
+  <!-- WHY US -->
+  <section id="kenapa">
+    <div class="container">
+      <div class="sec-head reveal"><small>Why Us</small><h2>Kenapa Pilih Zyanox?</h2></div>
+      <div class="features reveal" id="featuresGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
   <section id="tentang">
     <div class="container">
-      <div class="about">
-        <div class="avatar">ZY</div>
-        <div>
-          <div class="sec-title" style="text-align:left;margin-bottom:0"><small>About</small><h2>Tentang Zyanox Studio</h2></div>
-          <p>Zyanox Studio adalah penyedia layanan digital yang bergerak di bidang top up game, token AI, VPS, hosting, domain, dan kebutuhan digital lainnya. Kami berkomitmen memberikan harga terbaik, pelayanan cepat, dan dukungan penuh untuk setiap pelanggan.</p>
-          <p style="margin-top:10px">Semua produk dan link di halaman ini dikelola langsung melalui dashboard admin kami.</p>
-          <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
-            <a href="https://wa.me/6285166509026" target="_blank" class="btn btn-primary">💬 Chat WhatsApp</a>
-            <a href="https://t.me/Faanzy18" target="_blank" class="btn btn-ghost">✈️ Telegram</a>
+      <div class="sec-head reveal"><small>About</small><h2>Tentang Kami</h2></div>
+      <div class="about reveal">
+        <div class="about-card">
+          <div class="avatar" id="aboutAvatar">ZY</div>
+          <b id="aboutName">Zyanox Studio</b>
+          <p id="aboutRole">Digital Service Provider</p>
+          <div class="soc" id="aboutSoc"></div>
+        </div>
+        <div class="about-txt">
+          <h3 id="aboutTitle">Partner Digital Terpercaya Kamu</h3>
+          <p id="aboutDesc1">Zyanox Studio adalah penyedia layanan digital yang bergerak di bidang top up game, token AI, VPS, hosting, domain, dan kebutuhan digital lainnya. Kami berkomitmen memberikan harga terbaik, pelayanan cepat, dan dukungan penuh untuk setiap pelanggan.</p>
+          <p>Semua produk, link, dan konten di halaman ini dikelola langsung melalui dashboard admin kami — selalu update dan terpercaya.</p>
+          <div class="about-cta">
+            <a id="btnWa" href="https://wa.me/6285166509026" target="_blank" class="btn btn-primary">💬 Chat WhatsApp</a>
+            <a id="btnTg" href="https://t.me/Faanzy18" target="_blank" class="btn btn-outline">✈️ Telegram</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak">
+    <div class="container">
+      <div class="sec-head reveal"><small>Contact</small><h2>Hubungi Kami</h2><p>Punya pertanyaan atau butuh layanan khusus? Kirim pesan di sini</p></div>
+      <div class="contact-wrap reveal">
+        <div class="contact-info">
+          <h3>Info Kontak</h3>
+          <p>Tim kami siap membantu kamu setiap hari. Balasan cepat via WhatsApp atau Telegram.</p>
+          <div class="ci"><div class="ic">💬</div><div><span>WhatsApp</span><b id="ciWa">+62 851-6650-9026</b></div></div>
+          <div class="ci"><div class="ic">✈️</div><div><span>Telegram</span><b id="ciTg">@Faanzy18</b></div></div>
+          <div class="ci"><div class="ic">🌐</div><div><span>Website Top Up</span><b>zyantopup.fireflazz.com</b></div></div>
+        </div>
+        <form class="contact-form" onsubmit="sendMessage(event)">
+          <div class="fld"><input id="msgName" placeholder="Nama kamu" required></div>
+          <div class="fld"><input id="msgContact" placeholder="No. WhatsApp / Telegram (opsional)"></div>
+          <div class="fld"><textarea id="msgText" placeholder="Tulis pesan kamu..." required></textarea></div>
+          <button class="btn btn-primary" type="submit" id="msgBtn" style="width:100%">📩 Kirim Pesan</button>
+        </form>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  © <span id="year"></span> Zyanox Studio — All Rights Reserved · <a href="admin.html">Admin</a>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#"><span class="logo-mark">Z</span><span id="footName">ZYANOX STUDIO</span></a>
+        <p id="footDesc">Solusi digital terpercaya untuk top up game, token AI, VPS, hosting, domain, dan kebutuhan digital lainnya.</p>
+      </div>
+      <div><h4>Navigasi</h4>
+        <a href="#platform">Platform</a><a href="#link">Semua Link</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a>
+      </div>
+      <div><h4>Hubungi Kami</h4>
+        <a id="footWa" href="https://wa.me/6285166509026" target="_blank">💬 WhatsApp</a>
+        <a id="footTg" href="https://t.me/Faanzy18" target="_blank">✈️ Telegram</a>
+        <a href="https://zyantopup.fireflazz.com" target="_blank">🚀 ZyanTopUp</a>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> <span id="copyName">Zyanox Studio</span> — All Rights Reserved · <a href="admin.html" style="color:var(--muted)">Admin</a></div>
+  </div>
 </footer>
 
-<a id="tgFloat" href="https://t.me/Faanzy18" target="_blank" title="Chat Telegram" style="display:none">
+<a id="tgFloat" href="https://t.me/Faanzy18" target="_blank" title="Chat Telegram">
   <svg viewBox="0 0 24 24"><path d="M9.04 15.9l-.38 5.36c.55 0 .79-.24 1.08-.52l2.6-2.49 5.38 3.94c.99.55 1.69.26 1.96-.9L23.9 4.6c.32-1.45-.52-2.02-1.48-1.66L1.7 10.9c-1.42.55-1.4 1.34-.24 1.7l5.3 1.65L18.98 6.9c.6-.4 1.15-.18.7.22L9.04 15.9z"/></svg>
 </a>
 
 <div id="toast"></div>
 
 <script>
-// ===== Helper =====
-const $ = s => document.querySelector(s);
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
-$('#year').textContent = new Date().getFullYear();
+const $=s=>document.querySelector(s);
+function toast(m,err){const t=$('#toast');t.textContent=m;t.style.borderColor=err?'#ff5c7a':'var(--border)';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function closeMenu(){$('#mobileMenu').classList.remove('open');}
+$('#year').textContent=new Date().getFullYear();
 
-// ===== Load Links & Platforms =====
-async function loadLinks(){
-  const { data, error } = await sb.from('links').select('*').order('sort_order').order('created_at');
-  if(error){ $('#linksGrid').innerHTML='<div class="empty">Gagal memuat data.</div>'; return; }
-  const links = data || [];
-  $('#stLinks').textContent = links.length;
+// ===== reveal on scroll =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+function watchReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
 
-  // Platform = link bertipe 'platform'
-  const plats = links.filter(l=>l.type==='platform');
-  $('#platformGrid').innerHTML = plats.length ? plats.map(l=>`
-    <a class="plat" href="${l.url}" target="_blank">
-      <div class="ico">${l.icon_url?`<img src="${l.icon_url}" style="width:100%;height:100%;object-fit:cover;border-radius:13px">`:iconEmoji(l.icon)}</div>
-      <b>${esc(l.title)}</b><span>${esc(l.description||'')}</span>
-    </a>`).join('') : '<div class="empty">Belum ada platform.</div>';
-
-  const others = links.filter(l=>l.type!=='platform');
-  $('#linksGrid').innerHTML = others.length ? others.map(l=>`
-    <a class="link-card" href="${l.url}" target="_blank">
-      <div class="ico">${l.icon_url?`<img src="${l.icon_url}">`:iconEmoji(l.icon)}</div>
-      <div><b>${esc(l.title)}</b><span>${esc(l.description||l.url)}</span></div>
-      <span class="arrow">→</span>
-    </a>`).join('') : '<div class="empty">Belum ada link.</div>';
-}
+// ===== icon helper =====
 function iconEmoji(name){
   const map={whatsapp:'💬',telegram:'✈️',github:'🐙',threads:'🧵',facebook:'📘',tiktok:'🎵',instagram:'📸',youtube:'▶️',website:'🌐',store:'🛒',default:'🔗'};
   return map[(name||'').toLowerCase()]||map.default;
 }
-function esc(s){ return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function icoHtml(item,cls){
+  if(item.icon_url) return `<img src="${esc(item.icon_url)}" alt="">`;
+  return iconEmoji(item.icon);
+}
 
-// ===== Load Products =====
+// ===== Settings / Page config =====
+let SETTINGS={}, FEATURES=[];
+async function loadSettings(){
+  try{
+    const {data}=await sb.from('settings').select('key,value');
+    SETTINGS=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+  }catch(e){}
+  // teks dinamis
+  if(SETTINGS.site_name){ document.title=SETTINGS.site_name+' — Portofolio & Layanan Digital';
+    $('#siteName').textContent=SETTINGS.site_name.toUpperCase(); $('#footName').textContent=SETTINGS.site_name.toUpperCase(); $('#copyName').textContent=SETTINGS.site_name; $('#aboutName').textContent=SETTINGS.site_name; }
+  if(SETTINGS.tagline) $('#heroSub').textContent=SETTINGS.tagline;
+  if(SETTINGS.badge_text) $('#badgeText').textContent=SETTINGS.badge_text;
+  if(SETTINGS.hero_title) $('#heroTitle').innerHTML=esc(SETTINGS.hero_title).replace(/
+/g,'<br>');
+  if(SETTINGS.whatsapp){ $('#btnWa').href='https://wa.me/'+SETTINGS.whatsapp; $('#footWa').href='https://wa.me/'+SETTINGS.whatsapp;
+    $('#ciWa').textContent='+'+SETTINGS.whatsapp.replace(/^62/,'62 ').replace(/(\d{2})(\d{3})(\d{4})(\d+)/,'$1 $2-$3-$4'); }
+  if(SETTINGS.telegram_username){ const u=SETTINGS.telegram_username.replace('@','');
+    $('#btnTg').href='https://t.me/'+u; $('#footTg').href='https://t.me/'+u; $('#ciTg').textContent='@'+u; }
+  if(SETTINGS.about_title) $('#aboutTitle').textContent=SETTINGS.about_title;
+  if(SETTINGS.about_desc) $('#aboutDesc1').textContent=SETTINGS.about_desc;
+  if(SETTINGS.topup_url) $('#ctaTopup').href=SETTINGS.topup_url;
+  // announcement
+  if(SETTINGS.announcement){ $('#announce').style.display='block'; $('#announceText').innerHTML=esc(SETTINGS.announcement);
+    if(sessionStorage.getItem('zy_ann_hide')==='1') $('#announce').style.display='none'; }
+  // telegram float
+  if(SETTINGS.telegram_visible==='true' && SETTINGS.telegram_username){
+    $('#tgFloat').style.display='flex';
+    $('#tgFloat').href='https://t.me/'+SETTINGS.telegram_username.replace('@','');
+  }
+  // features
+  try{ const {data}=await sb.from('features').select('*').order('sort_order').order('created_at'); FEATURES=data||[]; renderFeatures(); }catch(e){}
+}
+function closeAnnounce(){ $('#announce').style.display='none'; sessionStorage.setItem('zy_ann_hide','1'); }
+function renderFeatures(){
+  const defs=[
+    {icon:'⚡',title:'Proses Otomatis',desc:'Transaksi diproses otomatis 24 jam nonstop tanpa antrian.'},
+    {icon:'💰',title:'Harga Terbaik',desc:'Harga termurah di kelasnya dengan kualitas layanan premium.'},
+    {icon:'🛡️',title:'100% Aman',desc:'Semua transaksi aman, garansi penuh, dan terpercaya.'},
+    {icon:'🎧',title:'Support 24/7',desc:'Tim siap membantu kapan pun via WhatsApp & Telegram.'}
+  ];
+  const list=FEATURES.length?FEATURES:defs;
+  $('#featuresGrid').innerHTML=list.map(f=>`<div class="feat"><div class="fi">${f.icon_url?`<img src="${esc(f.icon_url)}" style="width:36px;height:36px;border-radius:9px">`:esc(f.icon||'✨')}</div><b>${esc(f.title)}</b><span>${esc(f.description||'')}</span></div>`).join('');
+}
+
+// ===== Links & Platforms =====
+async function loadLinks(){
+  const {data,error}=await sb.from('links').select('*').order('sort_order').order('created_at');
+  if(error){$('#linksGrid').innerHTML='<div class="empty">Gagal memuat data.</div>';return;}
+  const links=data||[];
+  $('#stLinks').textContent=links.length;
+  const plats=links.filter(l=>l.type==='platform');
+  $('#platformGrid').innerHTML=plats.length?plats.map(l=>`
+    <a class="plat" href="${esc(l.url)}" target="_blank" onclick="trackClick('${l.id}')">
+      <div class="ico">${icoHtml(l)}</div><b>${esc(l.title)}</b><span>${esc(l.description||'')}</span>
+    </a>`).join(''):'<div class="empty">Belum ada platform.</div>';
+  const others=links.filter(l=>l.type!=='platform');
+  $('#linksGrid').innerHTML=others.length?others.map(l=>`
+    <a class="link-card" href="${esc(l.url)}" target="_blank" onclick="trackClick('${l.id}')">
+      <div class="ico">${icoHtml(l)}</div>
+      <div class="t"><b>${esc(l.title)}</b><span>${esc(l.description||l.url)}</span></div>
+      <span class="arr">→</span>
+    </a>`).join(''):'<div class="empty">Belum ada link.</div>';
+  $('#aboutSoc').innerHTML=plats.slice(0,6).map(l=>`<a href="${esc(l.url)}" target="_blank" title="${esc(l.title)}">${icoHtml(l)}</a>`).join('');
+  watchReveals();
+}
+async function trackClick(id){ try{ await sb.rpc('increment_click',{row_id:id}); }catch(e){} }
+
+// ===== Products =====
+let ALL_PRODUCTS=[];
 async function loadProducts(){
-  const { data, error } = await sb.from('products').select('*').order('sort_order').order('created_at');
-  if(error){ $('#productsGrid').innerHTML='<div class="empty">Gagal memuat produk.</div>'; return; }
-  const prods = data || [];
-  $('#stProducts').textContent = prods.length;
-  $('#productsGrid').innerHTML = prods.length ? prods.map(p=>`
+  const {data,error}=await sb.from('products').select('*').order('sort_order').order('created_at');
+  if(error){$('#productsGrid').innerHTML='<div class="empty">Gagal memuat produk.</div>';return;}
+  ALL_PRODUCTS=data||[];
+  $('#stProducts').textContent=ALL_PRODUCTS.length;
+  const cats=['Semua',...new Set(ALL_PRODUCTS.map(p=>p.category||'Lainnya'))];
+  const cur=$('#prodFilters .filter.active')?.dataset.cat||'Semua';
+  $('#prodFilters').innerHTML=cats.map(c=>`<button class="filter ${c===cur?'active':''}" data-cat="${esc(c)}" onclick="filterProducts('${esc(c)}',this)">${esc(c)}</button>`).join('');
+  renderProducts(cur);
+  watchReveals();
+}
+function filterProducts(cat,el){
+  document.querySelectorAll('.filter').forEach(f=>f.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderProducts(cat);
+}
+function renderProducts(cat){
+  const list=ALL_PRODUCTS.filter(p=>cat==='Semua'||(p.category||'Lainnya')===cat);
+  $('#productsGrid').innerHTML=list.length?list.map(p=>`
     <div class="prod">
-      <div class="prod-img">${p.image_url?`<img src="${p.image_url}" alt="${esc(p.name)}">`:'🛍️'}</div>
+      <div class="prod-img">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:'🛍️'}</div>
       <div class="prod-body">
         <span class="prod-cat">${esc(p.category||'Layanan')}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.description||'')}</p>
         <div class="prod-foot">
-          <b>${p.price? 'Rp '+Number(p.price).toLocaleString('id-ID') : 'Hubungi kami'}</b>
-          <a href="${p.url||'https://wa.me/6285166509026'}" target="_blank">Pesan →</a>
+          <b>${p.price?'Rp '+Number(p.price).toLocaleString('id-ID'):'Hubungi kami'}</b>
+          <a href="${esc(p.url||('#'))}" ${p.url?'target="_blank"':''} onclick="orderProduct(event,'${p.id}','${esc(p.name)}')">Pesan →</a>
         </div>
       </div>
-    </div>`).join('') : '<div class="empty">Produk segera hadir.</div>';
+    </div>`).join(''):'<div class="empty">Produk segera hadir.</div>';
+}
+function orderProduct(e,id,name){
+  e.preventDefault();
+  const wa=SETTINGS.whatsapp||'6285166509026';
+  const url=p=>p.url||('https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya mau pesan *'+p.name+'* (Zyanox Studio)'));
+  const p=ALL_PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  try{ sb.from('orders').insert({product_id:id,product_name:p.name,price:p.price}).then(()=>{}); }catch(err){}
+  window.open(url(p),'_blank');
 }
 
-// ===== Telegram float button dari settings =====
-async function loadSettings(){
+// ===== Contact message =====
+async function sendMessage(ev){
+  ev.preventDefault();
+  const btn=$('#msgBtn'); btn.disabled=true; btn.textContent='Mengirim...';
   try{
-    const { data } = await sb.from('settings').select('key,value');
-    const s = Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
-    if(s.telegram_visible==='true' && s.telegram_username){
-      $('#tgFloat').style.display='flex';
-      $('#tgFloat').href = 'https://t.me/'+s.telegram_username.replace('@','');
-    }
-  }catch(e){}
+    const {error}=await sb.from('messages').insert({
+      name:$('#msgName').value.trim(), contact:$('#msgContact').value.trim(), message:$('#msgText').value.trim()
+    });
+    if(error) throw error;
+    toast('✅ Pesan terkirim! Kami akan segera membalas.');
+    $('#msgName').value=''; $('#msgContact').value=''; $('#msgText').value='';
+  }catch(e){ toast('Gagal mengirim: '+e.message,true); }
+  btn.disabled=false; btn.textContent='📩 Kirim Pesan';
 }
 
-loadLinks(); loadProducts(); loadSettings();
+// ===== init =====
+Promise.all([loadSettings(),loadLinks(),loadProducts()]).then(watchReveals);
 </script>
 </body>
 </html>
