@@ -1,1439 +1,408 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --bg:#08080d;--bg-2:#0e0e16;--bg-3:#15151f;
-      --card:rgba(255,255,255,.035);--card-hover:rgba(255,255,255,.06);
-      --border:rgba(255,255,255,.07);--border-2:rgba(255,255,255,.12);
-      --text:#f0f0f6;--muted:#8b8b9e;--dim:#5c5c70;
-      --primary:#7c5cff;--primary-2:#4f8cff;--accent:#22d3ee;
-      --success:#22c55e;--danger:#ef4444;--warn:#f59e0b;
-      --gradient:linear-gradient(135deg,#7c5cff 0%,#4f8cff 55%,#22d3ee 100%);
-      --gradient-text:linear-gradient(135deg,#a78bfa 0%,#60a5fa 55%,#22d3ee 100%);
-      --shadow:0 20px 60px -20px rgba(0,0,0,.8);
-    }
-    html{scroll-behavior:smooth}
-    body{
-      font-family:'Inter',system-ui,-apple-system,sans-serif;
-      background:var(--bg);color:var(--text);line-height:1.55;
-      min-height:100vh;-webkit-font-smoothing:antialiased;
-    }
-    body::before{
-      content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-      background:
-        radial-gradient(700px circle at 0% 0%,rgba(124,92,255,.14),transparent 45%),
-        radial-gradient(700px circle at 100% 10%,rgba(79,140,255,.1),transparent 45%);
-    }
-    a{color:inherit;text-decoration:none}
-    button{font-family:inherit;cursor:pointer}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Zyanox Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#07070d; --card:rgba(255,255,255,.045); --border:rgba(255,255,255,.09);
+  --text:#f2f3f7; --muted:#9aa0b4; --accent:#7c6cff; --accent2:#00e0c6; --red:#ff5c7a;
+  --grad:linear-gradient(135deg,#7c6cff,#00e0c6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sora',system-ui,sans-serif}
 
-    /* BUTTONS */
-    .btn{
-      padding:10px 18px;border-radius:10px;font-weight:600;font-size:.85rem;
-      display:inline-flex;align-items:center;gap:8px;border:none;
-      transition:all .2s;font-family:inherit;letter-spacing:-.01em;
-    }
-    .btn-primary{background:var(--gradient);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.35)}
-    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,92,255,.5)}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border-2)}
-    .btn-ghost:hover{background:var(--card-hover)}
-    .btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}
-    .btn-danger:hover{background:rgba(239,68,68,.25)}
-    .btn-sm{padding:7px 13px;font-size:.78rem;border-radius:8px}
-    .btn:disabled{opacity:.5;cursor:not-allowed}
+/* ===== LOGIN ===== */
+#loginScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(124,108,255,.25),transparent 55%),radial-gradient(circle at 75% 85%,rgba(0,224,198,.18),transparent 55%),var(--bg);z-index:10}
+.login-box{width:min(380px,90%);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;backdrop-filter:blur(10px)}
+.login-box h2{font-size:1.3rem;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:.85rem;margin-bottom:22px}
+.login-box input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.92rem;outline:none;margin-bottom:14px}
+.login-box input:focus{border-color:var(--accent)}
+.login-box button{width:100%;padding:12px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;font-size:.92rem;cursor:pointer}
+.login-err{color:var(--red);font-size:.8rem;margin-top:10px;display:none}
 
-    /* FORM */
-    .form-group{margin-bottom:16px}
-    .form-group label{
-      display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:var(--muted);
-    }
-    .form-group input,.form-group textarea,.form-group select{
-      width:100%;padding:11px 13px;background:var(--bg-2);
-      border:1px solid var(--border);border-radius:10px;color:var(--text);
-      font-family:inherit;font-size:.9rem;transition:all .2s;
-    }
-    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{
-      outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,92,255,.15);
-    }
-    .form-group textarea{min-height:90px;resize:vertical}
-    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .form-check{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
-    .form-check input{width:auto;padding:0}
+/* ===== LAYOUT ===== */
+.layout{display:none}
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,7,13,.8);border-bottom:1px solid var(--border);z-index:5}
+.hd{max-width:1180px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Sora'}
+.tabs{display:flex;gap:6px;padding:14px 22px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent}
+main{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-    /* LOGIN */
-    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;z-index:1}
-    .login-card{
-      background:var(--card);border:1px solid var(--border);border-radius:20px;
-      padding:40px;width:100%;max-width:400px;backdrop-filter:blur(12px);
-      box-shadow:var(--shadow);
-    }
-    .login-logo{
-      width:56px;height:56px;border-radius:14px;background:var(--gradient);
-      display:grid;place-items:center;font-size:1.4rem;color:#fff;margin-bottom:20px;
-      box-shadow:0 0 30px rgba(124,92,255,.5);
-    }
-    .login-card h1{font-size:1.35rem;font-weight:800;margin-bottom:6px;letter-spacing:-.02em}
-    .login-card p{color:var(--muted);font-size:.87rem;margin-bottom:24px}
-
-    /* LAYOUT */
-    .admin-body{display:flex;min-height:100vh;position:relative;z-index:1}
-    .admin-sidebar{
-      width:240px;background:var(--bg-2);border-right:1px solid var(--border);
-      padding:20px 0;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:50;
-      display:flex;flex-direction:column;
-    }
-    .admin-sidebar .brand{
-      padding:0 20px 20px;font-weight:800;font-size:1.05rem;
-      display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);
-      margin-bottom:16px;letter-spacing:-.02em;
-    }
-    .admin-sidebar .brand .dot{
-      width:10px;height:10px;border-radius:50%;background:var(--gradient);
-      box-shadow:0 0 12px rgba(124,92,255,.8);
-    }
-    .admin-nav{padding:0 12px;flex:1}
-    .admin-nav button{
-      width:100%;text-align:left;background:transparent;border:none;
-      color:var(--muted);padding:10px 12px;border-radius:9px;font-size:.86rem;
-      cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:2px;
-      font-family:inherit;font-weight:500;transition:all .15s;
-    }
-    .admin-nav button:hover{background:var(--card);color:var(--text)}
-    .admin-nav button.active{
-      background:rgba(124,92,255,.15);color:var(--primary);font-weight:600;
-    }
-    .admin-nav button i{width:16px;text-align:center;font-size:.9rem}
-    .admin-nav .badge{
-      margin-left:auto;background:var(--danger);color:#fff;font-size:.68rem;
-      padding:2px 7px;border-radius:99px;font-weight:700;
-    }
-    .admin-main{
-      margin-left:240px;flex:1;padding:28px 32px;min-height:100vh;
-    }
-    .admin-header{
-      display:flex;align-items:center;justify-content:space-between;
-      margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);
-      flex-wrap:wrap;gap:12px;
-    }
-    .admin-header h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
-    .admin-header p{color:var(--muted);font-size:.85rem;margin-top:4px}
-    .admin-header .actions{display:flex;gap:8px;flex-wrap:wrap}
-
-    /* TABLE */
-    .admin-table-wrap{
-      background:var(--card);border:1px solid var(--border);border-radius:14px;
-      overflow:hidden;overflow-x:auto;
-    }
-    table.admin-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
-    .admin-table th,.admin-table td{
-      padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);
-      vertical-align:middle;
-    }
-    .admin-table th{
-      font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;
-      color:var(--muted);background:rgba(255,255,255,.02);font-weight:700;
-    }
-    .admin-table tr:last-child td{border-bottom:none}
-    .admin-table tr:hover td{background:rgba(255,255,255,.02)}
-    .admin-table .actions{display:flex;gap:6px;white-space:nowrap}
-    .admin-table .actions button{
-      padding:5px 10px;font-size:.72rem;border-radius:6px;
-      border:1px solid var(--border);background:transparent;color:var(--muted);
-      font-family:inherit;font-weight:600;
-    }
-    .admin-table .actions button:hover{background:var(--card);color:var(--text)}
-    .admin-table .actions .danger:hover{color:var(--danger);border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.1)}
-    .admin-table .actions .move:hover{color:var(--primary);border-color:rgba(124,92,255,.4)}
-
-    /* MODAL */
-    .modal-overlay{
-      position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
-      display:grid;place-items:center;padding:20px;z-index:200;
-      animation:fadeIn .2s;
-    }
-    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    .modal{
-      background:var(--bg-3);border:1px solid var(--border-2);border-radius:18px;
-      padding:28px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;
-      box-shadow:var(--shadow);animation:scaleIn .25s cubic-bezier(.4,0,.2,1);
-    }
-    @keyframes scaleIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
-    .modal h3{margin-bottom:20px;font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
-    .modal-actions{
-      display:flex;gap:8px;justify-content:flex-end;margin-top:20px;
-      padding-top:16px;border-top:1px solid var(--border);
-    }
-
-    /* DASHBOARD STATS */
-    .stats-grid{
-      display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-      gap:16px;margin-bottom:24px;
-    }
-    .stat-box{
-      background:var(--card);border:1px solid var(--border);border-radius:14px;
-      padding:20px;transition:all .2s;
-    }
-    .stat-box:hover{border-color:var(--border-2);transform:translateY(-2px)}
-    .stat-box .icon{
-      width:40px;height:40px;border-radius:10px;background:rgba(124,92,255,.15);
-      display:grid;place-items:center;color:var(--primary);font-size:1.05rem;
-      margin-bottom:14px;
-    }
-    .stat-box .value{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
-    .stat-box .label{font-size:.8rem;color:var(--muted);font-weight:500}
-
-    /* CHART */
-    .chart-card{
-      background:var(--card);border:1px solid var(--border);border-radius:14px;
-      padding:24px;margin-bottom:20px;
-    }
-    .chart-card h3{font-size:.95rem;font-weight:700;margin-bottom:18px}
-    .chart-bars{
-      display:flex;align-items:flex-end;gap:6px;height:160px;padding-top:20px;
-    }
-    .chart-bar{
-      flex:1;background:var(--gradient);border-radius:6px 6px 0 0;
-      position:relative;min-height:4px;transition:all .3s;
-      display:flex;align-items:flex-end;justify-content:center;
-    }
-    .chart-bar:hover{opacity:.8}
-    .chart-bar-label{
-      position:absolute;bottom:-22px;font-size:.68rem;color:var(--muted);
-      white-space:nowrap;
-    }
-    .chart-bar-value{
-      position:absolute;top:-20px;font-size:.72rem;font-weight:700;color:var(--text);
-    }
-
-    /* SETTINGS CARD */
-    .settings-card{
-      background:var(--card);border:1px solid var(--border);border-radius:14px;
-      padding:24px;margin-bottom:16px;max-width:720px;
-    }
-    .settings-card h3{font-size:.98rem;font-weight:700;margin-bottom:6px}
-    .settings-card .desc{font-size:.82rem;color:var(--muted);margin-bottom:18px;line-height:1.55}
-    .settings-card .desc a{color:var(--primary)}
-
-    /* EMPTY */
-    .empty{
-      text-align:center;color:var(--muted);padding:48px 20px;font-size:.9rem;
-    }
-    .empty i{font-size:2.5rem;color:var(--dim);margin-bottom:14px;display:block;opacity:.5}
-
-    /* TOAST */
-    #toast-container{
-      position:fixed;top:20px;right:20px;display:flex;flex-direction:column;
-      gap:8px;z-index:9999;pointer-events:none;
-    }
-    .toast{
-      background:var(--bg-3);border:1px solid var(--border);padding:13px 18px;
-      border-radius:11px;font-size:.86rem;box-shadow:var(--shadow);
-      animation:slideIn .3s;max-width:340px;pointer-events:auto;
-      display:flex;align-items:center;gap:10px;
-    }
-    .toast.success{border-color:rgba(34,197,94,.4);color:#4ade80}
-    .toast.error{border-color:rgba(239,68,68,.4);color:#f87171}
-    @keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-
-    /* Mobile */
-    .mobile-toggle{
-      display:none;position:fixed;bottom:20px;right:20px;width:50px;height:50px;
-      border-radius:14px;background:var(--gradient);color:#fff;border:none;
-      z-index:60;font-size:1.1rem;box-shadow:0 8px 24px rgba(124,92,255,.5);
-    }
-    @media(max-width:820px){
-      .admin-sidebar{transform:translateX(-100%);transition:transform .3s}
-      .admin-sidebar.open{transform:translateX(0)}
-      .admin-main{margin-left:0;padding:20px 16px}
-      .mobile-toggle{display:grid;place-items:center}
-      .form-row{grid-template-columns:1fr}
-      .admin-header h1{font-size:1.25rem}
-    }
-  </style>
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:22px}
+.card h3{font-size:1rem;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:.76rem;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+input,select,textarea{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font-size:.9rem;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px}
+.btn{padding:10px 22px;border:none;border-radius:11px;font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s}
+.btn-p{background:var(--grad);color:#fff}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-d{background:rgba(255,92,122,.12);color:var(--red);border:1px solid rgba(255,92,122,.3)}
+.btn-d:hover{background:rgba(255,92,122,.22)}
+.btn-s{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-xs{padding:6px 12px;font-size:.76rem;border-radius:8px}
+.row-actions{display:flex;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;padding:11px 12px;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.02)}
+.thumb{width:36px;height:36px;border-radius:9px;object-fit:cover;background:rgba(124,108,255,.15);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem}
+.badge-type{font-size:.7rem;padding:4px 10px;border-radius:999px;background:rgba(0,224,198,.12);color:var(--accent2);font-weight:600}
+.note{font-size:.78rem;color:var(--muted);background:rgba(124,108,255,.08);border:1px solid rgba(124,108,255,.2);padding:12px 16px;border-radius:11px;margin-bottom:16px;line-height:1.6}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#16162a;border:1px solid var(--border);padding:12px 22px;border-radius:12px;font-size:.85rem;opacity:0;transition:.35s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{border-color:var(--red)}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.hd h1{font-size:.9rem}}
+</style>
 </head>
 <body>
 
-  <!-- LOGIN VIEW -->
-  <div id="login-view" class="login-wrap">
-    <form class="login-card" id="login-form">
-      <div class="login-logo"><i class="fa-solid fa-shield-halved"></i></div>
-      <h1>Admin Login</h1>
-      <p>Masuk untuk mengelola konten website</p>
-      <div class="form-group">
-        <label for="l-email">Email</label>
-        <input type="email" id="l-email" required placeholder="admin@example.com" autocomplete="username" />
+<!-- ===== LOGIN ===== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h2>🔐 Admin Login</h2>
+    <p>Masuk untuk mengelola portofolio Zyanox Studio</p>
+    <input type="password" id="passInput" placeholder="Password admin" onkeydown="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">Masuk Dashboard</button>
+    <div class="login-err" id="loginErr">Password salah!</div>
+    <p style="margin-top:18px;font-size:.75rem">Ganti password di <b>config.js</b> → <code>ADMIN_PASSWORD</code></p>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="layout" id="layout">
+<header><div class="hd">
+  <span class="logo">ZYANOX ADMIN</span>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="index.html" target="_blank" class="btn btn-s btn-xs">👁 Lihat Website</a>
+    <button class="btn btn-d btn-xs" onclick="doLogout()">Keluar</button>
+  </div>
+</div></header>
+
+<div class="tabs">
+  <div class="tab active" data-tab="links" onclick="switchTab('links',this)">🔗 Kelola Link</div>
+  <div class="tab" data-tab="products" onclick="switchTab('products',this)">🛍️ Kelola Produk</div>
+  <div class="tab" data-tab="settings" onclick="switchTab('settings',this)">⚙️ Pengaturan & Telegram</div>
+</div>
+
+<main>
+  <!-- ===== TAB LINKS ===== -->
+  <div class="panel active" id="panel-links">
+    <div class="card">
+      <h3 id="linkFormTitle">➕ Tambah Link / Platform</h3>
+      <div class="note">Tipe <b>Platform</b> tampil di bagian "Platform Kami". Tipe <b>Link</b> tampil di bagian "Semua Link". Icon bisa berupa emoji atau URL gambar. Gunakan kolom <b>Urutan</b> untuk mengatur posisi (angka kecil = atas).</div>
+      <input type="hidden" id="linkId">
+      <div class="grid2">
+        <div><label>Judul / Nama</label><input id="l_title" placeholder="mis: Instagram"></div>
+        <div><label>URL</label><input id="l_url" placeholder="https://..."></div>
+        <div><label>Tipe</label>
+          <select id="l_type"><option value="link">Link (umum)</option><option value="platform">Platform</option></select>
+        </div>
+        <div><label>Icon (emoji atau URL gambar)</label><input id="l_icon" placeholder="📸 atau https://..."></div>
+        <div><label>Deskripsi Link</label><input id="l_desc" placeholder="mis: Follow Instagram kami"></div>
+        <div><label>Urutan</label><input id="l_order" type="number" placeholder="1"></div>
       </div>
-      <div class="form-group">
-        <label for="l-pass">Password</label>
-        <input type="password" id="l-pass" required placeholder="Password" autocomplete="current-password" />
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <button class="btn btn-p" id="linkSaveBtn" onclick="saveLink()">💾 Simpan Link</button>
+        <button class="btn btn-s" onclick="resetLinkForm()" style="display:none" id="linkCancelBtn">Batal</button>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-        <i class="fa-solid fa-right-to-bracket"></i> Masuk
-      </button>
-      <p style="margin-top:18px;text-align:center;font-size:.8rem;">
-        <a href="index.html" style="color:var(--muted);">
-          <i class="fa-solid fa-arrow-left"></i> Kembali ke Website
-        </a>
-      </p>
-    </form>
+    </div>
+    <div class="card">
+      <h3>📋 Semua Link <span style="font-size:.78rem;color:var(--muted)" id="linksCount"></span></h3>
+      <table><thead><tr><th>Icon</th><th>Judul</th><th>Tipe</th><th>Deskripsi</th><th>Urutan</th><th>Aksi</th></tr></thead>
+      <tbody id="linksTable"></tbody></table>
+    </div>
   </div>
 
-  <!-- DASHBOARD VIEW -->
-  <div id="dashboard-view" class="admin-body" style="display:none;">
-    <aside class="admin-sidebar" id="sidebar">
-      <div class="brand"><span class="dot"></span> Admin Panel</div>
-      <nav class="admin-nav" id="main-nav">
-        <button data-tab="dashboard" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
-        <button data-tab="links"><i class="fa-solid fa-link"></i> Platform / Links</button>
-        <button data-tab="products"><i class="fa-solid fa-box"></i> Products</button>
-        <button data-tab="testimonials"><i class="fa-solid fa-quote-left"></i> Testimonials</button>
-        <button data-tab="faq"><i class="fa-solid fa-circle-question"></i> FAQ</button>
-        <button data-tab="messages"><i class="fa-solid fa-envelope"></i> Messages <span class="badge" id="msg-badge" style="display:none;">0</span></button>
-        <button data-tab="site"><i class="fa-solid fa-globe"></i> Site Info</button>
-        <button data-tab="appearance"><i class="fa-solid fa-palette"></i> Appearance</button>
-        <button data-tab="seo"><i class="fa-solid fa-magnifying-glass"></i> SEO</button>
-        <button data-tab="telegram"><i class="fa-brands fa-telegram"></i> Telegram Bot</button>
-      </nav>
-      <nav class="admin-nav" style="padding-top:12px;border-top:1px solid var(--border);margin-top:12px;">
-        <button id="logout-btn" style="color:#f87171;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-      </nav>
-    </aside>
-
-    <main class="admin-main">
-      <div class="admin-header">
-        <div>
-          <h1 id="page-title">Dashboard</h1>
-          <p id="page-desc">Ringkasan statistik website anda</p>
+  <!-- ===== TAB PRODUCTS ===== -->
+  <div class="panel" id="panel-products">
+    <div class="card">
+      <h3 id="prodFormTitle">➕ Tambah Produk</h3>
+      <input type="hidden" id="prodId">
+      <div class="grid2">
+        <div><label>Nama Produk</label><input id="p_name" placeholder="mis: VPS 2GB"></div>
+        <div><label>Kategori</label>
+          <select id="p_cat"><option>Top Up Game</option><option>Token AI</option><option>VPS</option><option>Hosting</option><option>Domain</option><option>Lainnya</option></select>
         </div>
-        <div class="actions">
-          <a href="index.html" target="_blank" class="btn btn-ghost btn-sm">
-            <i class="fa-solid fa-external-link-alt"></i> Lihat Website
-          </a>
-          <button class="btn btn-primary btn-sm" id="add-btn" style="display:none;">
-            <i class="fa-solid fa-plus"></i> Tambah
-          </button>
-        </div>
+        <div><label>Harga (Rp, kosongkan = hubungi kami)</label><input id="p_price" type="number" placeholder="50000"></div>
+        <div><label>URL Produk / Tombol Pesan</label><input id="p_url" placeholder="https://zyantopup.fireflazz.com"></div>
+        <div><label>Gambar (URL, opsional)</label><input id="p_img" placeholder="https://..."></div>
+        <div><label>Urutan</label><input id="p_order" type="number" placeholder="1"></div>
       </div>
-
-      <div id="tab-content"></div>
-    </main>
-
-    <button class="mobile-toggle" id="mobile-toggle">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+      <div style="margin-top:14px"><label>Deskripsi Produk</label><textarea id="p_desc" placeholder="Deskripsi singkat produk..."></textarea></div>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <button class="btn btn-p" id="prodSaveBtn" onclick="saveProduct()">💾 Simpan Produk</button>
+        <button class="btn btn-s" onclick="resetProdForm()" style="display:none" id="prodCancelBtn">Batal</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📦 Semua Produk <span style="font-size:.78rem;color:var(--muted)" id="prodsCount"></span></h3>
+      <table><thead><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Urutan</th><th>Aksi</th></tr></thead>
+      <tbody id="prodsTable"></tbody></table>
+    </div>
   </div>
 
-  <div id="modal-root"></div>
-  <div id="toast-container"></div>
+  <!-- ===== TAB SETTINGS ===== -->
+  <div class="panel" id="panel-settings">
+    <div class="card">
+      <h3>🤖 Integrasi Telegram Bot</h3>
+      <div class="note">1. Buat bot di <b>@BotFather</b> → dapatkan <b>Bot Token</b>.<br>
+      2. Chat ke bot kamu, lalu buka <b>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</b> untuk melihat <b>Chat ID</b> kamu.<br>
+      3. Isi di bawah, lalu tekan <b>Simpan</b>. Tombol Telegram melayang di website aktif otomatis.<br>
+      ⚠️ <b>Catatan keamanan:</b> simpan token bot di sini hanya untuk tombol kontak publik. Untuk notifikasi otomatis (misal pesanan masuk), lebih aman pakai Supabase Edge Function — server-side, token tidak terekspos ke browser.</div>
+      <div class="grid2">
+        <div><label>Bot Token Telegram</label><input id="s_token" placeholder="123456:ABC-DEF..."></div>
+        <div><label>Chat ID</label><input id="s_chatid" placeholder="123456789"></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-p" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+        <button class="btn btn-s" onclick="testTelegram()">📨 Kirim Test ke Bot</button>
+        <label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:.88rem;margin:0">
+          <input type="checkbox" id="s_visible" style="width:auto"> Tombol Telegram melayang di website
+        </label>
+      </div>
+      <div id="tgStatus" style="margin-top:14px;font-size:.85rem"></div>
+    </div>
 
-  <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-    import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+    <div class="card">
+      <h3>🌐 Pengaturan Website</h3>
+      <div class="grid2">
+        <div><label>Nama Website</label><input id="s_sitename" placeholder="Zyanox Studio"></div>
+        <div><label>Username Telegram (tanpa @)</label><input id="s_username" placeholder="Faanzy18"></div>
+        <div><label>WhatsApp (format: 62851...)</label><input id="s_wa" placeholder="6285166509026"></div>
+        <div><label>Tagline / Slogan</label><input id="s_tagline" placeholder="Solusi Digital Terpercaya"></div>
+      </div>
+      <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSiteSettings()">💾 Simpan</button></div>
+    </div>
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <div class="card">
+      <h3>🗄️ Skema Database</h3>
+      <div class="note">Jalankan SQL ini sekali di <b>Supabase → SQL Editor</b> untuk membuat tabel:</div>
+      <textarea readonly style="font-family:monospace;font-size:.76rem;min-height:230px;cursor:text">create table if not exists links (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  url text not null,
+  description text default '',
+  icon text default '🔗',
+  icon_url text default '',
+  type text default 'link' check (type in ('link','platform')),
+  sort_order int default 0,
+  created_at timestamptz default now()
+);
 
-    const TAB_META = {
-      dashboard: { title: 'Dashboard', desc: 'Ringkasan statistik website anda', add: null },
-      links: { title: 'Platform / Links', desc: 'Kelola tautan platform sosial anda', add: 'link' },
-      products: { title: 'Products', desc: 'Kelola produk dan layanan yang dijual', add: 'product' },
-      testimonials: { title: 'Testimonials', desc: 'Kelola testimoni pelanggan', add: 'testimonial' },
-      faq: { title: 'FAQ', desc: 'Kelola pertanyaan yang sering ditanyakan', add: 'faq' },
-      messages: { title: 'Messages', desc: 'Pesan masuk dari form kontak', add: null },
-      site: { title: 'Site Info', desc: 'Informasi utama website anda', add: null },
-      appearance: { title: 'Appearance', desc: 'Kustomisasi tampilan website', add: null },
-      seo: { title: 'SEO', desc: 'Pengaturan SEO dan meta tag', add: null },
-      telegram: { title: 'Telegram Bot', desc: 'Notifikasi pesan baru ke Telegram', add: null }
-    };
+create table if not exists products (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  description text default '',
+  price numeric default null,
+  image_url text default '',
+  url text default '',
+  category text default 'Lainnya',
+  sort_order int default 0,
+  created_at timestamptz default now()
+);
 
-    let currentTab = 'dashboard';
-    const cache = {
-      links: [], products: [], testimonials: [], faq: [],
-      messages: [], settings: {}, views: []
-    };
+create table if not exists settings (
+  key text primary key,
+  value text default ''
+);
 
-    // ============ UTILS ============
-    function toast(msg, type = 'success') {
-      const c = document.getElementById('toast-container');
-      const t = document.createElement('div');
-      t.className = `toast ${type}`;
-      const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
-      t.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
-      c.appendChild(t);
-      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3000);
-    }
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[c]));
-    }
-    function faClass(icon) {
-      if (!icon) return '';
-      icon = icon.trim();
-      if (icon.startsWith('fa-solid') || icon.startsWith('fa-brands') || icon.startsWith('fa-regular')) return icon;
-      if (icon.startsWith('fa-')) return 'fa-brands ' + icon;
-      return icon;
-    }
+alter table links enable row level security;
+alter table products enable row level security;
+alter table settings enable row level security;
 
-    // ============ AUTH ============
-    async function checkAuth() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) showDashboard();
-      else showLogin();
-    }
-    function showLogin() {
-      document.getElementById('login-view').style.display = 'grid';
-      document.getElementById('dashboard-view').style.display = 'none';
-    }
-    function showDashboard() {
-      document.getElementById('login-view').style.display = 'none';
-      document.getElementById('dashboard-view').style.display = 'flex';
-      loadAll();
-    }
+create policy "public read links" on links for select using (true);
+create policy "public read products" on products for select using (true);
+create policy "public read settings" on settings for select using (true);
+create policy "public write links" on links for all using (true) with check (true);
+create policy "public write products" on products for all using (true) with check (true);
+create policy "public write settings" on settings for all using (true) with check (true);</textarea>
+    </div>
+  </div>
+</main>
+</div>
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      const email = document.getElementById('l-email').value.trim();
-      const password = document.getElementById('l-pass').value;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk';
-      if (error) { toast(error.message, 'error'); return; }
-      toast('Login berhasil');
-      showDashboard();
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function toast(m,err){const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ===== AUTH (sederhana, client-side) ===== */
+if(sessionStorage.getItem('zy_admin')==='1') showDash();
+function doLogin(){
+  if($('#passInput').value===ADMIN_PASSWORD){ sessionStorage.setItem('zy_admin','1'); showDash(); }
+  else { $('#loginErr').style.display='block'; }
+}
+function doLogout(){ sessionStorage.removeItem('zy_admin'); location.reload(); }
+function showDash(){ $('#loginScreen').style.display='none'; $('#layout').style.display='block'; loadAll(); }
+
+function switchTab(name,el){
+  $$('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
+  $$('.panel').forEach(p=>p.classList.remove('active')); $('#panel-'+name).classList.add('active');
+}
+function loadAll(){ loadLinksAdmin(); loadProductsAdmin(); loadSettingsAdmin(); }
+
+/* ===== LINKS CRUD ===== */
+function isImgIcon(v){ return /^https?:\/\//.test(v||''); }
+async function loadLinksAdmin(){
+  const { data, error } = await sb.from('links').select('*').order('sort_order').order('created_at');
+  if(error){ toast('Gagal memuat link: '+error.message,true); return; }
+  $('#linksCount').textContent = `(${data.length} link)`;
+  $('#linksTable').innerHTML = data.map(l=>`
+    <tr>
+      <td><span class="thumb">${l.icon_url?`<img src="${l.icon_url}" class="thumb">`:(l.icon||'🔗')}</span></td>
+      <td><b>${esc(l.title)}</b><br><span style="font-size:.74rem;color:var(--muted)">${esc(l.url)}</span></td>
+      <td><span class="badge-type">${l.type}</span></td>
+      <td style="max-width:220px;font-size:.78rem;color:var(--muted)">${esc(l.description||'-')}</td>
+      <td>${l.sort_order}</td>
+      <td><div class="row-actions">
+        <button class="btn btn-s btn-xs" onclick="editLink('${l.id}')">✏️</button>
+        <button class="btn btn-d btn-xs" onclick="delLink('${l.id}')">🗑</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Belum ada link. Tambahkan di atas 👆</td></tr>';
+}
+function editLink(id){
+  sb.from('links').select('*').eq('id',id).single().then(({data:l})=>{
+    $('#linkId').value=l.id; $('#l_title').value=l.title; $('#l_url').value=l.url;
+    $('#l_type').value=l.type; $('#l_icon').value=l.icon_url?l.icon_url:(l.icon||'');
+    $('#l_desc').value=l.description||''; $('#l_order').value=l.sort_order;
+    $('#linkFormTitle').textContent='✏️ Edit Link'; $('#linkSaveBtn').textContent='💾 Update Link';
+    $('#linkCancelBtn').style.display='inline-block'; window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+function resetLinkForm(){
+  ['linkId','l_title','l_url','l_icon','l_desc','l_order'].forEach(i=>$('#'+i).value='');
+  $('#l_type').value='link'; $('#linkFormTitle').textContent='➕ Tambah Link / Platform';
+  $('#linkSaveBtn').textContent='💾 Simpan Link'; $('#linkCancelBtn').style.display='none';
+}
+async function saveLink(){
+  const title=$('#l_title').value.trim(), url=$('#l_url').value.trim();
+  if(!title||!url) return toast('Judul dan URL wajib diisi!',true);
+  const iconVal=$('#l_icon').value.trim();
+  const payload={ title, url, description:$('#l_desc').value.trim(), type:$('#l_type').value,
+    icon_url:isImgIcon(iconVal)?iconVal:'', icon:isImgIcon(iconVal)?'':(iconVal||'🔗'),
+    sort_order:parseInt($('#l_order').value)||0 };
+  const id=$('#linkId').value;
+  const res = id ? await sb.from('links').update(payload).eq('id',id) : await sb.from('links').insert(payload);
+  if(res.error) return toast('Gagal menyimpan: '+res.error.message,true);
+  toast(id?'Link diperbarui ✅':'Link ditambahkan ✅'); resetLinkForm(); loadLinksAdmin();
+}
+async function delLink(id){
+  if(!confirm('Hapus link ini?')) return;
+  const { error } = await sb.from('links').delete().eq('id',id);
+  if(error) return toast('Gagal hapus: '+error.message,true);
+  toast('Link dihapus 🗑'); loadLinksAdmin();
+}
+
+/* ===== PRODUCTS CRUD ===== */
+async function loadProductsAdmin(){
+  const { data, error } = await sb.from('products').select('*').order('sort_order').order('created_at');
+  if(error){ toast('Gagal memuat produk: '+error.message,true); return; }
+  $('#prodsCount').textContent = `(${data.length} produk)`;
+  $('#prodsTable').innerHTML = data.map(p=>`
+    <tr>
+      <td><span class="thumb">${p.image_url?`<img src="${p.image_url}" class="thumb">`:'🛍️'}</span></td>
+      <td><b>${esc(p.name)}</b><br><span style="font-size:.74rem;color:var(--muted)">${esc((p.description||'').slice(0,60))}</span></td>
+      <td><span class="badge-type">${esc(p.category)}</span></td>
+      <td>${p.price?'Rp '+Number(p.price).toLocaleString('id-ID'):'—'}</td>
+      <td>${p.sort_order}</td>
+      <td><div class="row-actions">
+        <button class="btn btn-s btn-xs" onclick="editProduct('${p.id}')">✏️</button>
+        <button class="btn btn-d btn-xs" onclick="delProduct('${p.id}')">🗑</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Belum ada produk.</td></tr>';
+}
+function editProduct(id){
+  sb.from('products').select('*').eq('id',id).single().then(({data:p})=>{
+    $('#prodId').value=p.id; $('#p_name').value=p.name; $('#p_cat').value=p.category;
+    $('#p_price').value=p.price||''; $('#p_url').value=p.url||''; $('#p_img').value=p.image_url||'';
+    $('#p_desc').value=p.description||''; $('#p_order').value=p.sort_order;
+    $('#prodFormTitle').textContent='✏️ Edit Produk'; $('#prodSaveBtn').textContent='💾 Update Produk';
+    $('#prodCancelBtn').style.display='inline-block'; window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+function resetProdForm(){
+  ['prodId','p_name','p_price','p_url','p_img','p_desc','p_order'].forEach(i=>$('#'+i).value='');
+  $('#p_cat').value='Lainnya'; $('#prodFormTitle').textContent='➕ Tambah Produk';
+  $('#prodSaveBtn').textContent='💾 Simpan Produk'; $('#prodCancelBtn').style.display='none';
+}
+async function saveProduct(){
+  const name=$('#p_name').value.trim();
+  if(!name) return toast('Nama produk wajib diisi!',true);
+  const priceVal=$('#p_price').value;
+  const payload={ name, category:$('#p_cat').value, url:$('#p_url').value.trim(),
+    image_url:$('#p_img').value.trim(), description:$('#p_desc').value.trim(),
+    price:(priceVal===''?null:parseFloat(priceVal)), sort_order:parseInt($('#p_order').value)||0 };
+  const id=$('#prodId').value;
+  const res = id ? await sb.from('products').update(payload).eq('id',id) : await sb.from('products').insert(payload);
+  if(res.error) return toast('Gagal menyimpan: '+res.error.message,true);
+  toast(id?'Produk diperbarui ✅':'Produk ditambahkan ✅'); resetProdForm(); loadProductsAdmin();
+}
+async function delProduct(id){
+  if(!confirm('Hapus produk ini?')) return;
+  const { error } = await sb.from('products').delete().eq('id',id);
+  if(error) return toast('Gagal hapus: '+error.message,true);
+  toast('Produk dihapus 🗑'); loadProductsAdmin();
+}
+
+/* ===== SETTINGS ===== */
+const SET_KEYS=['telegram_token','telegram_chat_id','telegram_visible','telegram_username','site_name','whatsapp','tagline'];
+async function loadSettingsAdmin(){
+  const { data } = await sb.from('settings').select('key,value');
+  const s = Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+  $('#s_token').value=s.telegram_token||''; $('#s_chatid').value=s.telegram_chat_id||'';
+  $('#s_visible').checked=s.telegram_visible==='true';
+  $('#s_username').value=s.telegram_username||'Faanzy18';
+  $('#s_sitename').value=s.site_name||'Zyanox Studio'; $('#s_wa').value=s.whatsapp||'6285166509026';
+  $('#s_tagline').value=s.tagline||'';
+}
+async function upsertSetting(key,value){
+  await sb.from('settings').upsert({key,value:String(value)},{onConflict:'key'});
+}
+async function saveSettings(){
+  await upsertSetting('telegram_token',$('#s_token').value.trim());
+  await upsertSetting('telegram_chat_id',$('#s_chatid').value.trim());
+  await upsertSetting('telegram_visible',$('#s_visible').checked);
+  toast('Pengaturan Telegram disimpan ✅');
+}
+async function saveSiteSettings(){
+  await upsertSetting('site_name',$('#s_sitename').value.trim());
+  await upsertSetting('whatsapp',$('#s_wa').value.trim());
+  await upsertSetting('telegram_username',$('#s_username').value.trim());
+  await upsertSetting('tagline',$('#s_tagline').value.trim());
+  toast('Pengaturan website disimpan ✅');
+}
+async function testTelegram(){
+  const token=$('#s_token').value.trim(), chatId=$('#s_chatid').value.trim();
+  if(!token||!chatId) return toast('Isi Bot Token & Chat ID dulu!',true);
+  const st=$('#tgStatus'); st.textContent='Mengirim test...'; st.style.color='var(--muted)';
+  try{
+    const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:chatId,text:'✅ Koneksi Telegram Bot ↔ Website Zyanox Studio BERHASIL!
+
+Pesan ini dikirim dari dashboard admin.'})
     });
-
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      showLogin();
-    });
-
-    // ============ NAV ============
-    document.querySelectorAll('#main-nav button[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('#main-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      const meta = TAB_META[tab];
-      document.getElementById('page-title').textContent = meta.title;
-      document.getElementById('page-desc').textContent = meta.desc;
-      const addBtn = document.getElementById('add-btn');
-      if (meta.add) {
-        addBtn.style.display = 'inline-flex';
-        addBtn.onclick = () => {
-          if (meta.add === 'link') openLinkModal();
-          else if (meta.add === 'product') openProductModal();
-          else if (meta.add === 'testimonial') openTestimonialModal();
-          else if (meta.add === 'faq') openFaqModal();
-        };
-      } else {
-        addBtn.style.display = 'none';
-      }
-      document.getElementById('sidebar').classList.remove('open');
-      renderTab();
-    }
-
-    document.getElementById('mobile-toggle').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
-    });
-
-    // ============ LOAD ALL ============
-    async function loadAll() {
-      const [links, products, testimonials, faq, messages, settings, views] = await Promise.all([
-        supabase.from('links').select('*').order('sort_order').order('id'),
-        supabase.from('products').select('*').order('sort_order').order('id'),
-        supabase.from('testimonials').select('*').order('sort_order').order('id'),
-        supabase.from('faq').select('*').order('sort_order').order('id'),
-        supabase.from('messages').select('*').order('created_at', { ascending: false }),
-        supabase.from('settings').select('*'),
-        supabase.from('page_views').select('created_at').gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
-      ]);
-      cache.links = links.data || [];
-      cache.products = products.data || [];
-      cache.testimonials = testimonials.data || [];
-      cache.faq = faq.data || [];
-      cache.messages = messages.data || [];
-      cache.views = views.data || [];
-      const map = {};
-      (settings.data || []).forEach(r => map[r.key] = r.value);
-      cache.settings = map;
-
-      const unread = cache.messages.filter(m => !m.is_read).length;
-      const badge = document.getElementById('msg-badge');
-      if (unread > 0) { badge.style.display = 'inline-block'; badge.textContent = unread; }
-      else badge.style.display = 'none';
-
-      renderTab();
-    }
-
-    async function reloadOne(table) {
-      const { data } = await supabase.from(table).select('*').order('sort_order').order('id');
-      cache[table] = data || [];
-      renderTab();
-    }
-
-    // ============ RENDER TAB ============
-    function renderTab() {
-      const el = document.getElementById('tab-content');
-      if (currentTab === 'dashboard') el.innerHTML = renderDashboard();
-      else if (currentTab === 'links') el.innerHTML = renderLinks();
-      else if (currentTab === 'products') el.innerHTML = renderProducts();
-      else if (currentTab === 'testimonials') el.innerHTML = renderTestimonials();
-      else if (currentTab === 'faq') el.innerHTML = renderFaq();
-      else if (currentTab === 'messages') el.innerHTML = renderMessages();
-      else if (currentTab === 'site') el.innerHTML = renderSiteSettings();
-      else if (currentTab === 'appearance') el.innerHTML = renderAppearance();
-      else if (currentTab === 'seo') el.innerHTML = renderSeo();
-      else if (currentTab === 'telegram') el.innerHTML = renderTelegram();
-      wireTabEvents();
-    }
-
-    // ---------- DASHBOARD ----------
-    function renderDashboard() {
-      const totalViews = cache.views.length;
-      const today = new Date().toISOString().slice(0, 10);
-      const todayViews = cache.views.filter(v => v.created_at.startsWith(today)).length;
-      const unreadMsg = cache.messages.filter(m => !m.is_read).length;
-
-      // Last 7 days chart
-      const days = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-        const count = cache.views.filter(v => v.created_at.startsWith(d)).length;
-        days.push({ date: d, count });
-      }
-      const maxCount = Math.max(1, ...days.map(d => d.count));
-
-      return `
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="icon"><i class="fa-solid fa-eye"></i></div>
-            <div class="value">${totalViews}</div>
-            <div class="label">Views (7 hari)</div>
-          </div>
-          <div class="stat-box">
-            <div class="icon" style="background:rgba(34,197,94,.15);color:#4ade80;"><i class="fa-solid fa-calendar-day"></i></div>
-            <div class="value">${todayViews}</div>
-            <div class="label">Views hari ini</div>
-          </div>
-          <div class="stat-box">
-            <div class="icon" style="background:rgba(245,158,11,.15);color:#fbbf24;"><i class="fa-solid fa-envelope"></i></div>
-            <div class="value">${unreadMsg}</div>
-            <div class="label">Pesan belum dibaca</div>
-          </div>
-          <div class="stat-box">
-            <div class="icon" style="background:rgba(34,211,238,.15);color:#22d3ee;"><i class="fa-solid fa-link"></i></div>
-            <div class="value">${cache.links.length}</div>
-            <div class="label">Total Platform</div>
-          </div>
-          <div class="stat-box">
-            <div class="icon" style="background:rgba(168,85,247,.15);color:#c084fc;"><i class="fa-solid fa-box"></i></div>
-            <div class="value">${cache.products.length}</div>
-            <div class="label">Total Produk</div>
-          </div>
-          <div class="stat-box">
-            <div class="icon" style="background:rgba(236,72,153,.15);color:#f472b6;"><i class="fa-solid fa-quote-left"></i></div>
-            <div class="value">${cache.testimonials.length}</div>
-            <div class="label">Total Testimoni</div>
-          </div>
-        </div>
-
-        <div class="chart-card">
-          <h3>Traffic 7 Hari Terakhir</h3>
-          <div class="chart-bars">
-            ${days.map(d => {
-              const h = Math.max(4, (d.count / maxCount) * 140);
-              const label = new Date(d.date).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' });
-              return `
-                <div class="chart-bar" style="height:${h}px;">
-                  ${d.count > 0 ? `<span class="chart-bar-value">${d.count}</span>` : ''}
-                  <span class="chart-bar-label">${label}</span>
-                </div>`;
-            }).join('')}
-          </div>
-        </div>
-
-        <div class="chart-card">
-          <h3>Aktivitas Terbaru</h3>
-          ${cache.messages.length ? `
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              ${cache.messages.slice(0, 5).map(m => `
-                <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;
-                  background:var(--bg-2);border-radius:10px;border:1px solid var(--border);">
-                  <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient);
-                    display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0;">
-                    ${esc((m.name || '?')[0].toUpperCase())}
-                  </div>
-                  <div style="flex:1;min-width:0;">
-                    <div style="font-weight:600;font-size:.88rem;">${esc(m.name)}
-                      ${!m.is_read ? '<span style="display:inline-block;padding:1px 7px;background:rgba(124,92,255,.2);color:var(--primary);border-radius:99px;font-size:.68rem;font-weight:700;margin-left:6px;">BARU</span>' : ''}
-                    </div>
-                    <div style="font-size:.82rem;color:var(--muted);overflow:hidden;
-                      text-overflow:ellipsis;white-space:nowrap;">${esc(m.message)}</div>
-                    <div style="font-size:.72rem;color:var(--dim);margin-top:3px;">
-                      ${new Date(m.created_at).toLocaleString('id-ID')}
-                    </div>
-                  </div>
-                </div>`).join('')}
-            </div>` : '<div class="empty"><i class="fa-solid fa-inbox"></i>Belum ada pesan masuk</div>'}
-        </div>
-      `;
-    }
-
-    // ---------- LINKS ----------
-    function renderLinks() {
-      if (!cache.links.length) {
-        return `<div class="admin-table-wrap"><div class="empty">
-          <i class="fa-solid fa-link"></i>Belum ada link. Klik "Tambah" untuk membuat.</div></div>`;
-      }
-      return `
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr>
-              <th>Urutan</th><th>Icon</th><th>Judul</th><th>URL</th>
-              <th>Kategori</th><th>Status</th><th>Aksi</th>
-            </tr></thead>
-            <tbody>
-              ${cache.links.map((l, idx) => `
-                <tr>
-                  <td>${l.sort_order}</td>
-                  <td><i class="${faClass(l.icon || 'fa-link')}" style="color:var(--primary);font-size:1rem;"></i></td>
-                  <td><strong>${esc(l.title)}</strong>
-                    ${l.description ? `<div style="font-size:.78rem;color:var(--muted);margin-top:2px;">${esc(l.description)}</div>` : ''}
-                  </td>
-                  <td><a href="${esc(l.url)}" target="_blank" style="color:var(--primary);word-break:break-all;font-size:.8rem;">${esc(l.url)}</a></td>
-                  <td><span style="padding:3px 9px;background:var(--card);border-radius:6px;font-size:.75rem;">${esc(l.category || '-')}</span></td>
-                  <td>${l.is_active
-                    ? '<span style="color:#4ade80;font-size:.78rem;font-weight:600;">Aktif</span>'
-                    : '<span style="color:#f87171;font-size:.78rem;font-weight:600;">Nonaktif</span>'}</td>
-                  <td class="actions">
-                    ${idx > 0 ? `<button class="move" onclick="window.__moveLink(${l.id},-1)" title="Naik"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
-                    ${idx < cache.links.length - 1 ? `<button class="move" onclick="window.__moveLink(${l.id},1)" title="Turun"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
-                    <button onclick="window.__editLink(${l.id})">Edit</button>
-                    <button class="danger" onclick="window.__delLink(${l.id})">Hapus</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-    window.__editLink = (id) => {
-      const l = cache.links.find(x => x.id === id);
-      if (l) openLinkModal(l);
-    };
-    window.__delLink = async (id) => {
-      if (!confirm('Hapus link ini?')) return;
-      const { error } = await supabase.from('links').delete().eq('id', id);
-      if (error) return toast(error.message, 'error');
-      toast('Link dihapus');
-      reloadOne('links');
-    };
-    window.__moveLink = async (id, dir) => {
-      const list = cache.links;
-      const idx = list.findIndex(l => l.id === id);
-      const target = list[idx + dir];
-      if (!target) return;
-      const a = { sort_order: list[idx].sort_order };
-      const b = { sort_order: target.sort_order };
-      if (a.sort_order === b.sort_order) {
-        a.sort_order = dir > 0 ? b.sort_order + 1 : b.sort_order - 1;
-      }
-      await Promise.all([
-        supabase.from('links').update({ sort_order: a.sort_order }).eq('id', list[idx].id),
-        supabase.from('links').update({ sort_order: b.sort_order }).eq('id', target.id)
-      ]);
-      reloadOne('links');
-    };
-
-    function openLinkModal(link = null) {
-      const isEdit = !!link;
-      const l = link || {
-        title: '', url: '', description: '', icon: 'fa-link',
-        category: 'social', sort_order: (cache.links.length + 1), is_active: true
-      };
-      showModal(`
-        <h3>${isEdit ? 'Edit Link' : 'Tambah Link'}</h3>
-        <form id="link-form">
-          <div class="form-group"><label>Judul *</label>
-            <input name="title" required value="${esc(l.title)}" /></div>
-          <div class="form-group"><label>URL *</label>
-            <input name="url" type="url" required value="${esc(l.url)}" placeholder="https://..." /></div>
-          <div class="form-group"><label>Deskripsi</label>
-            <input name="description" value="${esc(l.description || '')}" placeholder="Deskripsi singkat" /></div>
-          <div class="form-row">
-            <div class="form-group"><label>Icon Font Awesome</label>
-              <input name="icon" value="${esc(l.icon || '')}" placeholder="fa-whatsapp / fa-globe" /></div>
-            <div class="form-group"><label>Kategori</label>
-              <input name="category" value="${esc(l.category || 'social')}" placeholder="social / contact / dll" /></div>
-          </div>
-          <div class="form-group"><label>Urutan</label>
-            <input name="sort_order" type="number" value="${l.sort_order}" /></div>
-          <div class="form-group">
-            <label class="form-check">
-              <input type="checkbox" name="is_active" ${l.is_active ? 'checked' : ''} /> Aktif (tampil di website)
-            </label>
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.__closeModal()">Batal</button>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </div>
-        </form>
-      `);
-      document.getElementById('link-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const payload = {
-          title: fd.get('title'), url: fd.get('url'),
-          description: fd.get('description'), icon: fd.get('icon'),
-          category: fd.get('category'), sort_order: Number(fd.get('sort_order')) || 0,
-          is_active: fd.get('is_active') === 'on'
-        };
-        const { error } = isEdit
-          ? await supabase.from('links').update(payload).eq('id', l.id)
-          : await supabase.from('links').insert(payload);
-        if (error) return toast(error.message, 'error');
-        toast(isEdit ? 'Link diperbarui' : 'Link ditambahkan');
-        window.__closeModal();
-        reloadOne('links');
-      });
-    }
-
-    // ---------- PRODUCTS ----------
-    function renderProducts() {
-      if (!cache.products.length) {
-        return `<div class="admin-table-wrap"><div class="empty">
-          <i class="fa-solid fa-box"></i>Belum ada produk. Klik "Tambah" untuk membuat.</div></div>`;
-      }
-      return `
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr>
-              <th>Urutan</th><th>Nama</th><th>Harga</th><th>Kategori</th>
-              <th>Link</th><th>Status</th><th>Aksi</th>
-            </tr></thead>
-            <tbody>
-              ${cache.products.map((p, idx) => `
-                <tr>
-                  <td>${p.sort_order}</td>
-                  <td>
-                    <strong>${esc(p.name)}</strong>
-                    ${p.badge ? `<span style="padding:2px 8px;background:rgba(124,92,255,.2);color:var(--primary);border-radius:99px;font-size:.68rem;font-weight:700;margin-left:6px;">${esc(p.badge)}</span>` : ''}
-                    ${p.description ? `<div style="font-size:.78rem;color:var(--muted);margin-top:2px;">${esc(p.description)}</div>` : ''}
-                  </td>
-                  <td>${p.price ? 'Rp ' + Number(p.price).toLocaleString('id-ID') : '-'}</td>
-                  <td><span style="padding:3px 9px;background:var(--card);border-radius:6px;font-size:.75rem;">${esc(p.category || '-')}</span></td>
-                  <td>${p.link ? `<a href="${esc(p.link)}" target="_blank" style="color:var(--primary);font-size:.78rem;">Buka</a>` : '-'}</td>
-                  <td>${p.is_active
-                    ? '<span style="color:#4ade80;font-size:.78rem;font-weight:600;">Aktif</span>'
-                    : '<span style="color:#f87171;font-size:.78rem;font-weight:600;">Nonaktif</span>'}</td>
-                  <td class="actions">
-                    ${idx > 0 ? `<button class="move" onclick="window.__moveProduct(${p.id},-1)"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
-                    ${idx < cache.products.length - 1 ? `<button class="move" onclick="window.__moveProduct(${p.id},1)"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
-                    <button onclick="window.__editProduct(${p.id})">Edit</button>
-                    <button class="danger" onclick="window.__delProduct(${p.id})">Hapus</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-    window.__editProduct = (id) => {
-      const p = cache.products.find(x => x.id === id);
-      if (p) openProductModal(p);
-    };
-    window.__delProduct = async (id) => {
-      if (!confirm('Hapus produk ini?')) return;
-      const { error } = await supabase.from('products').delete().eq('id', id);
-      if (error) return toast(error.message, 'error');
-      toast('Produk dihapus');
-      reloadOne('products');
-    };
-    window.__moveProduct = async (id, dir) => {
-      const list = cache.products;
-      const idx = list.findIndex(p => p.id === id);
-      const target = list[idx + dir];
-      if (!target) return;
-      const a = { sort_order: list[idx].sort_order };
-      const b = { sort_order: target.sort_order };
-      if (a.sort_order === b.sort_order) {
-        a.sort_order = dir > 0 ? b.sort_order + 1 : b.sort_order - 1;
-      }
-      await Promise.all([
-        supabase.from('products').update({ sort_order: a.sort_order }).eq('id', list[idx].id),
-        supabase.from('products').update({ sort_order: b.sort_order }).eq('id', target.id)
-      ]);
-      reloadOne('products');
-    };
-
-    function openProductModal(product = null) {
-      const isEdit = !!product;
-      const p = product || {
-        name: '', description: '', price: null, image_url: '', link: '',
-        category: 'digital', badge: '', sort_order: (cache.products.length + 1), is_active: true
-      };
-      showModal(`
-        <h3>${isEdit ? 'Edit Produk' : 'Tambah Produk'}</h3>
-        <form id="product-form">
-          <div class="form-group"><label>Nama Produk *</label>
-            <input name="name" required value="${esc(p.name)}" /></div>
-          <div class="form-group"><label>Deskripsi</label>
-            <textarea name="description">${esc(p.description || '')}</textarea></div>
-          <div class="form-row">
-            <div class="form-group"><label>Harga (angka)</label>
-              <input name="price" type="number" value="${p.price ?? ''}" placeholder="150000" /></div>
-            <div class="form-group"><label>Badge</label>
-              <input name="badge" value="${esc(p.badge || '')}" placeholder="Terlaris / Populer / Baru" /></div>
-          </div>
-          <div class="form-group"><label>URL Gambar</label>
-            <input name="image_url" value="${esc(p.image_url || '')}" placeholder="https://..." /></div>
-          <div class="form-group"><label>Link Pembelian</label>
-            <input name="link" value="${esc(p.link || '')}" placeholder="https://..." /></div>
-          <div class="form-row">
-            <div class="form-group"><label>Kategori</label>
-              <input name="category" value="${esc(p.category || 'digital')}" /></div>
-            <div class="form-group"><label>Urutan</label>
-              <input name="sort_order" type="number" value="${p.sort_order}" /></div>
-          </div>
-          <div class="form-group">
-            <label class="form-check">
-              <input type="checkbox" name="is_active" ${p.is_active ? 'checked' : ''} /> Aktif
-            </label>
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.__closeModal()">Batal</button>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </div>
-        </form>
-      `);
-      document.getElementById('product-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const price = fd.get('price');
-        const payload = {
-          name: fd.get('name'), description: fd.get('description'),
-          price: price ? Number(price) : null,
-          image_url: fd.get('image_url'), link: fd.get('link'),
-          category: fd.get('category'), badge: fd.get('badge') || null,
-          sort_order: Number(fd.get('sort_order')) || 0,
-          is_active: fd.get('is_active') === 'on'
-        };
-        const { error } = isEdit
-          ? await supabase.from('products').update(payload).eq('id', p.id)
-          : await supabase.from('products').insert(payload);
-        if (error) return toast(error.message, 'error');
-        toast(isEdit ? 'Produk diperbarui' : 'Produk ditambahkan');
-        window.__closeModal();
-        reloadOne('products');
-      });
-    }
-
-    // ---------- TESTIMONIALS ----------
-    function renderTestimonials() {
-      if (!cache.testimonials.length) {
-        return `<div class="admin-table-wrap"><div class="empty">
-          <i class="fa-solid fa-quote-left"></i>Belum ada testimoni. Klik "Tambah" untuk membuat.</div></div>`;
-      }
-      return `
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr>
-              <th>Urutan</th><th>Nama</th><th>Role</th><th>Rating</th>
-              <th>Konten</th><th>Status</th><th>Aksi</th>
-            </tr></thead>
-            <tbody>
-              ${cache.testimonials.map(t => `
-                <tr>
-                  <td>${t.sort_order}</td>
-                  <td><strong>${esc(t.name)}</strong></td>
-                  <td style="color:var(--muted);font-size:.82rem;">${esc(t.role || '-')}</td>
-                  <td><span style="color:#fbbf24;">${'&#9733;'.repeat(t.rating || 5)}</span></td>
-                  <td style="max-width:280px;font-size:.82rem;color:var(--muted);">${esc(t.content).slice(0,80)}${t.content.length > 80 ? '...' : ''}</td>
-                  <td>${t.is_active
-                    ? '<span style="color:#4ade80;font-size:.78rem;font-weight:600;">Aktif</span>'
-                    : '<span style="color:#f87171;font-size:.78rem;font-weight:600;">Nonaktif</span>'}</td>
-                  <td class="actions">
-                    <button onclick="window.__editTestimonial(${t.id})">Edit</button>
-                    <button class="danger" onclick="window.__delTestimonial(${t.id})">Hapus</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-    window.__editTestimonial = (id) => {
-      const t = cache.testimonials.find(x => x.id === id);
-      if (t) openTestimonialModal(t);
-    };
-    window.__delTestimonial = async (id) => {
-      if (!confirm('Hapus testimoni ini?')) return;
-      const { error } = await supabase.from('testimonials').delete().eq('id', id);
-      if (error) return toast(error.message, 'error');
-      toast('Testimoni dihapus');
-      reloadOne('testimonials');
-    };
-
-    function openTestimonialModal(testimonial = null) {
-      const isEdit = !!testimonial;
-      const t = testimonial || {
-        name: '', role: '', content: '', avatar_url: '', rating: 5,
-        sort_order: (cache.testimonials.length + 1), is_active: true
-      };
-      showModal(`
-        <h3>${isEdit ? 'Edit Testimoni' : 'Tambah Testimoni'}</h3>
-        <form id="testimonial-form">
-          <div class="form-row">
-            <div class="form-group"><label>Nama *</label>
-              <input name="name" required value="${esc(t.name)}" /></div>
-            <div class="form-group"><label>Role / Pekerjaan</label>
-              <input name="role" value="${esc(t.role || '')}" placeholder="Content Creator / Freelancer" /></div>
-          </div>
-          <div class="form-group"><label>Konten Testimoni *</label>
-            <textarea name="content" required>${esc(t.content)}</textarea></div>
-          <div class="form-row">
-            <div class="form-group"><label>Rating (1-5)</label>
-              <input name="rating" type="number" min="1" max="5" value="${t.rating}" /></div>
-            <div class="form-group"><label>Urutan</label>
-              <input name="sort_order" type="number" value="${t.sort_order}" /></div>
-          </div>
-          <div class="form-group"><label>URL Avatar</label>
-            <input name="avatar_url" value="${esc(t.avatar_url || '')}" placeholder="https://..." /></div>
-          <div class="form-group">
-            <label class="form-check">
-              <input type="checkbox" name="is_active" ${t.is_active ? 'checked' : ''} /> Aktif
-            </label>
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.__closeModal()">Batal</button>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </div>
-        </form>
-      `);
-      document.getElementById('testimonial-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const payload = {
-          name: fd.get('name'), role: fd.get('role') || null,
-          content: fd.get('content'), avatar_url: fd.get('avatar_url') || null,
-          rating: Number(fd.get('rating')) || 5,
-          sort_order: Number(fd.get('sort_order')) || 0,
-          is_active: fd.get('is_active') === 'on'
-        };
-        const { error } = isEdit
-          ? await supabase.from('testimonials').update(payload).eq('id', t.id)
-          : await supabase.from('testimonials').insert(payload);
-        if (error) return toast(error.message, 'error');
-        toast(isEdit ? 'Testimoni diperbarui' : 'Testimoni ditambahkan');
-        window.__closeModal();
-        reloadOne('testimonials');
-      });
-    }
-
-    // ---------- FAQ ----------
-    function renderFaq() {
-      if (!cache.faq.length) {
-        return `<div class="admin-table-wrap"><div class="empty">
-          <i class="fa-solid fa-circle-question"></i>Belum ada FAQ. Klik "Tambah" untuk membuat.</div></div>`;
-      }
-      return `
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr>
-              <th>Urutan</th><th>Pertanyaan</th><th>Jawaban</th>
-              <th>Status</th><th>Aksi</th>
-            </tr></thead>
-            <tbody>
-              ${cache.faq.map(f => `
-                <tr>
-                  <td>${f.sort_order}</td>
-                  <td><strong>${esc(f.question)}</strong></td>
-                  <td style="max-width:340px;font-size:.82rem;color:var(--muted);">${esc(f.answer).slice(0,80)}${f.answer.length > 80 ? '...' : ''}</td>
-                  <td>${f.is_active
-                    ? '<span style="color:#4ade80;font-size:.78rem;font-weight:600;">Aktif</span>'
-                    : '<span style="color:#f87171;font-size:.78rem;font-weight:600;">Nonaktif</span>'}</td>
-                  <td class="actions">
-                    <button onclick="window.__editFaq(${f.id})">Edit</button>
-                    <button class="danger" onclick="window.__delFaq(${f.id})">Hapus</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-    window.__editFaq = (id) => {
-      const f = cache.faq.find(x => x.id === id);
-      if (f) openFaqModal(f);
-    };
-    window.__delFaq = async (id) => {
-      if (!confirm('Hapus FAQ ini?')) return;
-      const { error } = await supabase.from('faq').delete().eq('id', id);
-      if (error) return toast(error.message, 'error');
-      toast('FAQ dihapus');
-      reloadOne('faq');
-    };
-
-    function openFaqModal(faq = null) {
-      const isEdit = !!faq;
-      const f = faq || { question: '', answer: '', sort_order: (cache.faq.length + 1), is_active: true };
-      showModal(`
-        <h3>${isEdit ? 'Edit FAQ' : 'Tambah FAQ'}</h3>
-        <form id="faq-form">
-          <div class="form-group"><label>Pertanyaan *</label>
-            <input name="question" required value="${esc(f.question)}" /></div>
-          <div class="form-group"><label>Jawaban *</label>
-            <textarea name="answer" required>${esc(f.answer)}</textarea></div>
-          <div class="form-group"><label>Urutan</label>
-            <input name="sort_order" type="number" value="${f.sort_order}" /></div>
-          <div class="form-group">
-            <label class="form-check">
-              <input type="checkbox" name="is_active" ${f.is_active ? 'checked' : ''} /> Aktif
-            </label>
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.__closeModal()">Batal</button>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </div>
-        </form>
-      `);
-      document.getElementById('faq-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const payload = {
-          question: fd.get('question'), answer: fd.get('answer'),
-          sort_order: Number(fd.get('sort_order')) || 0,
-          is_active: fd.get('is_active') === 'on'
-        };
-        const { error } = isEdit
-          ? await supabase.from('faq').update(payload).eq('id', f.id)
-          : await supabase.from('faq').insert(payload);
-        if (error) return toast(error.message, 'error');
-        toast(isEdit ? 'FAQ diperbarui' : 'FAQ ditambahkan');
-        window.__closeModal();
-        reloadOne('faq');
-      });
-    }
-
-    // ---------- MESSAGES ----------
-    function renderMessages() {
-      if (!cache.messages.length) {
-        return `<div class="admin-table-wrap"><div class="empty">
-          <i class="fa-solid fa-envelope"></i>Belum ada pesan masuk.</div></div>`;
-      }
-      return `
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead><tr>
-              <th>Tanggal</th><th>Nama</th><th>Kontak</th><th>Subjek</th>
-              <th>Pesan</th><th>Status</th><th>Aksi</th>
-            </tr></thead>
-            <tbody>
-              ${cache.messages.map(m => `
-                <tr style="${m.is_read ? '' : 'background:rgba(124,92,255,.06);'}">
-                  <td style="font-size:.78rem;color:var(--muted);">${new Date(m.created_at).toLocaleString('id-ID')}</td>
-                  <td><strong>${esc(m.name)}</strong></td>
-                  <td style="font-size:.82rem;">${esc(m.email || '-')}</td>
-                  <td style="font-size:.82rem;">${esc(m.subject || '-')}</td>
-                  <td style="max-width:340px;word-break:break-word;font-size:.82rem;">${esc(m.message)}</td>
-                  <td>${m.is_read
-                    ? '<span style="font-size:.78rem;color:var(--muted);">Dibaca</span>'
-                    : '<span style="color:var(--primary);font-size:.78rem;font-weight:700;">BARU</span>'}</td>
-                  <td class="actions">
-                    ${!m.is_read ? `<button onclick="window.__markRead(${m.id})">Tandai Dibaca</button>` : ''}
-                    <button class="danger" onclick="window.__delMsg(${m.id})">Hapus</button>
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-    }
-    window.__markRead = async (id) => {
-      await supabase.from('messages').update({ is_read: true }).eq('id', id);
-      const { data } = await supabase.from('messages').select('*').order('created_at', { ascending: false });
-      cache.messages = data || [];
-      const unread = cache.messages.filter(m => !m.is_read).length;
-      const badge = document.getElementById('msg-badge');
-      if (unread > 0) { badge.style.display = 'inline-block'; badge.textContent = unread; }
-      else badge.style.display = 'none';
-      renderTab();
-    };
-    window.__delMsg = async (id) => {
-      if (!confirm('Hapus pesan ini?')) return;
-      await supabase.from('messages').delete().eq('id', id);
-      const { data } = await supabase.from('messages').select('*').order('created_at', { ascending: false });
-      cache.messages = data || [];
-      renderTab();
-    };
-
-    // ---------- SITE SETTINGS ----------
-    function renderSiteSettings() {
-      const s = cache.settings.site || {};
-      const stats = Array.isArray(s.stats) ? s.stats : [];
-      return `
-        <div class="settings-card">
-          <h3>Informasi Website</h3>
-          <p class="desc">Data ini tampil di halaman utama website anda.</p>
-          <form id="site-form">
-            <div class="form-row">
-              <div class="form-group"><label>Nama Website *</label>
-                <input name="name" required value="${esc(s.name || '')}" /></div>
-              <div class="form-group"><label>Tagline</label>
-                <input name="tagline" value="${esc(s.tagline || '')}" /></div>
-            </div>
-            <div class="form-group"><label>About / Deskripsi</label>
-              <textarea name="about">${esc(s.about || '')}</textarea></div>
-            <div class="form-group"><label>URL Foto Profil</label>
-              <input name="profile_image" value="${esc(s.profile_image || '')}" placeholder="https://..." /></div>
-            <div class="form-row">
-              <div class="form-group"><label>Nomor WhatsApp (6285xxx)</label>
-                <input name="whatsapp" value="${esc(s.whatsapp || '')}" /></div>
-              <div class="form-group"><label>Username Telegram (tanpa @)</label>
-                <input name="telegram" value="${esc(s.telegram || '')}" /></div>
-            </div>
-            <div class="form-row">
-              <div class="form-group"><label>Email</label>
-                <input name="email" type="email" value="${esc(s.email || '')}" /></div>
-              <div class="form-group"><label>Lokasi</label>
-                <input name="location" value="${esc(s.location || '')}" /></div>
-            </div>
-            <div class="form-group">
-              <label class="form-check">
-                <input type="checkbox" name="available" ${s.available !== false ? 'checked' : ''} /> Tampilkan badge "Available for work"
-              </label>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan Perubahan</button>
-          </form>
-        </div>
-
-        <div class="settings-card">
-          <h3>Statistik Hero</h3>
-          <p class="desc">Angka-angka yang tampil di bagian hero. Maksimal 4 item.</p>
-          <div id="stats-list">
-            ${stats.map((st, i) => `
-              <div class="form-row" style="margin-bottom:10px;">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label>Value</label>
-                  <input class="stat-value-input" value="${esc(st.value)}" data-idx="${i}" /></div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label>Label</label>
-                  <input class="stat-label-input" value="${esc(st.label)}" data-idx="${i}" /></div>
-              </div>`).join('')}
-          </div>
-          <div style="display:flex;gap:8px;margin-top:16px;">
-            <button type="button" class="btn btn-ghost btn-sm" id="add-stat-btn">
-              <i class="fa-solid fa-plus"></i> Tambah Stat
-            </button>
-            <button type="button" class="btn btn-primary btn-sm" id="save-stats-btn">Simpan Stats</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // ---------- APPEARANCE ----------
-    function renderAppearance() {
-      const a = cache.settings.appearance || {};
-      return `
-        <div class="settings-card">
-          <h3>Warna Tema</h3>
-          <p class="desc">Ubah warna utama dan aksen website. Perubahan langsung berlaku.</p>
-          <div class="form-row">
-            <div class="form-group"><label>Primary Color</label>
-              <input type="color" name="primary_color" id="color-primary" value="${esc(a.primary_color || '#7c5cff')}" /></div>
-            <div class="form-group"><label>Accent Color</label>
-              <input type="color" name="accent_color" id="color-accent" value="${esc(a.accent_color || '#22d3ee')}" /></div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="save-colors-btn">Simpan Warna</button>
-        </div>
-
-        <div class="settings-card">
-          <h3>Section Visibility</h3>
-          <p class="desc">Tampilkan atau sembunyikan section tertentu di website.</p>
-          <form id="sections-form">
-            <div class="form-group"><label class="form-check">
-              <input type="checkbox" name="show_platforms" ${a.show_platforms !== false ? 'checked' : ''} />
-              Tampilkan section Platform</label></div>
-            <div class="form-group"><label class="form-check">
-              <input type="checkbox" name="show_products" ${a.show_products !== false ? 'checked' : ''} />
-              Tampilkan section Products</label></div>
-            <div class="form-group"><label class="form-check">
-              <input type="checkbox" name="show_testimonials" ${a.show_testimonials !== false ? 'checked' : ''} />
-              Tampilkan section Testimonials</label></div>
-            <div class="form-group"><label class="form-check">
-              <input type="checkbox" name="show_faq" ${a.show_faq !== false ? 'checked' : ''} />
-              Tampilkan section FAQ</label></div>
-            <div class="form-group"><label class="form-check">
-              <input type="checkbox" name="show_contact" ${a.show_contact !== false ? 'checked' : ''} />
-              Tampilkan section Contact</label></div>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </form>
-        </div>
-
-        <div class="settings-card">
-          <h3>Maintenance Mode</h3>
-          <p class="desc">Saat aktif, seluruh website akan menampilkan halaman maintenance.</p>
-          <form id="maintenance-form">
-            <div class="form-group">
-              <label class="form-check">
-                <input type="checkbox" name="maintenance_mode" ${a.maintenance_mode ? 'checked' : ''} />
-                Aktifkan Maintenance Mode
-              </label>
-            </div>
-            <div class="form-group"><label>Pesan Maintenance</label>
-              <textarea name="maintenance_message">${esc(a.maintenance_message || 'Website sedang dalam perbaikan. Silakan kembali lagi nanti.')}</textarea></div>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-          </form>
-        </div>
-      `;
-    }
-
-    // ---------- SEO ----------
-    function renderSeo() {
-      const seo = cache.settings.seo || {};
-      return `
-        <div class="settings-card">
-          <h3>SEO & Meta Tags</h3>
-          <p class="desc">Pengaturan ini mempengaruhi tampilan website di mesin pencari dan social media.</p>
-          <form id="seo-form">
-            <div class="form-group"><label>Meta Title</label>
-              <input name="title" value="${esc(seo.title || '')}" placeholder="Zyan Studio - Digital Solutions" /></div>
-            <div class="form-group"><label>Meta Description</label>
-              <textarea name="description">${esc(seo.description || '')}</textarea></div>
-            <div class="form-group"><label>Keywords (pisahkan dengan koma)</label>
-              <input name="keywords" value="${esc(seo.keywords || '')}" /></div>
-            <div class="form-group"><label>OG Image URL</label>
-              <input name="og_image" value="${esc(seo.og_image || '')}" placeholder="https://..." /></div>
-            <button type="submit" class="btn btn-primary btn-sm">Simpan SEO</button>
-          </form>
-        </div>
-      `;
-    }
-
-    // ---------- TELEGRAM ----------
-    function renderTelegram() {
-      const tg = cache.settings.telegram || {};
-      return `
-        <div class="settings-card">
-          <h3>Telegram Bot Notification</h3>
-          <p class="desc">
-            Bot ini akan mengirim notifikasi ke Telegram setiap ada pesan baru dari contact form.
-            Buat bot di <a href="https://t.me/BotFather" target="_blank">@BotFather</a>,
-            lalu dapatkan Bot Token dan Chat ID anda (bisa pakai <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a> untuk cek chat ID).
-          </p>
-          <form id="tg-form">
-            <div class="form-group"><label>Bot Token</label>
-              <input name="bot_token" value="${esc(tg.bot_token || '')}" placeholder="123456:ABC-DEF..." /></div>
-            <div class="form-group"><label>Chat ID</label>
-              <input name="chat_id" value="${esc(tg.chat_id || '')}" placeholder="123456789" /></div>
-            <div class="form-group">
-              <label class="form-check">
-                <input type="checkbox" name="enabled" ${tg.enabled ? 'checked' : ''} /> Aktifkan notifikasi Telegram
-              </label>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="tg-test-btn">
-                <i class="fa-solid fa-paper-plane"></i> Kirim Test
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="settings-card">
-          <h3>Info</h3>
-          <p class="desc">
-            Untuk notifikasi otomatis saat ada pesan masuk dari form kontak,
-            deploy edge function <code style="background:var(--bg-2);padding:2px 8px;border-radius:5px;font-size:.82rem;">notify-telegram</code>
-            melalui Supabase CLI. Function ini akan membaca setting Telegram di atas
-            dan mengirim pesan ke chat ID anda.
-          </p>
-        </div>
-      `;
-    }
-
-    // ---------- WIRE TAB EVENTS ----------
-    function wireTabEvents() {
-      if (currentTab === 'site') {
-        document.getElementById('site-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const prev = cache.settings.site || {};
-          const value = {
-            ...prev,
-            name: fd.get('name'), tagline: fd.get('tagline'), about: fd.get('about'),
-            profile_image: fd.get('profile_image'), whatsapp: fd.get('whatsapp'),
-            telegram: fd.get('telegram'), email: fd.get('email'),
-            location: fd.get('location'),
-            available: fd.get('available') === 'on',
-            stats: prev.stats || []
-          };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'site', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.site = value;
-          toast('Site info disimpan');
-        });
-
-        document.getElementById('add-stat-btn')?.addEventListener('click', () => {
-          const list = document.getElementById('stats-list');
-          const idx = list.children.length;
-          if (idx >= 4) return toast('Maksimal 4 item', 'error');
-          const row = document.createElement('div');
-          row.className = 'form-row';
-          row.style.marginBottom = '10px';
-          row.innerHTML = `
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Value</label>
-              <input class="stat-value-input" value="" data-idx="${idx}" /></div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Label</label>
-              <input class="stat-label-input" value="" data-idx="${idx}" /></div>`;
-          list.appendChild(row);
-        });
-
-        document.getElementById('save-stats-btn')?.addEventListener('click', async () => {
-          const values = [...document.querySelectorAll('.stat-value-input')].map(i => i.value.trim());
-          const labels = [...document.querySelectorAll('.stat-label-input')].map(i => i.value.trim());
-          const stats = [];
-          for (let i = 0; i < values.length; i++) {
-            if (values[i] && labels[i]) stats.push({ value: values[i], label: labels[i] });
-          }
-          const prev = cache.settings.site || {};
-          const value = { ...prev, stats };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'site', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.site = value;
-          toast('Stats disimpan');
-        });
-      }
-
-      if (currentTab === 'appearance') {
-        document.getElementById('save-colors-btn')?.addEventListener('click', async () => {
-          const primary = document.getElementById('color-primary').value;
-          const accent = document.getElementById('color-accent').value;
-          const prev = cache.settings.appearance || {};
-          const value = { ...prev, primary_color: primary, accent_color: accent };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'appearance', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.appearance = value;
-          toast('Warna disimpan');
-        });
-
-        document.getElementById('sections-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const prev = cache.settings.appearance || {};
-          const value = {
-            ...prev,
-            show_platforms: fd.get('show_platforms') === 'on',
-            show_products: fd.get('show_products') === 'on',
-            show_testimonials: fd.get('show_testimonials') === 'on',
-            show_faq: fd.get('show_faq') === 'on',
-            show_contact: fd.get('show_contact') === 'on'
-          };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'appearance', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.appearance = value;
-          toast('Section settings disimpan');
-        });
-
-        document.getElementById('maintenance-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const prev = cache.settings.appearance || {};
-          const value = {
-            ...prev,
-            maintenance_mode: fd.get('maintenance_mode') === 'on',
-            maintenance_message: fd.get('maintenance_message')
-          };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'appearance', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.appearance = value;
-          toast(value.maintenance_mode ? 'Maintenance mode AKTIF' : 'Maintenance mode nonaktif');
-        });
-      }
-
-      if (currentTab === 'seo') {
-        document.getElementById('seo-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const value = {
-            title: fd.get('title'), description: fd.get('description'),
-            keywords: fd.get('keywords'), og_image: fd.get('og_image')
-          };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'seo', value, is_public: true, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.seo = value;
-          toast('SEO disimpan');
-        });
-      }
-
-      if (currentTab === 'telegram') {
-        document.getElementById('tg-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const fd = new FormData(e.target);
-          const value = {
-            bot_token: fd.get('bot_token'), chat_id: fd.get('chat_id'),
-            enabled: fd.get('enabled') === 'on'
-          };
-          const { error } = await supabase.from('settings').upsert({
-            key: 'telegram', value, is_public: false, updated_at: new Date().toISOString()
-          });
-          if (error) return toast(error.message, 'error');
-          cache.settings.telegram = value;
-          toast('Telegram config disimpan');
-        });
-
-        document.getElementById('tg-test-btn')?.addEventListener('click', async () => {
-          const fd = new FormData(document.getElementById('tg-form'));
-          const token = fd.get('bot_token'), chat_id = fd.get('chat_id');
-          if (!token || !chat_id) return toast('Isi Bot Token & Chat ID dulu', 'error');
-          try {
-            const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ chat_id, text: 'Test message dari Admin Panel' })
-            });
-            const j = await res.json();
-            if (j.ok) toast('Test terkirim ke Telegram');
-            else toast('Gagal: ' + (j.description || 'unknown'), 'error');
-          } catch (err) {
-            toast('Error: ' + err.message, 'error');
-          }
-        });
-      }
-    }
-
-    // ============ MODAL ============
-    function showModal(html) {
-      document.getElementById('modal-root').innerHTML = `
-        <div class="modal-overlay" onclick="if(event.target===this)window.__closeModal()">
-          <div class="modal">${html}</div>
-        </div>`;
-    }
-    window.__closeModal = () => { document.getElementById('modal-root').innerHTML = ''; };
-
-    // ============ INIT ============
-    checkAuth();
-  </script>
+    const j=await r.json();
+    if(j.ok){ st.textContent='✅ Test terkirim! Cek chat Telegram kamu.'; st.style.color='var(--accent2)'; toast('Test terkirim 📨'); }
+    else { st.textContent='❌ Gagal: '+(j.description||'error'); st.style.color='var(--red)'; }
+  }catch(e){ st.textContent='❌ Error: '+e.message; st.style.color='var(--red)'; }
+}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
 </body>
 </html>
