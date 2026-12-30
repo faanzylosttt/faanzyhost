@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Zyan Studio - Portfolio, platform, dan toko digital." />
+  <meta name="description" content="Zyan Studio - Portfolio, platform, dan toko digital. Token AI, VPS, hosting, domain, top up game." />
+  <meta name="theme-color" content="#faf6ec" />
   <title>Zyan Studio - Portfolio & Digital Services</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,43 +13,50 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" />
 
   <style>
+    /* ============ TOKENS ============ */
     :root {
-      --font-head: 'Caveat', cursive;
-      --font-body: 'Patrick Hand', 'Kalam', cursive;
-      --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      --bg: #fbf8f1;
-      --bg-elevated: #ffffff;
-      --paper: #f5efe4;
+      --bg: #faf6ec;
+      --bg-elevated: #fffdf7;
+      --paper: #f0e9d8;
+      --paper-2: #e8dfc9;
       --text: #1a1a1a;
-      --text-muted: #5a5a5a;
+      --text-muted: #6b6659;
       --border: #1a1a1a;
       --accent: #1a1a1a;
-      --accent-contrast: #fbf8f1;
-      --shadow: rgba(0,0,0,0.15);
+      --accent-contrast: #faf6ec;
       --success: #2d7d2d;
       --danger: #c73e3e;
-      --warn: #c7953e;
+      --warn: #b8860b;
+      --shadow: rgba(26, 26, 26, 0.14);
+      --radius: 18px 22px 20px 24px / 22px 18px 24px 20px;
+      --radius-sm: 12px 14px 12px 16px / 14px 12px 16px 12px;
+      --radius-pill: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --font-head: 'Caveat', cursive;
+      --font-body: 'Patrick Hand', 'Kalam', cursive;
     }
     [data-theme="dark"] {
-      --bg: #0e0e0e;
-      --bg-elevated: #1a1a1a;
-      --paper: #151515;
+      --bg: #0e0d0a;
+      --bg-elevated: #1a1915;
+      --paper: #221f18;
+      --paper-2: #2b2820;
       --text: #f0ede6;
-      --text-muted: #a0a0a0;
+      --text-muted: #a5a091;
       --border: #f0ede6;
       --accent: #f0ede6;
-      --accent-contrast: #0e0e0e;
-      --shadow: rgba(255,255,255,0.12);
+      --accent-contrast: #0e0d0a;
+      --shadow: rgba(255, 255, 255, 0.12);
     }
     @media (prefers-color-scheme: dark) {
       html[data-theme="auto"] {
-        --bg: #0e0e0e; --bg-elevated: #1a1a1a; --paper: #151515;
-        --text: #f0ede6; --text-muted: #a0a0a0; --border: #f0ede6;
-        --accent: #f0ede6; --accent-contrast: #0e0e0e; --shadow: rgba(255,255,255,0.12);
+        --bg: #0e0d0a; --bg-elevated: #1a1915; --paper: #221f18; --paper-2: #2b2820;
+        --text: #f0ede6; --text-muted: #a5a091; --border: #f0ede6;
+        --accent: #f0ede6; --accent-contrast: #0e0d0a; --shadow: rgba(255,255,255,0.12);
       }
     }
+
+    /* ============ RESET ============ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
       font-family: var(--font-body);
       background: var(--bg);
@@ -56,236 +64,622 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
-    h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; }
-    h1 { font-size: clamp(2.4rem, 8vw, 4.8rem); }
-    h2 { font-size: clamp(1.9rem, 5vw, 3rem); margin-bottom: 1rem; }
-    h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(var(--text) 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.025;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; color: var(--text); }
+    h1 { font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: -0.01em; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.5rem; }
+    h3 { font-size: clamp(1.2rem, 2.4vw, 1.55rem); }
     a { color: inherit; text-decoration: none; }
     button { font-family: var(--font-body); cursor: pointer; }
     img { max-width: 100%; display: block; }
     input, textarea, select {
       font-family: var(--font-body); font-size: 1rem;
       background: var(--bg-elevated); color: var(--text);
-      border: 2.5px solid var(--border);
-      border-radius: var(--radius-sketch);
-      padding: 0.65rem 0.9rem; width: 100%;
-      outline: none; transition: 0.2s;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem; width: 100%;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, textarea:focus, select:focus { box-shadow: 3px 3px 0 var(--border); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; position: relative; z-index: 2; }
-    section { padding: 3.8rem 0; }
+    input:focus, textarea:focus, select:focus {
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--warn);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    ::selection { background: var(--text); color: var(--bg); }
 
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.2rem; position: relative; z-index: 1; }
+    section { padding: 4.5rem 0; position: relative; }
+    section + section { border-top: 1.5px dashed var(--border); opacity: 0.99; }
+
+    /* ============ SCROLL PROGRESS ============ */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: var(--text); z-index: 200; transition: width 0.08s linear;
+    }
+
+    /* ============ REVEAL ANIMATION ============ */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .doodle { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ============ NAVBAR ============ */
     #navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: var(--bg-elevated);
-      border-bottom: 2.5px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      transition: box-shadow 0.25s;
     }
     #navbar.scrolled { box-shadow: 0 4px 0 var(--shadow); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.2rem; max-width: 1200px; margin: 0 auto; }
-    .nav-logo { font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-    .nav-links { display: flex; gap: 1.4rem; align-items: center; }
-    .nav-links a { font-size: 1.05rem; font-weight: 500; position: relative; padding: 0.2rem 0; }
-    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 2.5px; background: var(--border); transition: width 0.3s; }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-actions { display: flex; gap: 0.55rem; align-items: center; }
-    .icon-btn {
-      background: transparent; border: 2.5px solid var(--border);
-      border-radius: 50%; width: 42px; height: 42px;
-      display: grid; place-items: center; font-size: 1.05rem;
-      transition: 0.2s; color: var(--text);
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 1.2rem; max-width: 1180px; margin: 0 auto; gap: 1rem;
     }
-    .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); }
+    .nav-logo {
+      font-family: var(--font-head); font-size: 1.9rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+    .nav-logo i { font-size: 1.4rem; }
+    .nav-links { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 1.05rem; font-weight: 600; position: relative; padding: 0.25rem 0;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      width: 0; height: 2.5px; background: var(--text);
+      transition: width 0.3s; border-radius: 2px;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .icon-btn {
+      background: transparent; border: 2px solid var(--border);
+      border-radius: 50%; width: 42px; height: 42px;
+      display: grid; place-items: center; font-size: 1rem;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      color: var(--text);
+    }
+    .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); transform: rotate(8deg); }
     .menu-toggle { display: none; }
 
-    #hero { padding-top: 7.5rem; text-align: center; position: relative; overflow: hidden; }
+    /* ============ HERO ============ */
+    #hero { padding-top: 8rem; text-align: center; position: relative; overflow: hidden; }
     .hero-badge {
-      display: inline-block; padding: 0.35rem 1.1rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      font-size: 0.95rem; font-weight: 600; margin-bottom: 1.4rem;
-      background: var(--paper); transform: rotate(-1.5deg);
+      display: inline-block; padding: 0.4rem 1.2rem;
+      border: 2px solid var(--border); border-radius: var(--radius-pill);
+      font-size: 0.95rem; font-weight: 600; margin-bottom: 1.6rem;
+      background: var(--paper);
+      transform: rotate(-1.5deg);
     }
-    .hero-title { margin-bottom: 1rem; }
+    .hero-title { margin-bottom: 1.2rem; }
     .hero-title .highlight { position: relative; display: inline-block; }
     .hero-title .highlight::after {
-      content: ''; position: absolute; left: -4%; right: -4%; bottom: 8%;
-      height: 16px; background: var(--text); opacity: 0.16; border-radius: var(--radius-sketch); z-index: -1; transform: rotate(-1.5deg);
+      content: ''; position: absolute; left: -4%; right: -4%; bottom: 6%;
+      height: 16px; background: var(--text); opacity: 0.14;
+      border-radius: var(--radius-pill); z-index: -1; transform: rotate(-1.5deg);
     }
-    .hero-desc { font-size: 1.2rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2rem; }
-    .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+    .hero-desc {
+      font-size: 1.25rem; color: var(--text-muted);
+      max-width: 640px; margin: 0 auto 2rem;
+    }
+    .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
 
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem; max-width: 720px; margin: 0 auto;
+    }
+    .hero-stat {
+      padding: 1.1rem 0.5rem; background: var(--bg-elevated);
+      border: 2px solid var(--border); border-radius: var(--radius);
+      text-align: center;
+    }
+    .hero-stat strong {
+      font-family: var(--font-head); font-size: 2.2rem; font-weight: 700;
+      display: block; line-height: 1;
+    }
+    .hero-stat span { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ============ BUTTONS ============ */
     .btn {
-      padding: 0.8rem 1.6rem; font-size: 1rem; font-weight: 600;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      padding: 0.85rem 1.7rem; font-size: 1.02rem; font-weight: 600;
+      border: 2px solid var(--border); border-radius: var(--radius-pill);
       background: var(--bg-elevated); color: var(--text);
-      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; white-space: nowrap;
     }
     .btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--border); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn:active { transform: translate(0,0); box-shadow: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn-primary:hover { box-shadow: 4px 4px 0 var(--warn); }
     .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
-    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+    .btn-sm { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .btn-block { width: 100%; }
 
+    /* ============ DOODLES ============ */
     .doodle {
-      position: absolute; opacity: 0.14; pointer-events: none;
-      font-size: 2.2rem; color: var(--text); z-index: 0;
+      position: absolute; opacity: 0.12; pointer-events: none;
+      font-size: 2.4rem; color: var(--text); z-index: 0;
       animation: float 7s ease-in-out infinite;
     }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-14px) rotate(6deg)} }
 
-    .section-title { text-align: center; margin-bottom: 0.4rem; }
-    .section-title::after { content: ''; display: block; width: 75px; height: 3.5px; background: var(--border); margin: 0.7rem auto 0; border-radius: var(--radius-sketch); }
-    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 2.2rem; font-size: 1.05rem; }
+    /* ============ SECTION TITLES ============ */
+    .section-title { text-align: center; margin-bottom: 0.5rem; }
+    .section-title::after {
+      content: ''; display: block; width: 68px; height: 3px;
+      background: var(--border); margin: 0.9rem auto 0; border-radius: var(--radius-pill);
+    }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
 
-    .grid { display: grid; gap: 1.1rem; }
-    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    /* ============ CARDS ============ */
+    .grid { display: grid; gap: 1.2rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 
     .card {
-      background: var(--bg-elevated); padding: 1.4rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      transition: 0.2s; position: relative;
+      background: var(--bg-elevated); padding: 1.5rem;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
     }
     .card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
 
-    .platform-card { display: flex; align-items: center; gap: 0.9rem; }
+    /* ============ PLATFORMS ============ */
+    .platform-card { display: flex; align-items: center; gap: 1rem; }
     .platform-icon {
-      width: 52px; height: 52px; flex-shrink: 0;
+      width: 54px; height: 54px; flex-shrink: 0;
       display: grid; place-items: center; font-size: 1.6rem;
-      border: 2.5px solid var(--border); border-radius: 50%; background: var(--paper);
+      border: 2px solid var(--border); border-radius: 50%;
+      background: var(--paper);
+      transition: transform 0.2s;
     }
+    .platform-card:hover .platform-icon { transform: rotate(-8deg) scale(1.05); }
+    .platform-info { min-width: 0; }
     .platform-info h3 { font-size: 1.3rem; margin-bottom: 0.1rem; }
-    .platform-info p { font-size: 0.92rem; color: var(--text-muted); }
+    .platform-info p { font-size: 0.92rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    /* ============ WEBSITES ============ */
     .website-card { text-align: center; }
-    .website-card .platform-icon { margin: 0 auto 0.9rem; width: 64px; height: 64px; font-size: 2rem; }
-    .website-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 1rem; }
+    .website-card .platform-icon { margin: 0 auto 1rem; width: 66px; height: 66px; font-size: 2rem; }
+    .website-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 1.1rem; }
 
-    .product-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.8rem; }
-    .filter-chip { padding: 0.45rem 1.1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); background: var(--bg-elevated); font-size: 0.92rem; font-weight: 600; }
-    .filter-chip.active { background: var(--accent); color: var(--accent-contrast); }
+    /* ============ HOW TO ORDER ============ */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+    .step { text-align: center; padding: 1.8rem 1.3rem; }
+    .step-num {
+      width: 52px; height: 52px; margin: 0 auto 1rem;
+      display: grid; place-items: center;
+      border: 2px solid var(--border); border-radius: 50%;
+      background: var(--accent); color: var(--accent-contrast);
+      font-family: var(--font-head); font-size: 1.6rem; font-weight: 700;
+    }
+    .step h3 { margin-bottom: 0.5rem; }
+    .step p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ============ PRODUCTS ============ */
+    .product-toolbar {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 1.5rem; align-items: center;
+    }
+    .product-search {
+      position: relative; flex: 1; min-width: 220px; max-width: 380px;
+    }
+    .product-search i {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); pointer-events: none;
+    }
+    .product-search input { padding-left: 2.6rem; }
+    .product-sort {
+      min-width: 170px; max-width: 220px;
+    }
+
+    .product-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+    .filter-chip {
+      padding: 0.5rem 1.2rem; border: 2px solid var(--border);
+      border-radius: var(--radius-pill); background: var(--bg-elevated);
+      font-size: 0.92rem; font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .filter-chip:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--border); }
+    .filter-chip.active { background: var(--accent); color: var(--accent-contrast); box-shadow: none; }
 
     .product-card { display: flex; flex-direction: column; }
-    .product-img { width: 100%; height: 150px; margin-bottom: 0.9rem; border-radius: var(--radius-sketch); border: 2px solid var(--border); background: var(--paper); display: grid; place-items: center; font-size: 2.6rem; color: var(--text-muted); overflow: hidden; }
+    .product-img {
+      width: 100%; height: 150px; margin-bottom: 1rem;
+      border-radius: var(--radius-sm); border: 2px solid var(--border);
+      background: var(--paper); display: grid; place-items: center;
+      font-size: 2.6rem; color: var(--text-muted); overflow: hidden;
+      position: relative;
+    }
     .product-img img { width: 100%; height: 100%; object-fit: cover; }
-    .product-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 0.9rem; flex-grow: 1; }
-    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
-    .product-price { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
+    .product-card h3 { margin-bottom: 0.4rem; font-size: 1.25rem; }
+    .product-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.9rem; flex-grow: 1; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 0.5rem; }
+    .product-price { font-family: var(--font-head); font-size: 1.55rem; font-weight: 700; }
     .product-stock { font-size: 0.82rem; color: var(--text-muted); }
-    .badge-featured { position: absolute; top: -11px; right: 14px; background: var(--accent); color: var(--accent-contrast); padding: 0.15rem 0.7rem; font-size: 0.78rem; font-weight: 700; border-radius: var(--radius-sketch); border: 2px solid var(--border); }
+    .product-stock.low { color: var(--danger); font-weight: 700; }
+    .badge-featured {
+      position: absolute; top: -11px; right: 14px;
+      background: var(--warn); color: #fff; padding: 0.15rem 0.7rem;
+      font-size: 0.78rem; font-weight: 700;
+      border-radius: var(--radius-pill); border: 2px solid var(--border);
+      z-index: 2;
+    }
+    .product-actions { display: flex; gap: 0.5rem; }
 
-    .testimonial-card .stars { color: var(--warn); margin-bottom: 0.5rem; }
-    .testimonial-card .author { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-weight: 600; }
-    .author-avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: var(--paper); display: grid; place-items: center; font-weight: 700; }
+    /* ============ SKELETON ============ */
+    .skeleton {
+      background: linear-gradient(90deg, var(--paper) 25%, var(--paper-2) 50%, var(--paper) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: var(--radius-sm);
+      height: 1rem;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skeleton-card {
+      background: var(--bg-elevated); padding: 1.5rem;
+      border: 2px solid var(--border); border-radius: var(--radius);
+    }
+    .skeleton-card .skeleton { margin-bottom: 0.7rem; }
+    .skeleton-card .s-1 { width: 70%; height: 1.1rem; }
+    .skeleton-card .s-2 { width: 100%; height: 150px; margin-bottom: 1rem; }
+    .skeleton-card .s-3 { width: 90%; height: 0.9rem; }
+    .skeleton-card .s-4 { width: 40%; height: 1.4rem; margin-top: 1rem; }
 
+    /* ============ TESTIMONIALS ============ */
+    .testimonial-scroll { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .testimonial-scroll::-webkit-scrollbar { height: 8px; }
+    .testimonial-scroll::-webkit-scrollbar-track { background: var(--paper); border-radius: 4px; }
+    .testimonial-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .testimonial-card { flex: 0 0 320px; scroll-snap-align: start; }
+    .testimonial-card .stars { color: var(--warn); margin-bottom: 0.7rem; letter-spacing: 2px; }
+    .testimonial-card .author { display: flex; align-items: center; gap: 0.65rem; margin-top: 1rem; font-weight: 600; }
+    .author-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--paper);
+      display: grid; place-items: center; font-weight: 700;
+      font-family: var(--font-head); font-size: 1.2rem;
+    }
+
+    /* ============ FAQ ============ */
+    .faq-search { max-width: 400px; margin: 0 auto 1.5rem; position: relative; }
+    .faq-search i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .faq-search input { padding-left: 2.6rem; }
     .faq-item { margin-bottom: 0.8rem; }
-    .faq-q { background: var(--bg-elevated); padding: 1rem 1.3rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
-    .faq-q i { transition: transform 0.3s; }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s; padding: 0 1.3rem; color: var(--text-muted); }
-    .faq-item.open .faq-a { max-height: 320px; padding: 0.9rem 1.3rem; }
+    .faq-q {
+      background: var(--bg-elevated); padding: 1.1rem 1.4rem;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      font-weight: 600; font-size: 1.05rem;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .faq-q:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--border); }
+    .faq-q i { transition: transform 0.3s; flex-shrink: 0; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1.4rem; color: var(--text-muted); }
+    .faq-item.open .faq-a { max-height: 400px; padding: 1rem 1.4rem; }
     .faq-item.open .faq-q i { transform: rotate(180deg); }
 
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    /* ============ CONTACT ============ */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; max-width: 900px; margin: 0 auto; }
     .contact-card { text-align: center; padding: 1.8rem 1rem; }
-    .contact-card i { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .contact-card > i { font-size: 2.2rem; margin-bottom: 0.9rem; display: block; }
+    .contact-card .contact-value { color: var(--text-muted); margin: 0.4rem 0 1rem; font-size: 0.95rem; word-break: break-all; }
+    .contact-actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
 
-    footer { padding: 1.8rem 0; text-align: center; border-top: 2.5px solid var(--border); margin-top: 1.5rem; color: var(--text-muted); font-size: 0.92rem; }
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 2.5rem 0 2rem; border-top: 2px solid var(--border);
+      margin-top: 3rem; color: var(--text-muted); font-size: 0.95rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+    .footer-col h4 { font-family: var(--font-head); font-size: 1.4rem; margin-bottom: 0.7rem; color: var(--text); }
+    .footer-col a { display: block; padding: 0.25rem 0; font-size: 0.92rem; }
+    .footer-col a:hover { color: var(--text); text-decoration: underline; }
+    .footer-bottom { border-top: 1px dashed var(--border); padding-top: 1.2rem; text-align: center; font-size: 0.88rem; }
 
-    #floating-btns { position: fixed; bottom: 1rem; right: 1rem; z-index: 90; display: flex; flex-direction: column; gap: 0.5rem; }
-    #floating-btns .icon-btn { width: 48px; height: 48px; font-size: 1.15rem; background: var(--bg-elevated); }
+    /* ============ FLOATING ============ */
+    #floating-btns {
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 90;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    #floating-btns .icon-btn { width: 50px; height: 50px; font-size: 1.2rem; background: var(--bg-elevated); }
+    #floating-btns .icon-btn.wa:hover { background: #25D366; color: #fff; border-color: #25D366; }
+    #floating-btns .icon-btn.tg:hover { background: #0088cc; color: #fff; border-color: #0088cc; }
     body.admin-open #floating-btns { display: none; }
-    #back-to-top { opacity: 0; pointer-events: none; transition: 0.25s; }
+    #back-to-top { opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.2s, background 0.2s, color 0.2s; }
     #back-to-top.visible { opacity: 1; pointer-events: auto; }
 
-    #loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: grid; place-items: center; transition: opacity 0.35s, visibility 0.35s; }
+    /* ============ LOADER ============ */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+      display: grid; place-items: center; transition: opacity 0.35s, visibility 0.35s;
+    }
     #loader.hidden { opacity: 0; visibility: hidden; }
     .loader-content { text-align: center; }
-    .loader-content i { font-size: 2.6rem; animation: spin 1.4s linear infinite; }
+    .loader-content i { font-size: 2.6rem; animation: spin 1.4s linear infinite; display: block; margin-bottom: 0.6rem; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    #toast-container { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0.5rem; width: min(92vw, 380px); pointer-events: none; }
-    .toast { padding: 0.75rem 1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); background: var(--bg-elevated); box-shadow: 3px 3px 0 var(--border); font-size: 0.92rem; display: flex; gap: 0.55rem; align-items: center; pointer-events: auto; }
+    /* ============ TOAST ============ */
+    #toast-container {
+      position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      z-index: 900; display: flex; flex-direction: column; gap: 0.5rem;
+      width: min(92vw, 380px); pointer-events: none;
+    }
+    .toast {
+      padding: 0.8rem 1.05rem; border: 2px solid var(--border);
+      border-radius: var(--radius); background: var(--bg-elevated);
+      box-shadow: 3px 3px 0 var(--border); font-size: 0.92rem;
+      display: flex; gap: 0.55rem; align-items: center; pointer-events: auto;
+      animation: slideUp 0.28s ease;
+    }
     .toast.success { border-color: var(--success); color: var(--success); }
     .toast.error { border-color: var(--danger); color: var(--danger); }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-    /* MODAL ORDER */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 700; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    /* ============ MODALS ============ */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      z-index: 700; display: none; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
+    }
     .modal-overlay.open { display: flex; }
-    .modal-box { width: min(460px, 100%); background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 1.5rem; box-shadow: 6px 6px 0 var(--border); }
-    .modal-box h3 { margin-bottom: 1rem; }
-    .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem; }
+    .modal-box {
+      width: min(520px, 100%); background: var(--bg-elevated);
+      border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 1.6rem; box-shadow: 6px 6px 0 var(--border);
+      max-height: 90vh; overflow-y: auto; margin: auto;
+    }
+    .modal-box.modal-wide { width: min(680px, 100%); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1rem; }
+    .modal-head h3 { margin: 0; }
+    .modal-close {
+      background: transparent; border: 2px solid var(--border);
+      border-radius: 50%; width: 34px; height: 34px; flex-shrink: 0;
+      display: grid; place-items: center; color: var(--text);
+    }
+    .modal-close:hover { background: var(--accent); color: var(--accent-contrast); }
+    .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+    .quickview-img {
+      width: 100%; height: 220px; margin-bottom: 1rem;
+      border-radius: var(--radius-sm); border: 2px solid var(--border);
+      background: var(--paper); display: grid; place-items: center;
+      font-size: 3rem; color: var(--text-muted); overflow: hidden;
+    }
+    .quickview-img img { width: 100%; height: 100%; object-fit: cover; }
+    .quickview-price { font-family: var(--font-head); font-size: 2rem; font-weight: 700; margin: 0.5rem 0; }
 
-    /* ADMIN PANEL CLEAN LAYOUT */
-    #admin-panel { position: fixed; inset: 0; z-index: 600; background: var(--bg); overflow-y: auto; display: none; }
+    /* ============ ADMIN PANEL ============ */
+    #admin-panel {
+      position: fixed; inset: 0; z-index: 600;
+      background: var(--bg); overflow-y: auto; display: none;
+    }
     #admin-panel.open { display: block; }
 
     .admin-login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
-    .login-box { width: min(420px, 100%); background: var(--bg-elevated); padding: 2rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
+    .login-box {
+      width: min(420px, 100%); background: var(--bg-elevated);
+      padding: 2rem; border: 2px solid var(--border); border-radius: var(--radius);
+    }
     .login-box h2 { text-align: center; margin-bottom: 1.2rem; }
 
     .admin-shell { max-width: 1320px; margin: 0 auto; padding: 1rem; }
-    .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
-    .admin-topbar h2 { font-size: 1.8rem; margin: 0; }
+    .admin-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.8rem; flex-wrap: wrap; background: var(--bg-elevated);
+      border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 0.9rem 1.2rem; margin-bottom: 1rem;
+    }
+    .admin-topbar h2 { font-size: 1.7rem; margin: 0; }
     .admin-topbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .admin-user-badge { font-size: 0.88rem; padding: 0.35rem 0.75rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); background: var(--paper); }
+    .admin-user-badge {
+      font-size: 0.86rem; padding: 0.35rem 0.75rem;
+      border: 2px solid var(--border); border-radius: var(--radius-pill);
+      background: var(--paper); max-width: 220px; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
+    }
 
-    .admin-layout { display: grid; grid-template-columns: 230px 1fr; gap: 1rem; align-items: start; }
-    .admin-sidebar { background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; position: sticky; top: 1rem; }
-    .admin-tab { text-align: left; padding: 0.65rem 0.9rem; border: 2px solid transparent; border-radius: var(--radius-sketch); background: transparent; color: var(--text); font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+    .admin-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start; }
+    .admin-sidebar {
+      background: var(--bg-elevated); border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 0.6rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+      position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
+    }
+    .admin-tab {
+      text-align: left; padding: 0.6rem 0.85rem;
+      border: 2px solid transparent; border-radius: var(--radius-sm);
+      background: transparent; color: var(--text);
+      font-size: 0.92rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.6rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
     .admin-tab:hover { background: var(--paper); border-color: var(--border); }
     .admin-tab.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--border); }
 
     .admin-main { min-width: 0; }
-    .admin-card { background: var(--bg-elevated); padding: 1.25rem; margin-bottom: 1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
-    .admin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .admin-card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+    .admin-card {
+      background: var(--bg-elevated); padding: 1.3rem;
+      margin-bottom: 1rem; border: 2px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .admin-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .admin-card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.3rem; }
+
+    .admin-toolbar {
+      display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .admin-toolbar input { flex: 1; min-width: 180px; }
+    .admin-toolbar select { max-width: 200px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .form-grid .full { grid-column: 1 / -1; }
-    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .field label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
     .check-row { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
     .check-row input { width: auto; }
+    .btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.9rem; }
 
-    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
+    .bulk-bar {
+      display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap;
+      padding: 0.6rem 0.9rem; background: var(--paper);
+      border: 2px solid var(--border); border-radius: var(--radius-sm);
+      margin-bottom: 0.7rem; font-size: 0.9rem;
+    }
+    .bulk-bar .check-row { margin-right: auto; }
 
-    .admin-list { display: flex; flex-direction: column; gap: 0.65rem; }
-    .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); background: var(--paper); }
+    .admin-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .admin-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.7rem; padding: 0.75rem 0.95rem;
+      border: 2px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--paper);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .admin-item:hover { transform: translate(-1px,-1px); box-shadow: 2px 2px 0 var(--border); }
+    .admin-item.hidden-row { opacity: 0.55; }
+    .admin-item-check { flex-shrink: 0; }
+    .admin-item-check input { width: 20px; height: 20px; cursor: pointer; }
     .admin-item-info { min-width: 0; flex: 1; }
-    .admin-item-info strong { font-size: 1rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-    .admin-item-info small { color: var(--text-muted); display: block; word-break: break-word; font-size: 0.86rem; margin-top: 0.1rem; }
-    .admin-item-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
-    .admin-item-actions button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 0.85rem; }
+    .admin-item-info strong {
+      font-size: 0.98rem; display: flex; align-items: center;
+      gap: 0.4rem; flex-wrap: wrap;
+    }
+    .admin-item-info small {
+      color: var(--text-muted); display: block;
+      word-break: break-word; font-size: 0.85rem; margin-top: 0.15rem;
+    }
+    .admin-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; flex-wrap: wrap; }
+    .admin-item-actions button {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--bg-elevated);
+      color: var(--text); font-size: 0.82rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .admin-item-actions button:hover { background: var(--accent); color: var(--accent-contrast); }
     .admin-item-actions button.danger { color: var(--danger); border-color: var(--danger); }
+    .admin-item-actions button.danger:hover { background: var(--danger); color: #fff; }
+    .admin-item-actions button.active { background: var(--warn); color: #fff; border-color: var(--warn); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
-    .stat-card { background: var(--paper); padding: 1rem; text-align: center; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
+    .pagination {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.7rem; margin-top: 1rem; padding-top: 0.9rem;
+      border-top: 1.5px dashed var(--border); font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      padding: 0.4rem 0.9rem; border: 2px solid var(--border);
+      border-radius: var(--radius-pill); background: var(--bg-elevated);
+      color: var(--text); font-size: 0.88rem; font-weight: 600;
+    }
+    .pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pagination button:not(:disabled):hover { background: var(--accent); color: var(--accent-contrast); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.8rem; }
+    .stat-card {
+      background: var(--paper); padding: 1rem; text-align: center;
+      border: 2px solid var(--border); border-radius: var(--radius-sm);
+      transition: transform 0.15s;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
     .stat-card .num { font-family: var(--font-head); font-size: 2.2rem; font-weight: 700; line-height: 1; }
-    .stat-card .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .stat-card .label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; letter-spacing: 0.3px; }
+    .stat-card .trend { font-size: 0.75rem; color: var(--success); margin-top: 0.2rem; }
 
-    .empty-state { text-align: center; padding: 1.8rem 1rem; color: var(--text-muted); }
+    .chart-bars { display: flex; gap: 0.5rem; align-items: flex-end; height: 120px; padding: 0.5rem 0; }
+    .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+    .chart-bar { width: 100%; background: var(--accent); border: 2px solid var(--border); border-radius: 4px 4px 0 0; min-height: 4px; transition: height 0.4s ease; }
+    .chart-label { font-size: 0.78rem; margin-top: 0.35rem; color: var(--text-muted); text-align: center; }
+
+    .empty-state { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
     .empty-state i { font-size: 2.4rem; margin-bottom: 0.6rem; opacity: 0.45; display: block; }
 
-    .code-block { background: var(--paper); padding: 0.9rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); font-family: monospace; font-size: 0.82rem; overflow-x: auto; white-space: pre; max-height: 360px; }
+    .admin-banner {
+      padding: 0.85rem 1.05rem; border: 2px solid var(--warn);
+      border-radius: var(--radius-sm); background: var(--paper);
+      color: var(--text); font-size: 0.9rem; margin-bottom: 1rem;
+    }
+    .admin-banner.error { border-color: var(--danger); }
 
-    .badge-status { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-sketch); border: 1.5px solid var(--border); font-size: 0.78rem; font-weight: 700; }
+    .badge-status {
+      display: inline-block; padding: 0.1rem 0.55rem;
+      border-radius: var(--radius-pill); border: 1.5px solid var(--border);
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    }
     .badge-pending { background: var(--warn); color: #fff; border-color: var(--warn); }
     .badge-done { background: var(--success); color: #fff; border-color: var(--success); }
 
-    .admin-banner { padding: 0.8rem 1rem; border: 2px solid var(--warn); border-radius: var(--radius-sketch); background: var(--paper); color: var(--text); font-size: 0.9rem; margin-bottom: 1rem; }
+    .health-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .health-table th, .health-table td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1.5px dashed var(--border); }
+    .health-table th { font-weight: 700; }
+    .health-ok { color: var(--success); font-weight: 700; }
+    .health-err { color: var(--danger); font-weight: 700; }
 
-    @media (max-width: 860px) {
+    .category-summary { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cat-chip {
+      padding: 0.35rem 0.85rem; border: 2px solid var(--border);
+      border-radius: var(--radius-pill); background: var(--paper);
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .cat-chip strong { font-family: var(--font-head); font-size: 1.05rem; margin-left: 0.3rem; }
+
+    .activity-item { padding: 0.7rem 0.95rem; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--paper); font-size: 0.88rem; }
+    .activity-item .action { font-weight: 700; }
+    .activity-item .time { color: var(--text-muted); font-size: 0.8rem; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
       .menu-toggle { display: grid; }
-      .nav-links { position: fixed; top: 64px; left: 0; right: 0; background: var(--bg-elevated); flex-direction: column; padding: 1rem; border-bottom: 2.5px solid var(--border); transform: translateY(-140%); transition: transform 0.28s; gap: 0.8rem; align-items: stretch; }
+      .nav-links {
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--bg-elevated); flex-direction: column;
+        padding: 1rem 1.2rem; border-bottom: 2px solid var(--border);
+        transform: translateY(-160%); transition: transform 0.28s ease;
+        gap: 0.6rem; align-items: stretch;
+        box-shadow: 0 4px 0 var(--shadow);
+      }
       .nav-links.open { transform: translateY(0); }
-      .nav-links a { padding: 0.5rem; border-bottom: 1.5px dashed var(--border); }
-      section { padding: 2.4rem 0; }
-      #hero { padding-top: 6rem; }
+      .nav-links a { padding: 0.55rem; border-bottom: 1.5px dashed var(--border); }
+      .nav-links a:last-child { border-bottom: none; }
+
+      section { padding: 3rem 0; }
+      #hero { padding-top: 6.5rem; }
       .admin-layout { grid-template-columns: 1fr; }
-      .admin-sidebar { position: static; flex-direction: row; overflow-x: auto; padding: 0.5rem; }
+      .admin-sidebar {
+        position: static; flex-direction: row; overflow-x: auto;
+        padding: 0.5rem; max-height: none;
+      }
       .admin-tab { white-space: nowrap; flex-shrink: 0; }
       .form-grid { grid-template-columns: 1fr; }
-      .admin-item { flex-direction: column; align-items: stretch; }
-      .admin-item-actions { justify-content: flex-end; }
+      .admin-item { flex-wrap: wrap; }
+      .admin-item-actions { width: 100%; justify-content: flex-end; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .nav-logo { font-size: 1.6rem; }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .hero-cta .btn { width: 100%; }
+      .product-toolbar { flex-direction: column; }
+      .product-search, .product-sort { max-width: none; width: 100%; }
+      .admin-topbar h2 { font-size: 1.4rem; }
+      .admin-topbar-actions { width: 100%; }
     }
   </style>
 </head>
@@ -298,6 +692,8 @@
   </div>
 </div>
 
+<div id="progress-bar"></div>
+
 <nav id="navbar">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">
@@ -305,15 +701,17 @@
       <span id="site-name-nav">Zyan Studio</span>
     </a>
     <div class="nav-links" id="nav-links">
-      <a href="#hero">Home</a>
-      <a href="#about">Tentang</a>
-      <a href="#platforms">Platform</a>
-      <a href="#websites">Website</a>
-      <a href="#products">Produk</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Kontak</a>
+      <a href="#hero" data-link="hero">Home</a>
+      <a href="#about" data-link="about">Tentang</a>
+      <a href="#platforms" data-link="platforms">Platform</a>
+      <a href="#websites" data-link="websites">Website</a>
+      <a href="#how" data-link="how">Cara Order</a>
+      <a href="#products" data-link="products">Produk</a>
+      <a href="#faq" data-link="faq">FAQ</a>
+      <a href="#contact" data-link="contact">Kontak</a>
     </div>
     <div class="nav-actions">
+      <button class="icon-btn" id="share-btn" title="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
       <button class="icon-btn" id="theme-toggle" title="Ganti tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
       <button class="icon-btn" id="admin-open-btn" title="Admin"><i class="fa-solid fa-lock"></i></button>
       <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
@@ -338,64 +736,121 @@
         <a href="#products" class="btn btn-primary"><i class="fa-solid fa-shopping-bag"></i> Lihat Produk</a>
         <a href="#contact" class="btn"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</a>
       </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-platforms">0</strong><span>Platform</span></div>
+        <div class="hero-stat"><strong id="stat-products">0</strong><span>Produk</span></div>
+        <div class="hero-stat"><strong id="stat-websites">0</strong><span>Website</span></div>
+        <div class="hero-stat"><strong id="stat-testimonials">0</strong><span>Testimoni</span></div>
+      </div>
     </div>
   </section>
 
   <section id="about">
     <div class="container">
-      <h2 class="section-title">Tentang Saya</h2>
-      <p class="section-sub">Kenalan yuk</p>
-      <div class="card" style="max-width:800px; margin:0 auto; padding:1.8rem;">
-        <p id="about-text" style="font-size:1.08rem; text-align:center;">Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.</p>
+      <h2 class="section-title reveal">Tentang Saya</h2>
+      <p class="section-sub reveal">Kenalan yuk</p>
+      <div class="card reveal" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        <p id="about-text" style="font-size: 1.1rem; text-align: center;">Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.</p>
       </div>
     </div>
   </section>
 
   <section id="platforms">
     <div class="container">
-      <h2 class="section-title">Platform Saya</h2>
-      <p class="section-sub">Terhubung dengan saya di berbagai platform</p>
-      <div class="grid grid-3" id="platforms-grid"></div>
+      <h2 class="section-title reveal">Platform Saya</h2>
+      <p class="section-sub reveal">Terhubung dengan saya di berbagai platform</p>
+      <div class="grid grid-3" id="platforms-grid">
+        <div class="skeleton-card"><div class="skeleton s-1"></div><div class="skeleton s-3"></div></div>
+        <div class="skeleton-card"><div class="skeleton s-1"></div><div class="skeleton s-3"></div></div>
+        <div class="skeleton-card"><div class="skeleton s-1"></div><div class="skeleton s-3"></div></div>
+      </div>
     </div>
   </section>
 
   <section id="websites">
     <div class="container">
-      <h2 class="section-title">Website dan Toko Saya</h2>
-      <p class="section-sub">Kunjungi website dan toko digital saya</p>
-      <div class="grid grid-3" id="websites-grid"></div>
+      <h2 class="section-title reveal">Website dan Toko Saya</h2>
+      <p class="section-sub reveal">Kunjungi website dan toko digital saya</p>
+      <div class="grid grid-3" id="websites-grid">
+        <div class="skeleton-card"><div class="skeleton s-2"></div><div class="skeleton s-1"></div><div class="skeleton s-3"></div></div>
+        <div class="skeleton-card"><div class="skeleton s-2"></div><div class="skeleton s-1"></div><div class="skeleton s-3"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title reveal">Cara Order</h2>
+      <p class="section-sub reveal">Tiga langkah mudah untuk memesan</p>
+      <div class="steps">
+        <div class="step card reveal">
+          <div class="step-num">1</div>
+          <h3>Pilih Produk</h3>
+          <p>Lihat daftar produk dan pilih yang kamu butuhkan.</p>
+        </div>
+        <div class="step card reveal">
+          <div class="step-num">2</div>
+          <h3>Isi Form Order</h3>
+          <p>Klik tombol Pesan, isi nama dan kontak kamu.</p>
+        </div>
+        <div class="step card reveal">
+          <div class="step-num">3</div>
+          <h3>Konfirmasi Bayar</h3>
+          <p>Admin akan menghubungi kamu untuk konfirmasi dan pembayaran.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="products">
     <div class="container">
-      <h2 class="section-title">Produk dan Layanan</h2>
-      <p class="section-sub">Pilih produk yang kamu butuhkan</p>
-      <div class="product-filters" id="product-filters"></div>
-      <div class="grid grid-3" id="products-grid"></div>
+      <h2 class="section-title reveal">Produk dan Layanan</h2>
+      <p class="section-sub reveal">Pilih produk yang kamu butuhkan</p>
+      <div class="product-toolbar reveal">
+        <div class="product-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="product-search" placeholder="Cari produk..." />
+        </div>
+        <select class="product-sort" id="product-sort">
+          <option value="order_index">Urut: Rekomendasi</option>
+          <option value="price-asc">Harga Termurah</option>
+          <option value="price-desc">Harga Termahal</option>
+          <option value="name">Nama A-Z</option>
+        </select>
+      </div>
+      <div class="product-filters reveal" id="product-filters"></div>
+      <div class="grid grid-3" id="products-grid">
+        <div class="skeleton-card"><div class="skeleton s-2"></div><div class="skeleton s-1"></div><div class="skeleton s-3"></div><div class="skeleton s-4"></div></div>
+        <div class="skeleton-card"><div class="skeleton s-2"></div><div class="skeleton s-1"></div><div class="skeleton s-3"></div><div class="skeleton s-4"></div></div>
+        <div class="skeleton-card"><div class="skeleton s-2"></div><div class="skeleton s-1"></div><div class="skeleton s-3"></div><div class="skeleton s-4"></div></div>
+      </div>
     </div>
   </section>
 
   <section id="testimonials">
     <div class="container">
-      <h2 class="section-title">Apa Kata Mereka</h2>
-      <p class="section-sub">Testimoni dari pelanggan setia</p>
-      <div class="grid grid-3" id="testimonials-grid"></div>
+      <h2 class="section-title reveal">Apa Kata Mereka</h2>
+      <p class="section-sub reveal">Testimoni dari pelanggan setia</p>
+      <div class="testimonial-scroll" id="testimonials-grid"></div>
     </div>
   </section>
 
   <section id="faq">
     <div class="container">
-      <h2 class="section-title">FAQ</h2>
-      <p class="section-sub">Pertanyaan yang sering ditanyakan</p>
-      <div id="faq-list" style="max-width:800px; margin:0 auto;"></div>
+      <h2 class="section-title reveal">FAQ</h2>
+      <p class="section-sub reveal">Pertanyaan yang sering ditanyakan</p>
+      <div class="faq-search reveal">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="faq-search" placeholder="Cari pertanyaan..." />
+      </div>
+      <div id="faq-list" style="max-width: 800px; margin: 0 auto;"></div>
     </div>
   </section>
 
   <section id="contact">
     <div class="container">
-      <h2 class="section-title">Hubungi Saya</h2>
-      <p class="section-sub">Ada pertanyaan? Jangan ragu menghubungi saya</p>
+      <h2 class="section-title reveal">Hubungi Saya</h2>
+      <p class="section-sub reveal">Ada pertanyaan? Jangan ragu menghubungi saya</p>
       <div class="contact-grid" id="contact-grid"></div>
     </div>
   </section>
@@ -403,22 +858,55 @@
 
 <footer>
   <div class="container">
-    <p>&copy; <span id="year"></span> <span id="site-name-footer">Zyan Studio</span> - Made with care</p>
-    <p style="margin-top:0.35rem; font-size:0.82rem;">Handcrafted with Supabase + Telegram Bot</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Zyan Studio</h4>
+        <p style="font-size: 0.88rem;">Portfolio, platform, dan toko digital terpercaya.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="#hero">Home</a>
+        <a href="#about">Tentang</a>
+        <a href="#platforms">Platform</a>
+        <a href="#products">Produk</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <p style="font-size: 0.88rem; line-height: 1.9;">Token AI<br/>VPS &amp; Hosting<br/>Domain<br/>Top Up Game</p>
+      </div>
+      <div class="footer-col">
+        <h4>Terhubung</h4>
+        <a href="https://wa.me/6285166509026" target="_blank">WhatsApp</a>
+        <a href="https://t.me/Faanzy18" target="_blank">Telegram</a>
+        <a href="https://github.com/faanzylosttt" target="_blank">GitHub</a>
+        <a href="https://tiktok.com/@zyanox.studio" target="_blank">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> <span id="site-name-footer">Zyan Studio</span> - Made with care</p>
+      <p style="margin-top: 0.3rem; font-size: 0.8rem;">Handcrafted with Supabase + Telegram Bot</p>
+    </div>
   </div>
 </footer>
 
 <div id="floating-btns">
-  <a href="https://wa.me/6285166509026" target="_blank" class="icon-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-  <a href="https://t.me/Faanzy18" target="_blank" class="icon-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  <a href="https://wa.me/6285166509026" target="_blank" class="icon-btn wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="https://t.me/Faanzy18" target="_blank" class="icon-btn tg" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
   <button class="icon-btn" id="back-to-top" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
 </div>
 
 <div id="toast-container"></div>
 
+<!-- ORDER MODAL -->
 <div id="order-modal" class="modal-overlay">
   <div class="modal-box">
-    <h3 id="order-modal-title">Pesan Produk</h3>
+    <div class="modal-head">
+      <h3 id="order-modal-title">Pesan Produk</h3>
+      <button class="modal-close" id="order-cancel-x"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="order-product-preview" style="margin-bottom: 1rem;"></div>
     <div class="form-grid">
       <div class="field full"><label>Nama</label><input id="order-name" placeholder="Nama kamu"/></div>
       <div class="field full"><label>Kontak (WA/Telegram)</label><input id="order-contact" placeholder="08xxx atau @username"/></div>
@@ -426,11 +914,23 @@
     </div>
     <div class="modal-actions">
       <button class="btn btn-sm" id="order-cancel-btn">Batal</button>
-      <button class="btn btn-primary btn-sm" id="order-submit-btn">Kirim Pesanan</button>
+      <button class="btn btn-primary btn-sm" id="order-submit-btn"><i class="fa-solid fa-paper-plane"></i> Kirim Pesanan</button>
     </div>
   </div>
 </div>
 
+<!-- QUICKVIEW MODAL -->
+<div id="quickview-modal" class="modal-overlay">
+  <div class="modal-box modal-wide">
+    <div class="modal-head">
+      <h3 id="quickview-title">Produk</h3>
+      <button class="modal-close" id="quickview-close-x"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="quickview-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
 <div id="admin-panel">
   <div id="admin-login" class="admin-login-wrap">
     <div class="login-box">
@@ -438,11 +938,13 @@
       <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="admin@zyanstudio.com"/></div>
       <div class="field" style="margin-top:0.7rem;"><label>Password</label><input type="password" id="login-password" placeholder="Password"/></div>
       <div class="btn-row" style="flex-direction:column;">
-        <button class="btn btn-primary" id="login-btn"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
-        <button class="btn" id="signup-btn"><i class="fa-solid fa-user-plus"></i> Daftar (pertama kali)</button>
-        <button class="btn" id="login-close-btn"><i class="fa-solid fa-xmark"></i> Tutup</button>
+        <button class="btn btn-primary btn-block" id="login-btn"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+        <button class="btn btn-block" id="signup-btn"><i class="fa-solid fa-user-plus"></i> Daftar (pertama kali)</button>
+        <button class="btn btn-block" id="login-close-btn"><i class="fa-solid fa-xmark"></i> Tutup</button>
       </div>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.9rem; text-align:center;">Jika signup gagal karena email verifikasi, buat user lewat Supabase Dashboard - Authentication - Users - Add user.</p>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.9rem; text-align:center;">
+        Jika signup gagal karena email verifikasi, buat user lewat Supabase Dashboard - Authentication - Users - Add user.
+      </p>
     </div>
   </div>
 
@@ -452,6 +954,7 @@
         <h2>Admin Dashboard</h2>
         <div class="admin-topbar-actions">
           <span class="admin-user-badge" id="admin-email-display"></span>
+          <button class="btn btn-sm" id="admin-preview-btn" title="Lihat website"><i class="fa-solid fa-eye"></i></button>
           <button class="btn btn-sm" id="admin-refresh-btn" title="Refresh"><i class="fa-solid fa-rotate"></i></button>
           <button class="btn btn-sm" id="admin-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
           <button class="btn btn-sm" id="admin-close-btn"><i class="fa-solid fa-xmark"></i></button>
@@ -470,7 +973,7 @@
           <button class="admin-tab" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</button>
           <button class="admin-tab" data-tab="telegram"><i class="fa-brands fa-telegram"></i> Telegram</button>
           <button class="admin-tab" data-tab="activity"><i class="fa-solid fa-list-check"></i> Activity</button>
-          <button class="admin-tab" data-tab="sql"><i class="fa-solid fa-database"></i> SQL Setup</button>
+          <button class="admin-tab" data-tab="tools"><i class="fa-solid fa-wrench"></i> Tools</button>
         </aside>
 
         <div class="admin-main" id="admin-content"></div>
@@ -482,99 +985,155 @@
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script>
+/* ================================================
+   ZYAN STUDIO - APP
+   ================================================ */
 const CFG = window.APP_CONFIG;
 const db = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
 
 const state = {
-  platforms: [], websites: [], products: [], testimonials: [], faqs: [], settings: {},
-  user: null, activeTab: 'overview', activeCategory: 'all',
+  platforms: [], websites: [], products: [], testimonials: [], faqs: [],
+  orders: [], activity: [], settings: {},
+  user: null, activeTab: 'overview',
+  activeCategory: 'all',
+  productQuery: '', productSort: 'order_index',
+  faqQuery: '',
   editing: { platform: null, website: null, product: null },
   dbError: null,
-  orderProductId: null
+  orderProductId: null, quickViewId: null,
+  pagination: { platforms: 1, websites: 1, products: 1, orders: 1, testimonials: 1, faqs: 1, activity: 1 },
+  search: { platforms: '', websites: '', products: '', orders: '', testimonials: '', faqs: '', activity: '' },
+  sort: { platforms: 'order_index', websites: 'order_index', products: 'order_index', orders: 'created_at', testimonials: 'created_at', faqs: 'order_index' },
+  selected: { platforms: new Set(), websites: new Set(), products: new Set(), testimonials: new Set(), faqs: new Set() },
+  orderStatusFilter: 'all',
+  activityFilter: 'all',
+  lastRefresh: null
 };
 
-const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+const SORT_OPTIONS = {
+  platforms: [{ v: 'order_index', l: 'Order' }, { v: 'name', l: 'Nama' }, { v: 'created_at', l: 'Terbaru' }],
+  websites: [{ v: 'order_index', l: 'Order' }, { v: 'name', l: 'Nama' }, { v: 'created_at', l: 'Terbaru' }],
+  products: [{ v: 'order_index', l: 'Order' }, { v: 'name', l: 'Nama' }, { v: 'price', l: 'Harga' }, { v: 'stock', l: 'Stok' }, { v: 'created_at', l: 'Terbaru' }],
+  orders: [{ v: 'created_at', l: 'Terbaru' }, { v: 'name', l: 'Nama' }, { v: 'status', l: 'Status' }],
+  testimonials: [{ v: 'created_at', l: 'Terbaru' }, { v: 'name', l: 'Nama' }, { v: 'rating', l: 'Rating' }],
+  faqs: [{ v: 'order_index', l: 'Order' }, { v: 'question', l: 'Pertanyaan' }, { v: 'created_at', l: 'Terbaru' }],
+  activity: [{ v: 'created_at', l: 'Terbaru' }, { v: 'action', l: 'Aksi' }]
+};
 
-let lastToast = { msg: '', time: 0 };
+const SEARCH_FIELDS = {
+  platforms: ['name', 'description', 'url', 'category'],
+  websites: ['name', 'description', 'url', 'category'],
+  products: ['name', 'description', 'category'],
+  orders: ['name', 'contact', 'product_name', 'notes', 'status'],
+  testimonials: ['name', 'text'],
+  faqs: ['question', 'answer'],
+  activity: ['action']
+};
+
+/* ============ HELPERS ============ */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+const fmtDate = (d) => { try { return new Date(d).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }); } catch { return String(d || ''); } };
+
+let lastToast = { msg: '', t: 0 };
 function toast(msg, type = 'info') {
   const now = Date.now();
-  if (msg === lastToast.msg && now - lastToast.time < 1500) return;
-  lastToast = { msg, time: now };
-  const container = $('#toast-container');
-  while (container.children.length >= 3) container.firstChild.remove();
+  if (msg === lastToast.msg && now - lastToast.t < 1500) return;
+  lastToast = { msg, t: now };
+  const c = $('#toast-container');
+  while (c.children.length >= 3) c.firstChild.remove();
   const el = document.createElement('div');
   el.className = `toast ${type}`;
   const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
   el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${esc(msg)}</span>`;
-  container.appendChild(el);
+  c.appendChild(el);
   setTimeout(() => el.remove(), 3200);
 }
-
-function formatError(err, fallback = 'Terjadi kesalahan') {
-  if (!err) return fallback;
-  if (typeof err === 'string') return err;
-  return err.message || err.details || err.hint || err.error_description || fallback;
+function fmtError(e, f = 'Terjadi kesalahan') {
+  if (!e) return f;
+  if (typeof e === 'string') return e;
+  return e.message || e.details || e.hint || e.error_description || f;
 }
-
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
 async function logActivity(action, details = {}) {
   try { await db.from('activity_log').insert({ action, details }); } catch (_) {}
 }
+async function copyText(text, label = 'Teks') {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    toast(`${label} disalin`, 'success');
+  } catch (e) { toast('Gagal menyalin', 'error'); }
+}
+window.copyText = copyText;
 
-/* THEME */
-function applyTheme(theme) {
-  const root = document.documentElement;
-  if (theme === 'auto') root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+/* ============ THEME ============ */
+function applyTheme(t) {
+  const r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme');
+  else r.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
   const icon = $('#theme-toggle i');
-  icon.className = theme === 'dark' ? 'fa-solid fa-moon' : theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-circle-half-stroke';
+  icon.className = t === 'dark' ? 'fa-solid fa-moon' : t === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-circle-half-stroke';
 }
 function cycleTheme() {
   const cur = localStorage.getItem('theme') || 'auto';
-  const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
-  applyTheme(next);
-  toast(`Tema: ${next}`);
+  const nxt = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+  applyTheme(nxt);
+  toast(`Tema: ${nxt}`);
 }
 
-/* DATA LOAD */
+/* ============ DATA LOAD ============ */
 async function loadAllData() {
   state.dbError = null;
   try {
-    const [plats, sites, prods, tests, faqs, setts] = await Promise.all([
+    const [plats, sites, prods, tests, faqs, setts, orders, acts] = await Promise.all([
       db.from('platforms').select('*').order('order_index', { ascending: true }),
       db.from('websites').select('*').order('order_index', { ascending: true }),
       db.from('products').select('*').order('order_index', { ascending: true }),
       db.from('testimonials').select('*').order('created_at', { ascending: false }),
       db.from('faqs').select('*').order('order_index', { ascending: true }),
-      db.from('settings').select('*')
+      db.from('settings').select('*'),
+      db.from('orders').select('*').order('created_at', { ascending: false }).limit(200),
+      db.from('activity_log').select('*').order('created_at', { ascending: false }).limit(100)
     ]);
-
-    const firstError = [plats, sites, prods, tests, faqs, setts].find(r => r.error)?.error;
-    if (firstError) {
-      state.dbError = formatError(firstError, 'Gagal membaca database');
-      console.warn('DB read error:', firstError);
-    }
+    const errs = [plats, sites, prods, tests, faqs, setts, orders, acts];
+    const firstErr = errs.find(r => r.error)?.error;
+    if (firstErr) state.dbError = fmtError(firstErr, 'Gagal membaca database');
 
     state.platforms = plats.data || [];
     state.websites = sites.data || [];
     state.products = prods.data || [];
     state.testimonials = tests.data || [];
     state.faqs = faqs.data || [];
+    state.orders = orders.data || [];
+    state.activity = acts.data || [];
     state.settings = {};
     (setts.data || []).forEach(s => { state.settings[s.key] = s.value; });
+    state.lastRefresh = new Date();
   } catch (e) {
-    state.dbError = formatError(e, 'Koneksi database gagal');
-    console.warn('DB exception:', e);
+    state.dbError = fmtError(e, 'Koneksi database gagal');
   }
 }
 
-/* PUBLIC RENDER */
+/* ============ PUBLIC RENDER ============ */
 function renderHero() {
-  const s = state.settings;
-  const site = CFG.SITE;
+  const s = state.settings, site = CFG.SITE;
   $('#hero-name').textContent = s.hero_name || 'Zyan';
   $('#hero-tagline').textContent = s.hero_tagline || site.tagline;
   $('#hero-desc').textContent = s.hero_desc || site.description;
@@ -584,17 +1143,22 @@ function renderHero() {
   $('#site-name-nav').textContent = name;
   $('#site-name-footer').textContent = name;
   document.title = `${name} - Portfolio & Digital Services`;
+
+  $('#stat-platforms').textContent = state.platforms.filter(p => p.visible !== false).length;
+  $('#stat-products').textContent = state.products.filter(p => p.visible !== false).length;
+  $('#stat-websites').textContent = state.websites.filter(p => p.visible !== false).length;
+  $('#stat-testimonials').textContent = state.testimonials.filter(t => t.visible !== false).length;
 }
 
 function renderPlatforms() {
   const grid = $('#platforms-grid');
-  const list = state.platforms;
+  const list = state.platforms.filter(p => p.visible !== false);
   if (!list.length) {
-    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>';
+    grid.innerHTML = '<div class="card empty-state" style="grid-column:1/-1"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>';
     return;
   }
   grid.innerHTML = list.map(p => `
-    <a href="${esc(p.url)}" target="_blank" rel="noopener" class="card platform-card">
+    <a href="${esc(p.url)}" target="_blank" rel="noopener" class="card platform-card reveal" data-platform-id="${Number(p.id)}">
       <div class="platform-icon"><i class="${esc(p.icon || 'fa-solid fa-link')}"></i></div>
       <div class="platform-info">
         <h3>${esc(p.name)}</h3>
@@ -602,43 +1166,74 @@ function renderPlatforms() {
       </div>
     </a>
   `).join('');
+  $$('.platform-card').forEach(a => {
+    a.addEventListener('click', () => {
+      const id = a.dataset.platformId;
+      if (id) db.rpc('increment_platform_clicks', { pid: Number(id) }).then(() => {}, () => {});
+    });
+  });
 }
 
 function renderWebsites() {
   const grid = $('#websites-grid');
-  const list = state.websites;
+  const list = state.websites.filter(w => w.visible !== false);
   if (!list.length) {
-    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>';
+    grid.innerHTML = '<div class="card empty-state" style="grid-column:1/-1"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>';
     return;
   }
   grid.innerHTML = list.map(w => `
-    <div class="card website-card">
+    <div class="card website-card reveal" data-website-id="${Number(w.id)}">
       <div class="platform-icon"><i class="${esc(w.icon || 'fa-solid fa-globe')}"></i></div>
       <h3>${esc(w.name)}</h3>
       <p>${esc(w.description || '')}</p>
-      <a href="${esc(w.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi</a>
+      <a href="${esc(w.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-website-link="${Number(w.id)}">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi
+      </a>
     </div>
   `).join('');
+  $$('[data-website-link]').forEach(a => {
+    a.addEventListener('click', () => {
+      const id = a.dataset.websiteLink;
+      if (id) db.rpc('increment_website_clicks', { wid: Number(id) }).then(() => {}, () => {});
+    });
+  });
 }
 
 function renderProducts() {
   const grid = $('#products-grid');
-  const cats = ['all', ...new Set(state.products.map(p => p.category).filter(Boolean))];
+  const cats = ['all', ...new Set(state.products.filter(p => p.visible !== false).map(p => p.category).filter(Boolean))];
   $('#product-filters').innerHTML = cats.map(c => `
     <button class="filter-chip ${c === state.activeCategory ? 'active' : ''}" data-cat="${esc(c)}">${c === 'all' ? 'Semua' : esc(c)}</button>
   `).join('');
   $$('#product-filters .filter-chip').forEach(btn => {
     btn.onclick = () => { state.activeCategory = btn.dataset.cat; renderProducts(); };
   });
-  const filtered = state.activeCategory === 'all'
-    ? state.products
-    : state.products.filter(p => p.category === state.activeCategory);
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-box-open"></i><p>Belum ada produk</p></div>';
+
+  let list = state.products.filter(p => p.visible !== false);
+  if (state.activeCategory !== 'all') list = list.filter(p => p.category === state.activeCategory);
+  if (state.productQuery) {
+    const q = state.productQuery.toLowerCase();
+    list = list.filter(p =>
+      String(p.name || '').toLowerCase().includes(q) ||
+      String(p.description || '').toLowerCase().includes(q) ||
+      String(p.category || '').toLowerCase().includes(q)
+    );
+  }
+  switch (state.productSort) {
+    case 'price-asc': list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0)); break;
+    case 'price-desc': list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0)); break;
+    case 'name': list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''))); break;
+    default: list.sort((a, b) => (Number(a.order_index) || 0) - (Number(b.order_index) || 0));
+  }
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="card empty-state" style="grid-column:1/-1"><i class="fa-solid fa-box-open"></i><p>Tidak ada produk yang cocok</p></div>';
     return;
   }
-  grid.innerHTML = filtered.map(p => `
-    <div class="card product-card">
+  grid.innerHTML = list.map(p => {
+    const stock = Number(p.stock) || 0;
+    return `
+    <div class="card product-card reveal" data-product-id="${Number(p.id)}">
       ${p.featured ? '<span class="badge-featured">Unggulan</span>' : ''}
       <div class="product-img">
         ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : '<i class="fa-solid fa-box"></i>'}
@@ -647,24 +1242,56 @@ function renderProducts() {
       <p>${esc(p.description || '')}</p>
       <div class="product-meta">
         <span class="product-price">${rupiah(p.price)}</span>
-        <span class="product-stock">${Number(p.stock) > 0 ? `Stok: ${esc(p.stock)}` : 'Habis'}</span>
+        <span class="product-stock ${stock > 0 && stock <= 5 ? 'low' : ''}">${stock > 0 ? `Stok: ${stock}` : 'Habis'}</span>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="openOrderModal(${Number(p.id)})"><i class="fa-solid fa-cart-plus"></i> Pesan</button>
+      <div class="product-actions">
+        <button class="btn btn-primary btn-sm" style="flex:1" onclick="openOrderModal(${Number(p.id)})">
+          <i class="fa-solid fa-cart-plus"></i> Pesan
+        </button>
+        <button class="btn btn-sm" onclick="openQuickView(${Number(p.id)})" title="Lihat detail">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
     </div>
-  `).join('');
+    `;
+  }).join('');
 }
+
+window.openQuickView = (id) => {
+  const p = state.products.find(x => Number(x.id) === Number(id));
+  if (!p) return;
+  state.quickViewId = id;
+  $('#quickview-title').textContent = p.name;
+  const stock = Number(p.stock) || 0;
+  $('#quickview-body').innerHTML = `
+    <div class="quickview-img">
+      ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : '<i class="fa-solid fa-box"></i>'}
+    </div>
+    <p style="color:var(--text-muted); margin-bottom:0.5rem;">${esc(p.description || '')}</p>
+    <div class="quickview-price">${rupiah(p.price)}</div>
+    <p style="font-size:0.9rem; color:var(--text-muted);">${p.category ? `Kategori: ${esc(p.category)} - ` : ''}${stock > 0 ? `Stok: ${stock}` : 'Habis'}</p>
+    <div class="modal-actions">
+      <button class="btn btn-sm" onclick="copyText('${esc(p.name).replace(/'/g, '&#39;')}', 'Nama produk')"><i class="fa-solid fa-copy"></i> Salin nama</button>
+      <button class="btn btn-primary btn-sm" onclick="closeQuickView(); openOrderModal(${Number(p.id)})"><i class="fa-solid fa-cart-plus"></i> Pesan Sekarang</button>
+    </div>
+  `;
+  $('#quickview-modal').classList.add('open');
+  db.rpc('increment_product_views', { prid: Number(id) }).then(() => {}, () => {});
+};
+window.closeQuickView = () => { $('#quickview-modal').classList.remove('open'); state.quickViewId = null; };
 
 function renderTestimonials() {
   const grid = $('#testimonials-grid');
-  if (!state.testimonials.length) {
-    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>';
+  const list = state.testimonials.filter(t => t.visible !== false);
+  if (!list.length) {
+    grid.innerHTML = '<div class="card empty-state" style="flex:1"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>';
     return;
   }
-  grid.innerHTML = state.testimonials.map(t => {
+  grid.innerHTML = list.map(t => {
     const r = Math.max(1, Math.min(5, Number(t.rating) || 5));
     const stars = '<i class="fa-solid fa-star"></i>'.repeat(r) + '<i class="fa-regular fa-star"></i>'.repeat(5 - r);
     return `
-      <div class="card testimonial-card">
+      <div class="card testimonial-card reveal">
         <div class="stars">${stars}</div>
         <p>"${esc(t.text)}"</p>
         <div class="author">
@@ -678,12 +1305,17 @@ function renderTestimonials() {
 
 function renderFaqs() {
   const list = $('#faq-list');
-  if (!state.faqs.length) {
-    list.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-circle-question"></i><p>Belum ada FAQ</p></div>';
+  let items = state.faqs.filter(f => f.visible !== false);
+  if (state.faqQuery) {
+    const q = state.faqQuery.toLowerCase();
+    items = items.filter(f => String(f.question || '').toLowerCase().includes(q) || String(f.answer || '').toLowerCase().includes(q));
+  }
+  if (!items.length) {
+    list.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-circle-question"></i><p>Tidak ada FAQ yang cocok</p></div>';
     return;
   }
-  list.innerHTML = state.faqs.map(f => `
-    <div class="faq-item">
+  list.innerHTML = items.map(f => `
+    <div class="faq-item reveal">
       <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
         <span>${esc(f.question)}</span>
         <i class="fa-solid fa-chevron-down"></i>
@@ -694,58 +1326,100 @@ function renderFaqs() {
 }
 
 function renderContact() {
-  const site = CFG.SITE;
-  const s = state.settings;
+  const site = CFG.SITE, s = state.settings;
   const wa = String(s.whatsapp || site.whatsapp).replace(/\D/g, '');
   const tg = String(s.telegram || site.telegram).replace('@', '');
   const email = s.email || site.email;
   $('#contact-grid').innerHTML = `
-    <div class="card contact-card">
+    <div class="card contact-card reveal">
       <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
       <h3>WhatsApp</h3>
-      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">+${esc(wa)}</p>
-      <a href="https://wa.me/${esc(wa)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
+      <p class="contact-value">+${esc(wa)}</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/${esc(wa)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
+        <button class="btn btn-sm" onclick="copyText('${esc(wa)}', 'Nomor WA')" title="Salin nomor"><i class="fa-solid fa-copy"></i></button>
+      </div>
     </div>
-    <div class="card contact-card">
+    <div class="card contact-card reveal">
       <i class="fa-brands fa-telegram" style="color:#0088cc;"></i>
       <h3>Telegram</h3>
-      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">@${esc(tg)}</p>
-      <a href="https://t.me/${esc(tg)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
+      <p class="contact-value">@${esc(tg)}</p>
+      <div class="contact-actions">
+        <a href="https://t.me/${esc(tg)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
+        <button class="btn btn-sm" onclick="copyText('@${esc(tg)}', 'Username Telegram')" title="Salin username"><i class="fa-solid fa-copy"></i></button>
+      </div>
     </div>
-    <div class="card contact-card">
+    <div class="card contact-card reveal">
       <i class="fa-solid fa-envelope" style="color:var(--warn);"></i>
       <h3>Email</h3>
-      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">${esc(email)}</p>
-      <a href="mailto:${esc(email)}" class="btn btn-primary btn-sm">Kirim</a>
+      <p class="contact-value">${esc(email)}</p>
+      <div class="contact-actions">
+        <a href="mailto:${esc(email)}" class="btn btn-primary btn-sm">Kirim</a>
+        <button class="btn btn-sm" onclick="copyText('${esc(email)}', 'Email')" title="Salin email"><i class="fa-solid fa-copy"></i></button>
+      </div>
     </div>
   `;
 }
 
 function renderAll() {
-  renderHero();
-  renderPlatforms();
-  renderWebsites();
-  renderProducts();
-  renderTestimonials();
-  renderFaqs();
-  renderContact();
+  renderHero(); renderPlatforms(); renderWebsites();
+  renderProducts(); renderTestimonials(); renderFaqs(); renderContact();
+  setupReveal();
 }
 
-/* ORDER MODAL PUBLIC */
+/* ============ REVEAL OBSERVER ============ */
+let revealObserver = null;
+function setupReveal() {
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+/* ============ ACTIVE NAV ============ */
+function setupActiveNav() {
+  const links = $$('#nav-links a');
+  const map = {};
+  links.forEach(a => { map[a.dataset.link] = a; });
+  const sections = links.map(a => document.getElementById(a.dataset.link)).filter(Boolean);
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        const link = map[e.target.id];
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => obs.observe(s));
+}
+
+/* ============ ORDER MODAL ============ */
 window.openOrderModal = (id) => {
-  const product = state.products.find(p => Number(p.id) === Number(id));
-  if (!product) return toast('Produk tidak ditemukan', 'error');
+  const p = state.products.find(x => Number(x.id) === Number(id));
+  if (!p) return toast('Produk tidak ditemukan', 'error');
   state.orderProductId = id;
-  $('#order-modal-title').textContent = `Pesan: ${product.name} (${rupiah(product.price)})`;
+  $('#order-modal-title').textContent = 'Pesan Produk';
+  $('#order-product-preview').innerHTML = `
+    <div style="padding:0.85rem; background:var(--paper); border:2px solid var(--border); border-radius:var(--radius-sm);">
+      <div style="font-weight:700; font-size:1.05rem;">${esc(p.name)}</div>
+      <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.2rem;">${esc(p.description || '')}</div>
+      <div style="font-family:var(--font-head); font-size:1.5rem; font-weight:700; margin-top:0.4rem;">${rupiah(p.price)}</div>
+    </div>
+  `;
   $('#order-name').value = '';
   $('#order-contact').value = '';
   $('#order-notes').value = '';
   $('#order-modal').classList.add('open');
+  setTimeout(() => $('#order-name').focus(), 100);
 };
-
-function closeOrderModal() {
-  $('#order-modal').classList.remove('open');
-}
+function closeOrderModal() { $('#order-modal').classList.remove('open'); }
 
 async function submitOrder() {
   const product = state.products.find(p => Number(p.id) === Number(state.orderProductId));
@@ -754,7 +1428,6 @@ async function submitOrder() {
   const contact = $('#order-contact').value.trim();
   const notes = $('#order-notes').value.trim();
   if (!name || !contact) return toast('Nama dan kontak wajib diisi', 'error');
-
   const btn = $('#order-submit-btn');
   btn.disabled = true;
   btn.textContent = 'Mengirim...';
@@ -769,12 +1442,12 @@ async function submitOrder() {
     closeOrderModal();
     const wa = String(state.settings.whatsapp || CFG.SITE.whatsapp).replace(/\D/g, '');
     const text = encodeURIComponent(`Halo, saya ${name}. Saya mau pesan ${product.name} (${rupiah(product.price)}). Kontak: ${contact}. Catatan: ${notes || '-'}`);
-    setTimeout(() => window.open(`https://wa.me/${wa}?text=${text}`, '_blank'), 500);
+    setTimeout(() => window.open(`https://wa.me/${wa}?text=${text}`, '_blank'), 400);
   } catch (e) {
-    toast('Gagal kirim pesanan: ' + formatError(e), 'error');
+    toast('Gagal kirim pesanan: ' + fmtError(e), 'error');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Kirim Pesanan';
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesanan';
   }
 }
 
@@ -784,8 +1457,7 @@ async function sendTelegramNotification(message) {
   if (!token || !chatId) return false;
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML' })
     });
     const data = await res.json();
@@ -793,7 +1465,20 @@ async function sendTelegramNotification(message) {
   } catch (_) { return false; }
 }
 
-/* AUTH & ADMIN */
+/* ============ SHARE ============ */
+async function sharePage() {
+  const url = location.href;
+  const title = document.title;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, text: 'Cek website Zyan Studio', url });
+    } else {
+      await copyText(url, 'Link website');
+    }
+  } catch (e) { /* user canceled */ }
+}
+
+/* ============ ADMIN AUTH ============ */
 function openAdmin() {
   $('#admin-panel').classList.add('open');
   document.body.classList.add('admin-open');
@@ -825,17 +1510,15 @@ async function adminLogin() {
   const email = $('#login-email').value.trim();
   const password = $('#login-password').value;
   if (!email || !password) return toast('Isi email dan password', 'error');
-  const btn = $('#login-btn');
-  btn.disabled = true;
+  const btn = $('#login-btn'); btn.disabled = true;
   try {
     const { error } = await db.auth.signInWithPassword({ email, password });
     if (error) throw error;
     toast('Login berhasil', 'success');
     await checkSession();
     logActivity('admin_login');
-  } catch (e) {
-    toast('Login gagal: ' + formatError(e), 'error');
-  } finally { btn.disabled = false; }
+  } catch (e) { toast('Login gagal: ' + fmtError(e), 'error'); }
+  finally { btn.disabled = false; }
 }
 
 async function adminSignup() {
@@ -843,15 +1526,13 @@ async function adminSignup() {
   const password = $('#login-password').value;
   if (!email || !password) return toast('Isi email dan password', 'error');
   if (password.length < 6) return toast('Password minimal 6 karakter', 'error');
-  const btn = $('#signup-btn');
-  btn.disabled = true;
+  const btn = $('#signup-btn'); btn.disabled = true;
   try {
     const { error } = await db.auth.signUp({ email, password });
     if (error) throw error;
-    toast('Akun dibuat. Jika perlu verifikasi, cek email atau konfirmasi lewat Supabase Dashboard', 'success');
-  } catch (e) {
-    toast('Signup gagal: ' + formatError(e), 'error');
-  } finally { btn.disabled = false; }
+    toast('Akun dibuat. Cek email atau konfirmasi via Supabase Dashboard', 'success');
+  } catch (e) { toast('Signup gagal: ' + fmtError(e), 'error'); }
+  finally { btn.disabled = false; }
 }
 
 async function adminLogout() {
@@ -866,579 +1547,602 @@ async function reloadAndRender() {
   await loadAllData();
   renderAll();
 }
-
 async function reloadAllAdmin() {
   await reloadAndRender();
   await renderAdminTab(state.activeTab);
 }
 
-/* ADMIN NAVIGATION */
+/* ============ FILTER / SORT / PAGINATE ============ */
+function getFilteredSorted(table) {
+  const items = [...(state[table] || [])];
+  const q = (state.search[table] || '').toLowerCase();
+  const fields = SEARCH_FIELDS[table] || ['name'];
+  let list = q ? items.filter(it => fields.some(f => String(it[f] || '').toLowerCase().includes(q))) : items;
+  if (table === 'orders' && state.orderStatusFilter !== 'all') {
+    list = list.filter(o => (o.status || 'pending') === state.orderStatusFilter);
+  }
+  if (table === 'activity' && state.activityFilter !== 'all') {
+    list = list.filter(a => (a.action || '') === state.activityFilter);
+  }
+  const sortBy = state.sort[table] || 'order_index';
+  const desc = (table === 'orders' || table === 'testimonials' || table === 'activity') && sortBy === 'created_at';
+  list.sort((a, b) => {
+    const av = a[sortBy], bv = b[sortBy];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    let cmp;
+    if (typeof av === 'number' && typeof bv === 'number') cmp = av - bv;
+    else cmp = String(av).localeCompare(String(bv));
+    return desc ? -cmp : cmp;
+  });
+  return list;
+}
+
+function paginateList(list, page, perPage = 10) {
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const p = Math.min(Math.max(1, page), pages);
+  const start = (p - 1) * perPage;
+  return { items: list.slice(start, start + perPage), page: p, pages, total: list.length, start: list.length ? start + 1 : 0, end: Math.min(start + perPage, list.length) };
+}
+
+window.gotoPage = (table, page) => {
+  state.pagination[table] = page;
+  renderAdminTab(table);
+};
+
+/* ============ ADMIN TAB ROUTER ============ */
 async function renderAdminTab(tab) {
   state.activeTab = tab;
   $$('#admin-tabs .admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   const content = $('#admin-content');
-
-  if (tab === 'orders') {
-    content.innerHTML = '<div class="admin-card empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat orders...</p></div>';
-    content.innerHTML = await renderAdminOrders();
-    return;
-  }
-  if (tab === 'activity') {
-    content.innerHTML = '<div class="admin-card empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat activity...</p></div>';
-    content.innerHTML = await renderAdminActivity();
-    return;
-  }
-
+  content.innerHTML = '<div class="admin-card empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>';
   switch (tab) {
-    case 'overview':
-      content.innerHTML = renderOverview();
-      break;
-    case 'platforms':
-      content.innerHTML = renderAdminPlatforms();
-      bindAdminPlatforms();
-      break;
-    case 'websites':
-      content.innerHTML = renderAdminWebsites();
-      bindAdminWebsites();
-      break;
-    case 'products':
-      content.innerHTML = renderAdminProducts();
-      bindAdminProducts();
-      break;
-    case 'testimonials':
-      content.innerHTML = renderAdminTestimonials();
-      bindAdminTestimonials();
-      break;
-    case 'faqs':
-      content.innerHTML = renderAdminFaqs();
-      bindAdminFaqs();
-      break;
-    case 'settings':
-      content.innerHTML = renderAdminSettings();
-      bindAdminSettings();
-      break;
-    case 'telegram':
-      content.innerHTML = renderAdminTelegram();
-      bindAdminTelegram();
-      break;
-    case 'sql':
-      content.innerHTML = renderAdminSql();
-      bindAdminSql();
-      break;
+    case 'overview': content.innerHTML = renderOverview(); break;
+    case 'platforms': content.innerHTML = renderAdminList('platforms'); bindAdminList('platforms'); break;
+    case 'websites': content.innerHTML = renderAdminList('websites'); bindAdminList('websites'); break;
+    case 'products': content.innerHTML = renderAdminList('products'); bindAdminList('products'); break;
+    case 'orders': content.innerHTML = await renderAdminOrders(); bindAdminOrders(); break;
+    case 'testimonials': content.innerHTML = renderAdminList('testimonials'); bindAdminList('testimonials'); break;
+    case 'faqs': content.innerHTML = renderAdminList('faqs'); bindAdminList('faqs'); break;
+    case 'settings': content.innerHTML = renderAdminSettings(); bindAdminSettings(); break;
+    case 'telegram': content.innerHTML = renderAdminTelegram(); bindAdminTelegram(); break;
+    case 'activity': content.innerHTML = await renderAdminActivity(); bindAdminActivity(); break;
+    case 'tools': content.innerHTML = renderAdminTools(); bindAdminTools(); break;
   }
 }
 
-/* OVERVIEW */
+/* ============ OVERVIEW ============ */
 function renderOverview() {
-  const pendingOrders = 0;
+  const pendingOrders = state.orders.filter(o => (o.status || 'pending') === 'pending').length;
+  const doneOrders = state.orders.filter(o => o.status === 'done').length;
+  const categories = [...new Set(state.products.map(p => p.category).filter(Boolean))];
   const banner = state.dbError
-    ? `<div class="admin-banner"><strong>Peringatan database:</strong> ${esc(state.dbError)}. Pastikan SQL setup sudah dijalankan.</div>`
+    ? `<div class="admin-banner error"><strong>Peringatan:</strong> ${esc(state.dbError)}</div>`
     : '';
   return `
     ${banner}
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-chart-pie"></i> Statistik</h3></div>
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-chart-pie"></i> Statistik</h3>
+        <small style="color:var(--text-muted);">Terakhir: ${state.lastRefresh ? fmtDate(state.lastRefresh) : '-'}</small>
+      </div>
       <div class="stats-grid">
         <div class="stat-card"><div class="num">${state.platforms.length}</div><div class="label">Platforms</div></div>
         <div class="stat-card"><div class="num">${state.websites.length}</div><div class="label">Websites</div></div>
         <div class="stat-card"><div class="num">${state.products.length}</div><div class="label">Products</div></div>
+        <div class="stat-card"><div class="num">${state.orders.length}</div><div class="label">Orders</div></div>
         <div class="stat-card"><div class="num">${state.testimonials.length}</div><div class="label">Testimonials</div></div>
         <div class="stat-card"><div class="num">${state.faqs.length}</div><div class="label">FAQs</div></div>
       </div>
     </div>
-    <div class="admin-card">
-      <h3><i class="fa-solid fa-bolt"></i> Panduan Cepat</h3>
-      <ol style="padding-left:1.2rem; line-height:1.9; margin-top:0.6rem;">
-        <li>Jalankan SQL Setup di tab SQL Setup / Supabase SQL Editor.</li>
-        <li>Tambahkan atau edit link di Platforms dan Websites.</li>
-        <li>Atur produk di tab Products.</li>
-        <li>Atur WhatsApp, Telegram, dan teks situs di Settings.</li>
-        <li>Isi Bot Token dan Chat ID di Telegram untuk notifikasi order.</li>
-      </ol>
-    </div>
-  `;
-}
-
-/* PLATFORMS ADMIN */
-function renderAdminPlatforms() {
-  const e = state.editing.platform;
-  return `
-    <div class="admin-card">
-      <div class="admin-card-head">
-        <h3><i class="fa-solid fa-link"></i> ${e ? 'Edit Platform' : 'Tambah Platform'}</h3>
-        ${e ? `<button class="btn btn-sm" id="plat-cancel-btn">Batal Edit</button>` : ''}
-      </div>
-      <div class="form-grid">
-        <div class="field"><label>Nama</label><input id="plat-name" value="${esc(e?.name || '')}" placeholder="Contoh: WhatsApp"/></div>
-        <div class="field"><label>URL</label><input id="plat-url" value="${esc(e?.url || '')}" placeholder="https://..."/></div>
-        <div class="field"><label>Icon (FontAwesome class)</label><input id="plat-icon" value="${esc(e?.icon || 'fa-solid fa-link')}" placeholder="fa-brands fa-whatsapp"/></div>
-        <div class="field"><label>Kategori</label><input id="plat-cat" value="${esc(e?.category || 'social')}" placeholder="social"/></div>
-        <div class="field full"><label>Deskripsi</label><input id="plat-desc" value="${esc(e?.description || '')}" placeholder="Deskripsi singkat"/></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="plat-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Platform'}</button>
-      </div>
-    </div>
 
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Platform (${state.platforms.length})</h3></div>
-      <div class="admin-list">
-        ${state.platforms.map(p => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong><i class="${esc(p.icon || 'fa-solid fa-link')}"></i> ${esc(p.name)}</strong>
-              <small>${esc(p.url)}</small>
-              <small>${esc(p.description || '')}</small>
-            </div>
-            <div class="admin-item-actions">
-              <button onclick="editPlatform(${Number(p.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
-              <button class="danger" onclick="deletePlatform(${Number(p.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `).join('') || '<div class="empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>'}
-      </div>
-    </div>
-  `;
-}
-
-function bindAdminPlatforms() {
-  const cancel = $('#plat-cancel-btn');
-  if (cancel) cancel.onclick = () => { state.editing.platform = null; renderAdminTab('platforms'); };
-
-  $('#plat-save-btn').onclick = async () => {
-    const name = $('#plat-name').value.trim();
-    const url = $('#plat-url').value.trim();
-    if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
-
-    const payload = {
-      name,
-      url,
-      icon: $('#plat-icon').value.trim() || 'fa-solid fa-link',
-      category: $('#plat-cat').value.trim() || 'social',
-      description: $('#plat-desc').value.trim()
-    };
-
-    const btn = $('#plat-save-btn');
-    btn.disabled = true;
-    try {
-      let res;
-      if (state.editing.platform) {
-        res = await db.from('platforms').update(payload).eq('id', state.editing.platform);
-      } else {
-        payload.order_index = state.platforms.length + 1;
-        res = await db.from('platforms').insert(payload);
-      }
-      if (res.error) throw res.error;
-      toast(state.editing.platform ? 'Platform diperbarui' : 'Platform ditambahkan', 'success');
-      state.editing.platform = null;
-      await reloadAndRender();
-      await renderAdminTab('platforms');
-    } catch (err) {
-      toast('Gagal simpan: ' + formatError(err), 'error');
-    } finally { btn.disabled = false; }
-  };
-}
-
-window.editPlatform = (id) => {
-  const item = state.platforms.find(p => Number(p.id) === Number(id));
-  if (!item) return toast('Data tidak ditemukan', 'error');
-  state.editing.platform = id;
-  renderAdminTab('platforms');
-};
-
-window.deletePlatform = async (id) => {
-  if (!confirm('Hapus platform ini?')) return;
-  try {
-    const { error } = await db.from('platforms').delete().eq('id', id);
-    if (error) throw error;
-    toast('Platform dihapus', 'success');
-    await reloadAndRender();
-    await renderAdminTab('platforms');
-  } catch (err) {
-    toast('Gagal hapus: ' + formatError(err), 'error');
-  }
-};
-
-/* WEBSITES ADMIN */
-function renderAdminWebsites() {
-  const e = state.editing.website;
-  return `
-    <div class="admin-card">
-      <div class="admin-card-head">
-        <h3><i class="fa-solid fa-globe"></i> ${e ? 'Edit Website' : 'Tambah Website'}</h3>
-        ${e ? `<button class="btn btn-sm" id="web-cancel-btn">Batal Edit</button>` : ''}
-      </div>
-      <div class="form-grid">
-        <div class="field"><label>Nama</label><input id="web-name" value="${esc(e?.name || '')}" placeholder="Contoh: Zyan TopUp"/></div>
-        <div class="field"><label>URL</label><input id="web-url" value="${esc(e?.url || '')}" placeholder="https://..."/></div>
-        <div class="field"><label>Icon</label><input id="web-icon" value="${esc(e?.icon || 'fa-solid fa-store')}" placeholder="fa-solid fa-store"/></div>
-        <div class="field"><label>Kategori</label><input id="web-cat" value="${esc(e?.category || 'shop')}" placeholder="shop"/></div>
-        <div class="field full"><label>Deskripsi</label><input id="web-desc" value="${esc(e?.description || '')}" placeholder="Deskripsi singkat"/></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="web-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Website'}</button>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Website (${state.websites.length})</h3></div>
-      <div class="admin-list">
-        ${state.websites.map(w => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong><i class="${esc(w.icon || 'fa-solid fa-globe')}"></i> ${esc(w.name)}</strong>
-              <small>${esc(w.url)}</small>
-              <small>${esc(w.description || '')}</small>
-            </div>
-            <div class="admin-item-actions">
-              <button onclick="editWebsite(${Number(w.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
-              <button class="danger" onclick="deleteWebsite(${Number(w.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `).join('') || '<div class="empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>'}
-      </div>
-    </div>
-  `;
-}
-
-function bindAdminWebsites() {
-  const cancel = $('#web-cancel-btn');
-  if (cancel) cancel.onclick = () => { state.editing.website = null; renderAdminTab('websites'); };
-
-  $('#web-save-btn').onclick = async () => {
-    const name = $('#web-name').value.trim();
-    const url = $('#web-url').value.trim();
-    if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
-
-    const payload = {
-      name,
-      url,
-      icon: $('#web-icon').value.trim() || 'fa-solid fa-globe',
-      category: $('#web-cat').value.trim() || 'shop',
-      description: $('#web-desc').value.trim()
-    };
-
-    const btn = $('#web-save-btn');
-    btn.disabled = true;
-    try {
-      let res;
-      if (state.editing.website) {
-        res = await db.from('websites').update(payload).eq('id', state.editing.website);
-      } else {
-        payload.order_index = state.websites.length + 1;
-        res = await db.from('websites').insert(payload);
-      }
-      if (res.error) throw res.error;
-      toast(state.editing.website ? 'Website diperbarui' : 'Website ditambahkan', 'success');
-      state.editing.website = null;
-      await reloadAndRender();
-      await renderAdminTab('websites');
-    } catch (err) {
-      toast('Gagal simpan: ' + formatError(err), 'error');
-    } finally { btn.disabled = false; }
-  };
-}
-
-window.editWebsite = (id) => {
-  const item = state.websites.find(w => Number(w.id) === Number(id));
-  if (!item) return toast('Data tidak ditemukan', 'error');
-  state.editing.website = id;
-  renderAdminTab('websites');
-};
-
-window.deleteWebsite = async (id) => {
-  if (!confirm('Hapus website ini?')) return;
-  try {
-    const { error } = await db.from('websites').delete().eq('id', id);
-    if (error) throw error;
-    toast('Website dihapus', 'success');
-    await reloadAndRender();
-    await renderAdminTab('websites');
-  } catch (err) {
-    toast('Gagal hapus: ' + formatError(err), 'error');
-  }
-};
-
-/* PRODUCTS ADMIN */
-function renderAdminProducts() {
-  const e = state.editing.product;
-  return `
-    <div class="admin-card">
-      <div class="admin-card-head">
-        <h3><i class="fa-solid fa-box"></i> ${e ? 'Edit Produk' : 'Tambah Produk'}</h3>
-        ${e ? `<button class="btn btn-sm" id="prod-cancel-btn">Batal Edit</button>` : ''}
-      </div>
-      <div class="form-grid">
-        <div class="field"><label>Nama</label><input id="prod-name" value="${esc(e?.name || '')}" placeholder="Token AI Premium"/></div>
-        <div class="field"><label>Harga (Rp)</label><input id="prod-price" type="number" value="${esc(e?.price ?? '')}" placeholder="25000"/></div>
-        <div class="field"><label>Kategori</label><input id="prod-cat" value="${esc(e?.category || '')}" placeholder="AI"/></div>
-        <div class="field"><label>Stok</label><input id="prod-stock" type="number" value="${esc(e?.stock ?? 0)}" placeholder="999"/></div>
-        <div class="field full"><label>Image URL (opsional)</label><input id="prod-img" value="${esc(e?.image_url || '')}" placeholder="https://..."/></div>
-        <div class="field full"><label>Deskripsi</label><textarea id="prod-desc" rows="2">${esc(e?.description || '')}</textarea></div>
-        <div class="field full">
-          <label class="check-row"><input type="checkbox" id="prod-featured" ${e?.featured ? 'checked' : ''}/> Tampilkan sebagai unggulan</label>
+      <h3><i class="fa-solid fa-chart-simple"></i> Status Orders</h3>
+      <div class="chart-bars">
+        <div class="chart-bar-wrap">
+          <div class="chart-bar" style="height:${Math.max(6, (pendingOrders / Math.max(1, state.orders.length)) * 100)}%; background: var(--warn);"></div>
+          <div class="chart-label">Pending<br/><strong>${pendingOrders}</strong></div>
+        </div>
+        <div class="chart-bar-wrap">
+          <div class="chart-bar" style="height:${Math.max(6, (doneOrders / Math.max(1, state.orders.length)) * 100)}%; background: var(--success);"></div>
+          <div class="chart-label">Selesai<br/><strong>${doneOrders}</strong></div>
         </div>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="prod-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Produk'}</button>
+    </div>
+
+    ${categories.length ? `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-tags"></i> Kategori Produk</h3>
+      <div class="category-summary">
+        ${categories.map(c => `<div class="cat-chip">${esc(c)}<strong>${state.products.filter(p => p.category === c).length}</strong></div>`).join('')}
       </div>
+    </div>
+    ` : ''}
+
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Order Terbaru</h3>
+      ${state.orders.slice(0, 5).map(o => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${esc(o.name)} - ${esc(o.product_name || '-')} <span class="badge-status ${o.status === 'done' ? 'badge-done' : 'badge-pending'}">${esc(o.status || 'pending')}</span></strong>
+            <small>${esc(o.contact)} - ${fmtDate(o.created_at)}</small>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada order</div>'}
     </div>
 
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Produk (${state.products.length})</h3></div>
-      <div class="admin-list">
-        ${state.products.map(p => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong>${p.featured ? '<i class="fa-solid fa-star" style="color:var(--warn);"></i>' : ''} ${esc(p.name)}</strong>
-              <small>${rupiah(p.price)} - ${esc(p.category || '-')} - Stok: ${esc(p.stock ?? 0)}</small>
-              <small>${esc(p.description || '')}</small>
-            </div>
-            <div class="admin-item-actions">
-              <button onclick="editProduct(${Number(p.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
-              <button class="danger" onclick="deleteProduct(${Number(p.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
+      <h3><i class="fa-solid fa-list-check"></i> Aktivitas Terbaru</h3>
+      ${state.activity.slice(0, 5).map(a => `
+        <div class="activity-item" style="margin-bottom:0.4rem;">
+          <span class="action">${esc(a.action)}</span>
+          <span class="time"> - ${fmtDate(a.created_at)}</span>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada aktivitas</div>'}
+    </div>
+  `;
+}
+
+/* ============ GENERIC ADMIN LIST ============ */
+function renderAdminList(table) {
+  const e = state.editing[table.replace(/s$/, '')];
+  const editingId = e || null;
+  const data = getFilteredSorted(table);
+  const pg = paginateList(data, state.pagination[table]);
+  const searchVal = state.search[table] || '';
+  const sortVal = state.sort[table];
+  const sortOpts = SORT_OPTIONS[table] || [];
+  const editingItem = editingId ? (state[table] || []).find(x => Number(x.id) === Number(editingId)) : null;
+
+  const hasVisible = (state[table] || []).some(x => 'visible' in x);
+  const hasFeatured = table === 'products';
+
+  const meta = {
+    platforms: { title: 'Platform', singular: 'Platform', fields: [
+      { key: 'name', label: 'Nama', placeholder: 'WhatsApp' },
+      { key: 'url', label: 'URL', placeholder: 'https://...' },
+      { key: 'icon', label: 'Icon (FontAwesome)', placeholder: 'fa-brands fa-whatsapp' },
+      { key: 'category', label: 'Kategori', placeholder: 'social' },
+      { key: 'description', label: 'Deskripsi', placeholder: 'Deskripsi singkat', full: true }
+    ]},
+    websites: { title: 'Website', singular: 'Website', fields: [
+      { key: 'name', label: 'Nama', placeholder: 'Zyan TopUp' },
+      { key: 'url', label: 'URL', placeholder: 'https://...' },
+      { key: 'icon', label: 'Icon', placeholder: 'fa-solid fa-store' },
+      { key: 'category', label: 'Kategori', placeholder: 'shop' },
+      { key: 'description', label: 'Deskripsi', placeholder: 'Deskripsi singkat', full: true }
+    ]},
+    products: { title: 'Produk', singular: 'Produk', fields: [
+      { key: 'name', label: 'Nama', placeholder: 'Token AI Premium' },
+      { key: 'price', label: 'Harga (Rp)', type: 'number', placeholder: '25000' },
+      { key: 'category', label: 'Kategori', placeholder: 'AI' },
+      { key: 'stock', label: 'Stok', type: 'number', placeholder: '999' },
+      { key: 'image_url', label: 'Image URL (opsional)', placeholder: 'https://...', full: true },
+      { key: 'description', label: 'Deskripsi', type: 'textarea', full: true }
+    ]},
+    testimonials: { title: 'Testimoni', singular: 'Testimoni', fields: [
+      { key: 'name', label: 'Nama', placeholder: 'Budi' },
+      { key: 'rating', label: 'Rating (1-5)', type: 'number', placeholder: '5' },
+      { key: 'text', label: 'Testimoni', type: 'textarea', full: true }
+    ]},
+    faqs: { title: 'FAQ', singular: 'FAQ', fields: [
+      { key: 'question', label: 'Pertanyaan', placeholder: 'Bagaimana cara order?', full: true },
+      { key: 'answer', label: 'Jawaban', type: 'textarea', full: true }
+    ]}
+  }[table];
+
+  const iconList = ['fa-solid fa-link','fa-brands fa-whatsapp','fa-brands fa-telegram','fa-brands fa-github','fa-brands fa-threads','fa-brands fa-facebook','fa-brands fa-tiktok','fa-brands fa-instagram','fa-brands fa-youtube','fa-solid fa-globe','fa-solid fa-store','fa-solid fa-gamepad','fa-solid fa-box','fa-solid fa-envelope','fa-solid fa-phone','fa-solid fa-location-dot','fa-solid fa-star','fa-solid fa-heart','fa-solid fa-bolt'];
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-pen"></i> ${editingItem ? 'Edit' : 'Tambah'} ${meta.singular}</h3>
+        ${editingItem ? `<button class="btn btn-sm" data-action="cancel-edit" data-table="${table}">Batal Edit</button>` : ''}
+      </div>
+      <div class="form-grid">
+        ${meta.fields.map(f => `
+          <div class="field ${f.full ? 'full' : ''}">
+            <label>${esc(f.label)}</label>
+            ${f.type === 'textarea'
+              ? `<textarea data-field="${f.key}" rows="2" placeholder="${esc(f.placeholder || '')}">${esc(editingItem?.[f.key] || '')}</textarea>`
+              : `<input data-field="${f.key}" type="${f.type || 'text'}" value="${esc(editingItem?.[f.key] ?? '')}" placeholder="${esc(f.placeholder || '')}" ${f.key === 'icon' ? 'list="icon-datalist"' : ''} />`}
           </div>
-        `).join('') || '<div class="empty-state"><i class="fa-solid fa-box-open"></i><p>Belum ada produk</p></div>'}
+        `).join('')}
+        ${table === 'products' ? `
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" data-field="featured" ${editingItem?.featured ? 'checked' : ''}/> Tampilkan sebagai unggulan</label>
+          </div>
+        ` : ''}
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-action="save" data-table="${table}">
+          <i class="fa-solid fa-floppy-disk"></i> ${editingItem ? 'Simpan Perubahan' : 'Tambah ' + meta.singular}
+        </button>
+      </div>
+      <datalist id="icon-datalist">${iconList.map(i => `<option value="${i}"></option>`).join('')}</datalist>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-list"></i> Daftar ${meta.title} (${data.length})</h3>
+      </div>
+      <div class="admin-toolbar">
+        <input data-search="${table}" placeholder="Cari ${meta.title.toLowerCase()}..." value="${esc(searchVal)}" />
+        <select data-sort="${table}">
+          ${sortOpts.map(o => `<option value="${o.v}" ${sortVal === o.v ? 'selected' : ''}>Urut: ${o.l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="bulk-bar">
+        <label class="check-row"><input type="checkbox" data-select-all="${table}"/> Pilih semua</label>
+        <button class="btn btn-danger btn-sm" data-bulk-delete="${table}" disabled>Hapus terpilih (<span data-selected-count="${table}">${state.selected[table].size}</span>)</button>
+      </div>
+      <div class="admin-list">
+        ${pg.items.map(item => renderAdminRow(table, item, hasVisible, hasFeatured)).join('') || `<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada data</p></div>`}
+      </div>
+      ${renderPagination(table, pg)}
+    </div>
+  `;
+}
+
+function renderAdminRow(table, item, hasVisible, hasFeatured) {
+  const id = Number(item.id);
+  const checked = state.selected[table].has(id);
+  const title = table === 'faqs' ? item.question : item.name;
+  const subtitle = table === 'faqs' ? item.answer : (item.description || item.text || item.url || '');
+  const extra = [];
+  if (table === 'products') extra.push(rupiah(item.price), item.category || '-', `Stok: ${item.stock ?? 0}`);
+  if (table === 'platforms' || table === 'websites') extra.push(item.category || '-');
+  if (table === 'testimonials') extra.push(`${item.rating || 5}/5`);
+  if (table === 'faqs') extra.push(`Order: ${item.order_index || 0}`);
+  if (table === 'platforms') extra.push(`Klik: ${item.clicks ?? 0}`);
+  if (table === 'websites') extra.push(`Klik: ${item.clicks ?? 0}`);
+  if (table === 'products') extra.push(`Lihat: ${item.views ?? 0}`);
+
+  const hidden = item.visible === false;
+
+  return `
+    <div class="admin-item ${hidden ? 'hidden-row' : ''}" data-row-id="${id}">
+      <div class="admin-item-check">
+        <input type="checkbox" data-select-id="${id}" data-table="${table}" ${checked ? 'checked' : ''} />
+      </div>
+      <div class="admin-item-info">
+        <strong>
+          ${item.icon ? `<i class="${esc(item.icon)}"></i>` : ''}
+          ${hasFeatured && item.featured ? '<i class="fa-solid fa-star" style="color:var(--warn);"></i>' : ''}
+          ${esc(title || '(tanpa nama)')}
+          ${hidden ? '<span class="badge-status" style="background:var(--danger); color:#fff; border-color:var(--danger);">Tersembunyi</span>' : ''}
+        </strong>
+        <small>${esc(subtitle)}</small>
+        <small>${esc(extra.filter(Boolean).join(' - '))}</small>
+      </div>
+      <div class="admin-item-actions">
+        <button title="Salin ID" data-action="copy-id" data-id="${id}"><i class="fa-solid fa-hashtag"></i></button>
+        <button title="Duplikat" data-action="duplicate" data-table="${table}" data-id="${id}"><i class="fa-solid fa-clone"></i></button>
+        <button title="Naik" data-action="move-up" data-table="${table}" data-id="${id}"><i class="fa-solid fa-arrow-up"></i></button>
+        <button title="Turun" data-action="move-down" data-table="${table}" data-id="${id}"><i class="fa-solid fa-arrow-down"></i></button>
+        ${hasVisible ? `<button title="${hidden ? 'Tampilkan' : 'Sembunyikan'}" data-action="toggle-visible" data-table="${table}" data-id="${id}" data-current="${item.visible !== false}" class="${hidden ? 'active' : ''}"><i class="fa-solid fa-${hidden ? 'eye-slash' : 'eye'}"></i></button>` : ''}
+        ${hasFeatured ? `<button title="${item.featured ? 'Hapus unggulan' : 'Jadikan unggulan'}" data-action="toggle-featured" data-id="${id}" data-current="${!!item.featured}" class="${item.featured ? 'active' : ''}"><i class="fa-solid fa-star"></i></button>` : ''}
+        <button title="Edit" data-action="edit" data-table="${table}" data-id="${id}"><i class="fa-solid fa-pen"></i></button>
+        <button class="danger" title="Hapus" data-action="delete" data-table="${table}" data-id="${id}"><i class="fa-solid fa-trash"></i></button>
       </div>
     </div>
   `;
 }
 
-function bindAdminProducts() {
-  const cancel = $('#prod-cancel-btn');
-  if (cancel) cancel.onclick = () => { state.editing.product = null; renderAdminTab('products'); };
-
-  $('#prod-save-btn').onclick = async () => {
-    const name = $('#prod-name').value.trim();
-    if (!name) return toast('Nama wajib diisi', 'error');
-
-    const payload = {
-      name,
-      description: $('#prod-desc').value.trim(),
-      price: Number($('#prod-price').value) || 0,
-      image_url: $('#prod-img').value.trim(),
-      category: $('#prod-cat').value.trim(),
-      stock: Number($('#prod-stock').value) || 0,
-      featured: $('#prod-featured').checked
-    };
-
-    const btn = $('#prod-save-btn');
-    btn.disabled = true;
-    try {
-      let res;
-      if (state.editing.product) {
-        res = await db.from('products').update(payload).eq('id', state.editing.product);
-      } else {
-        payload.order_index = state.products.length + 1;
-        res = await db.from('products').insert(payload);
-      }
-      if (res.error) throw res.error;
-      toast(state.editing.product ? 'Produk diperbarui' : 'Produk ditambahkan', 'success');
-      state.editing.product = null;
-      await reloadAndRender();
-      await renderAdminTab('products');
-    } catch (err) {
-      toast('Gagal simpan: ' + formatError(err), 'error');
-    } finally { btn.disabled = false; }
-  };
+function renderPagination(table, pg) {
+  if (pg.pages <= 1) return '';
+  return `
+    <div class="pagination">
+      <button ${pg.page <= 1 ? 'disabled' : ''} onclick="gotoPage('${table}', ${pg.page - 1})"><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+      <span>Halaman ${pg.page} / ${pg.pages} (${pg.start}-${pg.end} dari ${pg.total})</span>
+      <button ${pg.page >= pg.pages ? 'disabled' : ''} onclick="gotoPage('${table}', ${pg.page + 1})">Berikutnya <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  `;
 }
 
-window.editProduct = (id) => {
-  const item = state.products.find(p => Number(p.id) === Number(id));
-  if (!item) return toast('Data tidak ditemukan', 'error');
-  state.editing.product = id;
-  renderAdminTab('products');
-};
+/* ============ ADMIN LIST BINDING ============ */
+function bindAdminList(table) {
+  $$(`[data-search="${table}"]`).forEach(inp => {
+    inp.addEventListener('input', () => {
+      state.search[table] = inp.value;
+      state.pagination[table] = 1;
+      renderAdminTab(table);
+      const newInput = $(`[data-search="${table}"]`);
+      if (newInput) { newInput.focus(); newInput.setSelectionRange(newInput.value.length, newInput.value.length); }
+    });
+  });
+  $$(`[data-sort="${table}"]`).forEach(sel => {
+    sel.addEventListener('change', () => { state.sort[table] = sel.value; renderAdminTab(table); });
+  });
+  $$(`[data-select-all="${table}"]`).forEach(cb => {
+    cb.addEventListener('change', () => {
+      const data = getFilteredSorted(table);
+      const pg = paginateList(data, state.pagination[table]);
+      if (cb.checked) pg.items.forEach(i => state.selected[table].add(Number(i.id)));
+      else pg.items.forEach(i => state.selected[table].delete(Number(i.id)));
+      renderAdminTab(table);
+    });
+  });
+  $$(`[data-select-id]`).forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = Number(cb.dataset.selectId);
+      if (cb.checked) state.selected[table].add(id);
+      else state.selected[table].delete(id);
+      const counter = $(`[data-selected-count="${table}"]`);
+      if (counter) counter.textContent = state.selected[table].size;
+      const btn = $(`[data-bulk-delete="${table}"]`);
+      if (btn) btn.disabled = state.selected[table].size === 0;
+    });
+  });
 
-window.deleteProduct = async (id) => {
-  if (!confirm('Hapus produk ini?')) return;
+  $$('[data-action]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const action = btn.dataset.action;
+      const id = btn.dataset.id ? Number(btn.dataset.id) : null;
+      const tbl = btn.dataset.table || table;
+      if (action === 'cancel-edit') {
+        state.editing[tbl.replace(/s$/, '')] = null;
+        renderAdminTab(tbl);
+      } else if (action === 'save') {
+        await saveItem(tbl, btn);
+      } else if (action === 'edit') {
+        state.editing[tbl.replace(/s$/, '')] = id;
+        renderAdminTab(tbl);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'delete') {
+        await deleteItem(tbl, id);
+      } else if (action === 'duplicate') {
+        await duplicateItem(tbl, id);
+      } else if (action === 'move-up') {
+        await moveItem(tbl, id, 'up');
+      } else if (action === 'move-down') {
+        await moveItem(tbl, id, 'down');
+      } else if (action === 'toggle-visible') {
+        await toggleVisible(tbl, id, btn.dataset.current === 'true');
+      } else if (action === 'toggle-featured') {
+        await toggleFeatured(id, btn.dataset.current === 'true');
+      } else if (action === 'copy-id') {
+        await copyText(String(id), 'ID');
+      }
+    });
+  });
+
+  $$(`[data-bulk-delete="${table}"]`).forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const ids = Array.from(state.selected[table]);
+      if (!ids.length) return;
+      if (!confirm(`Hapus ${ids.length} item terpilih?`)) return;
+      try {
+        const { error } = await db.from(table).delete().in('id', ids);
+        if (error) throw error;
+        state.selected[table].clear();
+        toast(`${ids.length} item dihapus`, 'success');
+        await reloadAndRender();
+        await renderAdminTab(table);
+      } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+    });
+  });
+}
+
+/* ============ GENERIC SAVE / DELETE / MOVE ============ */
+async function saveItem(table, btn) {
+  const meta = {
+    platforms: ['name', 'url', 'icon', 'category', 'description'],
+    websites: ['name', 'url', 'icon', 'category', 'description'],
+    products: ['name', 'price', 'category', 'stock', 'image_url', 'description', 'featured'],
+    testimonials: ['name', 'rating', 'text'],
+    faqs: ['question', 'answer']
+  }[table];
+
+  const payload = {};
+  for (const key of meta) {
+    const input = $(`[data-field="${key}"]`);
+    if (!input) continue;
+    if (input.type === 'checkbox') payload[key] = input.checked;
+    else if (input.type === 'number') payload[key] = Number(input.value) || 0;
+    else payload[key] = input.value.trim();
+  }
+
+  // Validasi
+  const required = { platforms: ['name','url'], websites: ['name','url'], products: ['name'], testimonials: ['name','text'], faqs: ['question','answer'] }[table] || [];
+  for (const r of required) {
+    if (!payload[r]) return toast(`${r} wajib diisi`, 'error');
+  }
+
+  const editingKey = table.replace(/s$/, '');
+  const editingId = state.editing[editingKey];
+
+  btn.disabled = true;
   try {
-    const { error } = await db.from('products').delete().eq('id', id);
+    let res;
+    if (editingId) {
+      res = await db.from(table).update(payload).eq('id', editingId);
+    } else {
+      payload.order_index = (state[table].length || 0) + 1;
+      res = await db.from(table).insert(payload);
+    }
+    if (res.error) throw res.error;
+    toast(editingId ? 'Diperbarui' : 'Ditambahkan', 'success');
+    state.editing[editingKey] = null;
+    await reloadAndRender();
+    await renderAdminTab(table);
+  } catch (e) {
+    toast('Gagal simpan: ' + fmtError(e), 'error');
+  } finally { btn.disabled = false; }
+}
+
+async function deleteItem(table, id) {
+  if (!confirm('Hapus item ini?')) return;
+  try {
+    const { error } = await db.from(table).delete().eq('id', id);
     if (error) throw error;
-    toast('Produk dihapus', 'success');
+    state.selected[table].delete(Number(id));
+    toast('Dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab(table);
+  } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+}
+
+async function duplicateItem(table, id) {
+  const item = state[table].find(x => Number(x.id) === Number(id));
+  if (!item) return;
+  const { id: _id, created_at: _ca, ...rest } = item;
+  rest.order_index = (state[table].length || 0) + 1;
+  if ('name' in rest) rest.name = rest.name + ' (copy)';
+  if ('question' in rest) rest.question = rest.question + ' (copy)';
+  try {
+    const { error } = await db.from(table).insert(rest);
+    if (error) throw error;
+    toast('Diduplikasi', 'success');
+    await reloadAndRender();
+    await renderAdminTab(table);
+  } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+}
+
+async function moveItem(table, id, dir) {
+  const items = [...state[table]].sort((a, b) => (Number(a.order_index) || 0) - (Number(b.order_index) || 0));
+  const idx = items.findIndex(x => Number(x.id) === Number(id));
+  if (idx < 0) return;
+  const target = dir === 'up' ? idx - 1 : idx + 1;
+  if (target < 0 || target >= items.length) return;
+  [items[idx], items[target]] = [items[target], items[idx]];
+  try {
+    await Promise.all(items.map((it, i) => db.from(table).update({ order_index: i }).eq('id', it.id)));
+    toast('Urutan diperbarui', 'success');
+    await reloadAndRender();
+    await renderAdminTab(table);
+  } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+}
+
+async function toggleVisible(table, id, current) {
+  try {
+    const { error } = await db.from(table).update({ visible: !current }).eq('id', id);
+    if (error) throw error;
+    toast(!current ? 'Ditampilkan' : 'Disembunyikan', 'success');
+    await reloadAndRender();
+    await renderAdminTab(table);
+  } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+}
+
+async function toggleFeatured(id, current) {
+  try {
+    const { error } = await db.from('products').update({ featured: !current }).eq('id', id);
+    if (error) throw error;
+    toast(!current ? 'Jadi unggulan' : 'Hapus unggulan', 'success');
     await reloadAndRender();
     await renderAdminTab('products');
-  } catch (err) {
-    toast('Gagal hapus: ' + formatError(err), 'error');
-  }
-};
+  } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+}
 
-/* ORDERS ADMIN */
+/* ============ ORDERS ADMIN ============ */
 async function renderAdminOrders() {
-  const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
-  if (error) {
-    return `<div class="admin-card"><h3><i class="fa-solid fa-cart-shopping"></i> Orders</h3><div class="admin-banner">Gagal memuat orders: ${esc(formatError(error))}</div></div>`;
-  }
-  const orders = data || [];
+  const data = getFilteredSorted('orders');
+  const pg = paginateList(data, state.pagination.orders);
+  const sortOpts = SORT_OPTIONS.orders;
+  const statusFilter = state.orderStatusFilter;
   return `
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-cart-shopping"></i> Orders (${orders.length})</h3></div>
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Orders (${data.length})</h3>
+        <button class="btn btn-sm" id="export-orders-btn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+      </div>
+      <div class="admin-toolbar">
+        <input data-search="orders" placeholder="Cari order..." value="${esc(state.search.orders || '')}" />
+        <select data-sort="orders">
+          ${sortOpts.map(o => `<option value="${o.v}" ${state.sort.orders === o.v ? 'selected' : ''}>Urut: ${o.l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="product-filters" style="justify-content:flex-start; margin-bottom:1rem;">
+        ${['all','pending','done'].map(s => `<button class="filter-chip ${statusFilter === s ? 'active' : ''}" data-order-status="${s}">${s === 'all' ? 'Semua' : s}</button>`).join('')}
+      </div>
       <div class="admin-list">
-        ${orders.map(o => `
+        ${pg.items.map(o => `
           <div class="admin-item">
             <div class="admin-item-info">
               <strong>${esc(o.name)} - ${esc(o.product_name || '-')} <span class="badge-status ${o.status === 'done' ? 'badge-done' : 'badge-pending'}">${esc(o.status || 'pending')}</span></strong>
               <small>Kontak: ${esc(o.contact)}</small>
               <small>Catatan: ${esc(o.notes || '-')}</small>
-              <small>${new Date(o.created_at).toLocaleString('id-ID')}</small>
+              <small>${fmtDate(o.created_at)}</small>
             </div>
             <div class="admin-item-actions">
-              ${o.status !== 'done' ? `<button onclick="markOrderDone(${Number(o.id)})" title="Tandai selesai"><i class="fa-solid fa-check"></i></button>` : ''}
-              <button class="danger" onclick="deleteOrder(${Number(o.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+              <button title="Detail" data-order-detail="${Number(o.id)}"><i class="fa-solid fa-eye"></i></button>
+              ${o.status !== 'done' ? `<button title="Tandai selesai" data-order-done="${Number(o.id)}"><i class="fa-solid fa-check"></i></button>` : ''}
+              <button class="danger" title="Hapus" data-order-delete="${Number(o.id)}"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `).join('') || '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada order</p></div>'}
       </div>
+      ${renderPagination('orders', pg)}
     </div>
   `;
 }
 
-window.markOrderDone = async (id) => {
-  try {
-    const { error } = await db.from('orders').update({ status: 'done' }).eq('id', id);
-    if (error) throw error;
-    toast('Order ditandai selesai', 'success');
-    await renderAdminTab('orders');
-  } catch (e) { toast('Gagal update: ' + formatError(e), 'error'); }
-};
-
-window.deleteOrder = async (id) => {
-  if (!confirm('Hapus order ini?')) return;
-  try {
-    const { error } = await db.from('orders').delete().eq('id', id);
-    if (error) throw error;
-    toast('Order dihapus', 'success');
-    await renderAdminTab('orders');
-  } catch (e) { toast('Gagal hapus: ' + formatError(e), 'error'); }
-};
-
-/* TESTIMONIALS ADMIN */
-function renderAdminTestimonials() {
-  return `
-    <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-plus"></i> Tambah Testimoni</h3></div>
-      <div class="form-grid">
-        <div class="field"><label>Nama</label><input id="test-name" placeholder="Budi"/></div>
-        <div class="field"><label>Rating (1-5)</label><input id="test-rating" type="number" min="1" max="5" value="5"/></div>
-        <div class="field full"><label>Testimoni</label><textarea id="test-text" rows="3"></textarea></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="test-add-btn"><i class="fa-solid fa-plus"></i> Tambah Testimoni</button>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Testimoni (${state.testimonials.length})</h3></div>
-      <div class="admin-list">
-        ${state.testimonials.map(t => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong>${esc(t.name)} (${esc(t.rating || 5)}/5)</strong>
-              <small>${esc(t.text)}</small>
-            </div>
-            <div class="admin-item-actions">
-              <button class="danger" onclick="deleteTestimonial(${Number(t.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `).join('') || '<div class="empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>'}
-      </div>
-    </div>
-  `;
-}
-
-function bindAdminTestimonials() {
-  $('#test-add-btn').onclick = async () => {
-    const name = $('#test-name').value.trim();
-    const text = $('#test-text').value.trim();
-    if (!name || !text) return toast('Isi nama dan testimoni', 'error');
-    const btn = $('#test-add-btn');
-    btn.disabled = true;
-    try {
-      const { error } = await db.from('testimonials').insert({ name, text, rating: Number($('#test-rating').value) || 5 });
-      if (error) throw error;
-      toast('Testimoni ditambahkan', 'success');
-      await reloadAndRender();
-      await renderAdminTab('testimonials');
-    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
-    finally { btn.disabled = false; }
+function bindAdminOrders() {
+  $$('[data-search="orders"]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      state.search.orders = inp.value; state.pagination.orders = 1;
+      renderAdminTab('orders');
+      const n = $('[data-search="orders"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+    });
+  });
+  $$('[data-sort="orders"]').forEach(sel => {
+    sel.addEventListener('change', () => { state.sort.orders = sel.value; renderAdminTab('orders'); });
+  });
+  $$('[data-order-status]').forEach(b => {
+    b.addEventListener('click', () => { state.orderStatusFilter = b.dataset.orderStatus; state.pagination.orders = 1; renderAdminTab('orders'); });
+  });
+  $('#export-orders-btn').onclick = () => {
+    const data = getFilteredSorted('orders');
+    if (!data.length) return toast('Tidak ada order', 'error');
+    const headers = ['id', 'name', 'contact', 'product_name', 'quantity', 'notes', 'status', 'created_at'];
+    const rows = data.map(o => headers.map(h => `"${String(o[h] ?? '').replace(/"/g, '""')}"`).join(','));
+    downloadFile([headers.join(','), ...rows].join('\n'), 'orders.csv', 'text/csv');
+    toast('CSV diunduh', 'success');
   };
-}
-
-window.deleteTestimonial = async (id) => {
-  if (!confirm('Hapus testimoni ini?')) return;
-  try {
-    const { error } = await db.from('testimonials').delete().eq('id', id);
-    if (error) throw error;
-    toast('Testimoni dihapus', 'success');
-    await reloadAndRender();
-    await renderAdminTab('testimonials');
-  } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
-};
-
-/* FAQS ADMIN */
-function renderAdminFaqs() {
-  return `
-    <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-plus"></i> Tambah FAQ</h3></div>
-      <div class="form-grid">
-        <div class="field full"><label>Pertanyaan</label><input id="faq-q" placeholder="Bagaimana cara order?"/></div>
-        <div class="field full"><label>Jawaban</label><textarea id="faq-a" rows="3"></textarea></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="faq-add-btn"><i class="fa-solid fa-plus"></i> Tambah FAQ</button>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar FAQ (${state.faqs.length})</h3></div>
-      <div class="admin-list">
-        ${state.faqs.map(f => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong>${esc(f.question)}</strong>
-              <small>${esc(f.answer)}</small>
-            </div>
-            <div class="admin-item-actions">
-              <button class="danger" onclick="deleteFaq(${Number(f.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `).join('') || '<div class="empty-state"><i class="fa-solid fa-circle-question"></i><p>Belum ada FAQ</p></div>'}
-      </div>
-    </div>
-  `;
-}
-
-function bindAdminFaqs() {
-  $('#faq-add-btn').onclick = async () => {
-    const question = $('#faq-q').value.trim();
-    const answer = $('#faq-a').value.trim();
-    if (!question || !answer) return toast('Isi pertanyaan dan jawaban', 'error');
-    const btn = $('#faq-add-btn');
-    btn.disabled = true;
+  $$('[data-order-done]').forEach(b => b.addEventListener('click', async () => {
     try {
-      const { error } = await db.from('faqs').insert({ question, answer, order_index: state.faqs.length + 1 });
+      const { error } = await db.from('orders').update({ status: 'done' }).eq('id', Number(b.dataset.orderDone));
       if (error) throw error;
-      toast('FAQ ditambahkan', 'success');
-      await reloadAndRender();
-      await renderAdminTab('faqs');
-    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
-    finally { btn.disabled = false; }
-  };
+      toast('Order selesai', 'success');
+      await reloadAndRender(); renderAdminTab('orders');
+    } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+  }));
+  $$('[data-order-delete]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('Hapus order ini?')) return;
+    try {
+      const { error } = await db.from('orders').delete().eq('id', Number(b.dataset.orderDelete));
+      if (error) throw error;
+      toast('Order dihapus', 'success');
+      await reloadAndRender(); renderAdminTab('orders');
+    } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
+  }));
+  $$('[data-order-detail]').forEach(b => b.addEventListener('click', () => {
+    const o = state.orders.find(x => Number(x.id) === Number(b.dataset.orderDetail));
+    if (!o) return;
+    const modal = $('#quickview-modal');
+    $('#quickview-title').textContent = `Order #${o.id}`;
+    $('#quickview-body').innerHTML = `
+      <div style="line-height:1.9;">
+        <div><strong>Nama:</strong> ${esc(o.name)}</div>
+        <div><strong>Kontak:</strong> ${esc(o.contact)}</div>
+        <div><strong>Produk:</strong> ${esc(o.product_name || '-')}</div>
+        <div><strong>Jumlah:</strong> ${esc(o.quantity || 1)}</div>
+        <div><strong>Catatan:</strong> ${esc(o.notes || '-')}</div>
+        <div><strong>Status:</strong> <span class="badge-status ${o.status === 'done' ? 'badge-done' : 'badge-pending'}">${esc(o.status || 'pending')}</span></div>
+        <div><strong>Waktu:</strong> ${fmtDate(o.created_at)}</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sm" onclick="copyText('${esc(o.contact).replace(/'/g, '&#39;')}', 'Kontak')"><i class="fa-solid fa-copy"></i> Salin kontak</button>
+        <button class="btn btn-primary btn-sm" onclick="closeQuickView(); openAdminTab('orders');" style="display:none;"></button>
+        <button class="btn btn-primary btn-sm" onclick="closeQuickView()">Tutup</button>
+      </div>
+    `;
+    modal.classList.add('open');
+  }));
 }
 
-window.deleteFaq = async (id) => {
-  if (!confirm('Hapus FAQ ini?')) return;
-  try {
-    const { error } = await db.from('faqs').delete().eq('id', id);
-    if (error) throw error;
-    toast('FAQ dihapus', 'success');
-    await reloadAndRender();
-    await renderAdminTab('faqs');
-  } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
-};
-
-/* SETTINGS ADMIN */
+/* ============ SETTINGS ADMIN ============ */
 function renderAdminSettings() {
   const s = state.settings;
   return `
@@ -1459,9 +2163,13 @@ function renderAdminSettings() {
         <button class="btn btn-primary" id="set-save-btn"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua</button>
       </div>
     </div>
+    <div class="admin-card">
+      <div class="admin-card-head"><h3><i class="fa-solid fa-lock"></i> Keamanan</h3></div>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:0.8rem;">Ganti password admin. Minimal 6 karakter.</p>
+      <button class="btn btn-sm" id="change-password-btn"><i class="fa-solid fa-key"></i> Ganti Password</button>
+    </div>
   `;
 }
-
 function bindAdminSettings() {
   $('#set-save-btn').onclick = async () => {
     const pairs = {
@@ -1476,26 +2184,31 @@ function bindAdminSettings() {
       email: $('#set-email').value.trim()
     };
     const rows = Object.entries(pairs).map(([key, value]) => ({ key, value, updated_at: new Date().toISOString() }));
-    const btn = $('#set-save-btn');
-    btn.disabled = true;
+    const btn = $('#set-save-btn'); btn.disabled = true;
     try {
       const { error } = await db.from('settings').upsert(rows, { onConflict: 'key' });
       if (error) throw error;
       toast('Settings tersimpan', 'success');
-      await reloadAndRender();
-      await renderAdminTab('settings');
-    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
+      await reloadAndRender(); await renderAdminTab('settings');
+    } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
     finally { btn.disabled = false; }
+  };
+  $('#change-password-btn').onclick = async () => {
+    const newPw = prompt('Password baru (min 6 karakter):');
+    if (!newPw || newPw.length < 6) return toast('Minimal 6 karakter', 'error');
+    const { error } = await db.auth.updateUser({ password: newPw });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Password diperbarui', 'success');
   };
 }
 
-/* TELEGRAM ADMIN */
+/* ============ TELEGRAM ADMIN ============ */
 function renderAdminTelegram() {
   const s = state.settings;
   return `
     <div class="admin-card">
       <div class="admin-card-head"><h3><i class="fa-brands fa-telegram"></i> Telegram Bot Notification</h3></div>
-      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Notifikasi order baru dikirim ke Telegram. Langkah:</p>
+      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Notifikasi order baru dikirim ke Telegram.</p>
       <ol style="padding-left:1.2rem; line-height:1.8; margin-bottom:1rem;">
         <li>Buat bot di @BotFather untuk mendapatkan token.</li>
         <li>Kirim pesan ke bot, buka <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
@@ -1510,9 +2223,18 @@ function renderAdminTelegram() {
         <button class="btn" id="tg-test-btn"><i class="fa-solid fa-paper-plane"></i> Test Kirim</button>
       </div>
     </div>
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-pen"></i> Custom Test Message</h3>
+      <div class="field full" style="margin-top:0.6rem;">
+        <label>Pesan uji</label>
+        <textarea id="tg-custom-msg" rows="2" placeholder="Tulis pesan uji...">Test notifikasi dari Zyan Studio</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="tg-custom-send-btn"><i class="fa-solid fa-paper-plane"></i> Kirim Pesan Custom</button>
+      </div>
+    </div>
   `;
 }
-
 function bindAdminTelegram() {
   $('#tg-save-btn').onclick = async () => {
     const rows = [
@@ -1523,91 +2245,212 @@ function bindAdminTelegram() {
       const { error } = await db.from('settings').upsert(rows, { onConflict: 'key' });
       if (error) throw error;
       toast('Telegram tersimpan', 'success');
-      await reloadAndRender();
-      await renderAdminTab('telegram');
-    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
+      await reloadAndRender(); await renderAdminTab('telegram');
+    } catch (e) { toast('Gagal: ' + fmtError(e), 'error'); }
   };
   $('#tg-test-btn').onclick = async () => {
     const ok = await sendTelegramNotification('Test notifikasi dari Zyan Studio berhasil');
-    toast(ok ? 'Pesan terkirim ke Telegram' : 'Gagal kirim. Cek token dan chat_id', ok ? 'success' : 'error');
+    toast(ok ? 'Terkirim ke Telegram' : 'Gagal kirim. Cek token dan chat_id', ok ? 'success' : 'error');
+  };
+  $('#tg-custom-send-btn').onclick = async () => {
+    const msg = $('#tg-custom-msg').value.trim();
+    if (!msg) return toast('Tulis pesan dulu', 'error');
+    const ok = await sendTelegramNotification(msg);
+    toast(ok ? 'Pesan custom terkirim' : 'Gagal kirim', ok ? 'success' : 'error');
   };
 }
 
-/* ACTIVITY ADMIN */
+/* ============ ACTIVITY ADMIN ============ */
 async function renderAdminActivity() {
-  const { data, error } = await db.from('activity_log').select('*').order('created_at', { ascending: false }).limit(50);
-  if (error) {
-    return `<div class="admin-card"><h3><i class="fa-solid fa-list-check"></i> Activity Log</h3><div class="admin-banner">Gagal memuat activity: ${esc(formatError(error))}</div></div>`;
-  }
-  const logs = data || [];
+  const data = getFilteredSorted('activity');
+  const pg = paginateList(data, state.pagination.activity);
+  const actions = [...new Set(state.activity.map(a => a.action).filter(Boolean))];
+  const filter = state.activityFilter;
+  const sortOpts = SORT_OPTIONS.activity;
   return `
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-list-check"></i> Activity Log (${logs.length})</h3></div>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list-check"></i> Activity Log (${data.length})</h3></div>
+      <div class="admin-toolbar">
+        <input data-search="activity" placeholder="Cari aktivitas..." value="${esc(state.search.activity || '')}" />
+        <select data-sort="activity">
+          ${sortOpts.map(o => `<option value="${o.v}" ${state.sort.activity === o.v ? 'selected' : ''}>Urut: ${o.l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="product-filters" style="justify-content:flex-start; margin-bottom:1rem;">
+        <button class="filter-chip ${filter === 'all' ? 'active' : ''}" data-activity-filter="all">Semua</button>
+        ${actions.slice(0, 6).map(a => `<button class="filter-chip ${filter === a ? 'active' : ''}" data-activity-filter="${esc(a)}">${esc(a)}</button>`).join('')}
+      </div>
       <div class="admin-list">
-        ${logs.map(l => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <strong>${esc(l.action)}</strong>
-              <small>${esc(JSON.stringify(l.details || {}))}</small>
-              <small>${new Date(l.created_at).toLocaleString('id-ID')}</small>
-            </div>
+        ${pg.items.map(a => `
+          <div class="activity-item">
+            <div class="action">${esc(a.action)}</div>
+            <div>${esc(JSON.stringify(a.details || {}))}</div>
+            <div class="time">${fmtDate(a.created_at)}</div>
           </div>
         `).join('') || '<div class="empty-state"><i class="fa-solid fa-list"></i><p>Belum ada aktivitas</p></div>'}
       </div>
+      ${renderPagination('activity', pg)}
     </div>
   `;
 }
+function bindAdminActivity() {
+  $$('[data-search="activity"]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      state.search.activity = inp.value; state.pagination.activity = 1;
+      renderAdminTab('activity');
+      const n = $('[data-search="activity"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+    });
+  });
+  $$('[data-sort="activity"]').forEach(sel => {
+    sel.addEventListener('change', () => { state.sort.activity = sel.value; renderAdminTab('activity'); });
+  });
+  $$('[data-activity-filter]').forEach(b => {
+    b.addEventListener('click', () => { state.activityFilter = b.dataset.activityFilter; state.pagination.activity = 1; renderAdminTab('activity'); });
+  });
+}
 
-/* SQL TAB */
-function renderAdminSql() {
+/* ============ TOOLS ADMIN ============ */
+function renderAdminTools() {
   return `
     <div class="admin-card">
-      <div class="admin-card-head"><h3><i class="fa-solid fa-database"></i> SQL Setup</h3></div>
-      <p style="margin-bottom:0.8rem; color:var(--text-muted);">Jika admin masih gagal menyimpan data, jalankan SQL reset lengkap dari chat di Supabase SQL Editor.</p>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-file-export"></i> Backup &amp; Import</h3></div>
+      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Export semua data ke file JSON, atau import untuk restore.</p>
       <div class="btn-row">
-        <a href="https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Supabase SQL Editor</a>
+        <button class="btn btn-primary btn-sm" id="export-json-btn"><i class="fa-solid fa-download"></i> Export Backup JSON</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          <i class="fa-solid fa-upload"></i> Import JSON
+          <input type="file" id="import-json-input" accept=".json" style="display:none;" />
+        </label>
       </div>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-head"><h3><i class="fa-solid fa-heart-pulse"></i> Health Check</h3></div>
+      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Cek koneksi ke semua tabel database.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="health-check-btn"><i class="fa-solid fa-stethoscope"></i> Jalankan Health Check</button>
+      </div>
+      <div id="health-results" style="margin-top:1rem;"></div>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-head"><h3><i class="fa-solid fa-database"></i> SQL Setup</h3></div>
+      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Buka SQL Editor untuk menjalankan query manual.</p>
+      <a href="https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new" target="_blank" class="btn btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Supabase SQL Editor</a>
     </div>
   `;
 }
 
-function bindAdminSql() {}
+function bindAdminTools() {
+  $('#export-json-btn').onclick = () => {
+    const data = {
+      exported_at: new Date().toISOString(),
+      platforms: state.platforms, websites: state.websites, products: state.products,
+      testimonials: state.testimonials, faqs: state.faqs, settings: state.settings,
+      orders: state.orders
+    };
+    downloadFile(JSON.stringify(data, null, 2), `backup-zyan-studio-${Date.now()}.json`, 'application/json');
+    toast('Backup diunduh', 'success');
+  };
+  $('#import-json-input').onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!confirm('Import akan menambah data dari file. Lanjut?')) { e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        let inserted = 0;
+        for (const table of ['platforms', 'websites', 'products', 'testimonials', 'faqs']) {
+          if (Array.isArray(data[table]) && data[table].length) {
+            const rows = data[table].map(r => { const { id, created_at, ...rest } = r; return rest; });
+            const { error } = await db.from(table).insert(rows);
+            if (error) throw error;
+            inserted += rows.length;
+          }
+        }
+        toast(`Import selesai: ${inserted} item`, 'success');
+        await reloadAndRender(); await renderAdminTab('tools');
+      } catch (err) { toast('Gagal import: ' + fmtError(err), 'error'); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+  $('#health-check-btn').onclick = async () => {
+    const tables = ['platforms', 'websites', 'products', 'orders', 'testimonials', 'faqs', 'settings', 'activity_log'];
+    const box = $('#health-results');
+    box.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Mengecek...</p></div>';
+    const results = [];
+    for (const t of tables) {
+      try {
+        const { count, error } = await db.from(t).select('*', { count: 'exact', head: true });
+        results.push({ table: t, count: error ? '-' : count, ok: !error, error: error?.message });
+      } catch (err) { results.push({ table: t, count: '-', ok: false, error: err.message }); }
+    }
+    box.innerHTML = `<table class="health-table"><thead><tr><th>Tabel</th><th>Jumlah Baris</th><th>Status</th></tr></thead><tbody>${results.map(r => `<tr><td>${esc(r.table)}</td><td>${esc(r.count)}</td><td class="${r.ok ? 'health-ok' : 'health-err'}">${r.ok ? 'OK' : 'ERROR'}</td></tr>`).join('')}</tbody></table>`;
+  };
+}
 
-/* INIT */
+/* ============ KEYBOARD SHORTCUTS ============ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if ($('#order-modal').classList.contains('open')) closeOrderModal();
+    else if ($('#quickview-modal').classList.contains('open')) closeQuickView();
+    else if ($('#admin-panel').classList.contains('open')) closeAdmin();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's' && $('#admin-panel').classList.contains('open')) {
+    const saveBtn = document.querySelector('[data-action="save"], #set-save-btn, #tg-save-btn');
+    if (saveBtn) { e.preventDefault(); saveBtn.click(); }
+  }
+});
+
+/* ============ INIT ============ */
 async function init() {
   applyTheme(localStorage.getItem('theme') || 'auto');
   $('#theme-toggle').onclick = cycleTheme;
+  $('#share-btn').onclick = sharePage;
   $('#year').textContent = new Date().getFullYear();
 
   $('#menu-toggle').onclick = () => $('#nav-links').classList.toggle('open');
   $$('#nav-links a').forEach(a => a.onclick = () => $('#nav-links').classList.remove('open'));
+
   window.addEventListener('scroll', () => {
     $('#navbar').classList.toggle('scrolled', window.scrollY > 20);
     $('#back-to-top').classList.toggle('visible', window.scrollY > 400);
-  });
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+    $('#progress-bar').style.width = pct + '%';
+  }, { passive: true });
   $('#back-to-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  // Product controls
+  $('#product-search').addEventListener('input', (e) => { state.productQuery = e.target.value; renderProducts(); setupReveal(); });
+  $('#product-sort').addEventListener('change', (e) => { state.productSort = e.target.value; renderProducts(); setupReveal(); });
+  $('#faq-search').addEventListener('input', (e) => { state.faqQuery = e.target.value; renderFaqs(); setupReveal(); });
+
+  // Order modal
   $('#order-cancel-btn').onclick = closeOrderModal;
+  $('#order-cancel-x').onclick = closeOrderModal;
   $('#order-submit-btn').onclick = submitOrder;
   $('#order-modal').onclick = (e) => { if (e.target.id === 'order-modal') closeOrderModal(); };
 
+  // Quickview
+  $('#quickview-close-x').onclick = closeQuickView;
+  $('#quickview-modal').onclick = (e) => { if (e.target.id === 'quickview-modal') closeQuickView(); };
+
+  // Admin buttons
   $('#admin-open-btn').onclick = openAdmin;
   $('#admin-close-btn').onclick = closeAdmin;
   $('#login-close-btn').onclick = closeAdmin;
   $('#login-btn').onclick = adminLogin;
   $('#signup-btn').onclick = adminSignup;
   $('#admin-logout-btn').onclick = adminLogout;
-  $('#admin-refresh-btn').onclick = async () => {
-    toast('Memuat ulang data...');
-    await reloadAllAdmin();
-    toast('Data diperbarui', 'success');
-  };
+  $('#admin-refresh-btn').onclick = async () => { toast('Memuat ulang...'); await reloadAllAdmin(); toast('Data diperbarui', 'success'); };
+  $('#admin-preview-btn').onclick = () => { closeAdmin(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   $$('#admin-tabs .admin-tab').forEach(btn => {
     btn.onclick = () => renderAdminTab(btn.dataset.tab);
   });
 
-  db.auth.onAuthStateChange((_event, session) => {
+  db.auth.onAuthStateChange((_ev, session) => {
     state.user = session?.user || null;
     if (state.user && $('#admin-panel').classList.contains('open')) {
       $('#admin-login').style.display = 'none';
@@ -1619,6 +2462,7 @@ async function init() {
 
   await loadAllData();
   renderAll();
+  setupActiveNav();
   setTimeout(() => $('#loader').classList.add('hidden'), 350);
 }
 
