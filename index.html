@@ -1,506 +1,1494 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="auto">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zyanox Studio — Portofolio & Layanan Digital</title>
-<meta name="description" content="Zyanox Studio — Top up game, Token AI, VPS, Hosting, Domain. Solusi digital terpercaya, proses cepat, harga terbaik.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<style>
-:root{
-  --bg:#0a0a12; --bg2:#10101c; --card:#12121f; --card2:#181828;
-  --border:rgba(255,255,255,.08); --text:#f4f5fa; --muted:#a0a5bb;
-  --accent:#6d5df6; --accent2:#22d3b6;
-  --grad:linear-gradient(120deg,#6d5df6,#22d3b6);
-  --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.35);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;letter-spacing:-.02em}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.container{max-width:1120px;margin:0 auto;padding:0 24px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Zyan Studio - Portfolio, platform, dan toko digital. Token AI, VPS, hosting, domain, top up game, dan lebih banyak lagi." />
+  <meta name="author" content="Zyan Studio" />
+  <meta property="og:title" content="Zyan Studio - Digital Creative & Tech Services" />
+  <meta property="og:description" content="Portfolio dan toko digital terpercaya." />
+  <meta property="og:type" content="website" />
+  <title>Zyan Studio - Portfolio & Digital Services</title>
 
-/* ===== ambient background ===== */
-.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 100%);}
-.glow{position:fixed;border-radius:50%;filter:blur(130px);opacity:.28;z-index:0;pointer-events:none}
-.g1{width:460px;height:460px;background:#5540e0;top:-140px;left:-120px}
-.g2{width:400px;height:400px;background:#0d9e88;bottom:-160px;right:-120px}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" />
 
-/* ===== announcement bar ===== */
-#announce{position:relative;z-index:20;background:var(--grad);color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:9px 40px;display:none}
-#announceClose{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;opacity:.8}
+  <style>
+    :root {
+      --font-head: 'Caveat', cursive;
+      --font-body: 'Patrick Hand', 'Kalam', cursive;
+      --font-mono: 'Kalam', cursive;
+      --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --radius-sketch2: 15px 225px 15px 255px / 225px 15px 255px 15px;
+      --bg: #fbf8f1;
+      --bg-elevated: #ffffff;
+      --paper: #f5efe4;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --border: #1a1a1a;
+      --accent: #1a1a1a;
+      --accent-contrast: #fbf8f1;
+      --shadow: rgba(0,0,0,0.15);
+      --success: #2d7d2d;
+      --danger: #c73e3e;
+      --warn: #c7953e;
+    }
+    [data-theme="dark"] {
+      --bg: #0e0e0e;
+      --bg-elevated: #1a1a1a;
+      --paper: #151515;
+      --text: #f0ede6;
+      --text-muted: #a0a0a0;
+      --border: #f0ede6;
+      --accent: #f0ede6;
+      --accent-contrast: #0e0e0e;
+      --shadow: rgba(255,255,255,0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --bg: #0e0e0e; --bg-elevated: #1a1a1a; --paper: #151515;
+        --text: #f0ede6; --text-muted: #a0a0a0; --border: #f0ede6;
+        --accent: #f0ede6; --accent-contrast: #0e0e0e; --shadow: rgba(255,255,255,0.12);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; }
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+    h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-body); cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    input, textarea, select {
+      font-family: var(--font-body); font-size: 1rem;
+      background: var(--bg-elevated); color: var(--text);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-sketch);
+      padding: 0.6rem 1rem; width: 100%;
+      outline: none; transition: 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { box-shadow: 3px 3px 0 var(--border); transform: translate(-1px,-1px); }
 
-/* ===== header ===== */
-header{position:sticky;top:0;z-index:50;background:rgba(10,10,18,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Sora';font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:9px}
-.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:800}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:30px;font-size:.88rem;color:var(--muted)}
-.nav-links a{position:relative;transition:.2s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);border-radius:2px;transition:.25s}
-.nav-links a:hover::after{width:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:12px;font-weight:600;font-size:.87rem;border:none;cursor:pointer;transition:.25s;font-family:inherit}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 22px rgba(109,93,246,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,211,182,.35)}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn-outline:hover{border-color:var(--accent);background:rgba(109,93,246,.08)}
-#hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+    .sketch-hover:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
 
-/* ===== hero ===== */
-.hero{padding:96px 24px 84px;text-align:center;position:relative}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.04);font-size:.78rem;color:var(--muted);margin-bottom:26px}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.4}}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.14;font-weight:800}
-.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p.sub{max-width:600px;margin:22px auto 36px;color:var(--muted);font-size:1.03rem}
-.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.trust{display:flex;gap:10px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.trust span{font-size:.76rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 15px;background:rgba(255,255,255,.03)}
-.trust b{color:var(--accent2)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:60px auto 0}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 14px}
-.stat b{font-family:'Sora';font-size:1.55rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.stat span{font-size:.76rem;color:var(--muted)}
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; }
+    section { padding: 4rem 0; }
 
-/* ===== section ===== */
-section{padding:76px 0;position:relative}
-.sec-head{text-align:center;margin-bottom:46px}
-.sec-head small{display:inline-block;color:var(--accent2);letter-spacing:3px;text-transform:uppercase;font-size:.7rem;font-weight:700;margin-bottom:10px;padding:5px 14px;border:1px solid rgba(34,211,182,.25);border-radius:999px;background:rgba(34,211,182,.06)}
-.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
-.sec-head p{color:var(--muted);margin-top:10px;font-size:.92rem}
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--bg-elevated);
+      border-bottom: 2.5px solid var(--border);
+      transition: all 0.3s;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 0 var(--shadow); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.2rem; max-width: 1200px; margin: 0 auto; }
+    .nav-logo { font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-logo i { font-size: 1.5rem; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 1.05rem; font-weight: 500; position: relative; padding: 0.2rem 0; }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      width: 0; height: 2.5px; background: var(--border);
+      transition: width 0.3s; border-radius: 2px;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .icon-btn {
+      background: transparent; border: 2.5px solid var(--border);
+      border-radius: 50%; width: 42px; height: 42px;
+      display: grid; place-items: center; font-size: 1.1rem;
+      transition: 0.2s; color: var(--text);
+    }
+    .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); transform: rotate(10deg); }
+    .menu-toggle { display: none; }
 
-/* ===== platforms ===== */
-.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.plat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 16px;text-align:center;transition:.25s}
-.plat:hover{transform:translateY(-5px);border-color:rgba(109,93,246,.5);box-shadow:var(--shadow)}
-.plat .ico{width:50px;height:50px;margin:0 auto 12px;border-radius:14px;background:rgba(109,93,246,.13);display:flex;align-items:center;justify-content:center;font-size:1.35rem;overflow:hidden}
-.plat .ico img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-.plat b{font-size:.92rem;display:block}
-.plat span{font-size:.74rem;color:var(--muted)}
+    #hero { padding-top: 8rem; text-align: center; position: relative; overflow: hidden; }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 1.2rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem;
+      background: var(--paper); transform: rotate(-2deg);
+    }
+    .hero-title { margin-bottom: 1rem; }
+    .hero-title .highlight { position: relative; display: inline-block; }
+    .hero-title .highlight::after {
+      content: ''; position: absolute; left: -4%; right: -4%; bottom: 8%;
+      height: 18px; background: var(--text); opacity: 0.18;
+      border-radius: var(--radius-sketch); z-index: -1;
+      transform: rotate(-1.5deg);
+    }
+    .hero-desc { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2rem; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.85rem 1.8rem; font-size: 1.05rem; font-weight: 600;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      background: var(--bg-elevated); color: var(--text);
+      transition: 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translate(-3px,-3px); box-shadow: 5px 5px 0 var(--border); }
+    .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn-primary:hover { box-shadow: 5px 5px 0 var(--text); }
 
-/* ===== links ===== */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
-.link-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;transition:.25s}
-.link-card:hover{transform:translateY(-3px);border-color:rgba(34,211,182,.45)}
-.link-card .ico{width:44px;height:44px;border-radius:12px;background:rgba(34,211,182,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden;flex-shrink:0}
-.link-card .ico img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.link-card .t{min-width:0}
-.link-card b{font-size:.9rem;display:block}
-.link-card span{font-size:.76rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.link-card .arr{margin-left:auto;color:var(--muted);transition:.2s;flex-shrink:0}
-.link-card:hover .arr{transform:translateX(4px);color:var(--accent2)}
+    .doodle {
+      position: absolute; opacity: 0.35; pointer-events: none;
+      font-size: 2.5rem; color: var(--text);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(8deg); }
+    }
 
-/* ===== products ===== */
-.filters{display:flex;gap:10px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
-.filter{padding:8px 18px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
-.filter.active,.filter:hover{color:#fff;border-color:transparent}
-.filter.active{background:var(--grad)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.prod{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
-.prod:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(109,93,246,.45)}
-.prod-img{height:150px;background:linear-gradient(135deg,rgba(109,93,246,.22),rgba(34,211,182,.14));display:flex;align-items:center;justify-content:center;font-size:2.6rem}
-.prod-img img{width:100%;height:100%;object-fit:cover}
-.prod-body{padding:18px;display:flex;flex-direction:column;flex:1}
-.prod-cat{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:700}
-.prod-body h3{font-size:1rem;margin:8px 0 6px}
-.prod-body p{font-size:.82rem;color:var(--muted);flex:1}
-.prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
-.prod-foot b{font-family:'Sora';font-size:.95rem}
-.prod-foot a{font-size:.82rem;font-weight:700;color:var(--accent2)}
-.prod-foot a:hover{text-decoration:underline}
+    .section-title { text-align: center; margin-bottom: 0.5rem; position: relative; }
+    .section-title::after {
+      content: ''; display: block; width: 80px; height: 4px;
+      background: var(--border); margin: 0.8rem auto 0;
+      border-radius: var(--radius-sketch);
+    }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem; }
 
-/* ===== why us ===== */
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.feat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 20px;transition:.25s}
-.feat:hover{transform:translateY(-4px);border-color:rgba(34,211,182,.4)}
-.feat .fi{font-size:1.6rem;margin-bottom:12px}
-.feat b{display:block;font-family:'Sora';font-size:.94rem;margin-bottom:6px}
-.feat span{font-size:.8rem;color:var(--muted)}
+    .grid { display: grid; gap: 1.2rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 
-/* ===== about ===== */
-.about{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center}
-.about-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px;text-align:center}
-.about-card .avatar{width:110px;height:110px;border-radius:50%;background:var(--grad);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:2.2rem;color:#fff;box-shadow:0 10px 30px rgba(109,93,246,.4)}
-.about-card b{font-family:'Sora';font-size:1.1rem}
-.about-card p{color:var(--muted);font-size:.82rem;margin-top:4px}
-.about-card .soc{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.about-card .soc a{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.2s}
-.about-card .soc a:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
-.about-txt p{color:var(--muted);font-size:.94rem;margin-top:14px;line-height:1.75}
-.about-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .card {
+      background: var(--bg-elevated); padding: 1.5rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      transition: 0.25s; position: relative;
+    }
+    .card:hover { transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--border); }
+    .platform-card { display: flex; align-items: center; gap: 1rem; cursor: pointer; }
+    .platform-icon {
+      width: 55px; height: 55px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.8rem;
+      border: 2.5px solid var(--border); border-radius: 50%;
+      background: var(--paper);
+    }
+    .platform-info h3 { font-size: 1.4rem; margin-bottom: 0.1rem; }
+    .platform-info p { font-size: 0.95rem; color: var(--text-muted); }
 
-/* ===== contact ===== */
-.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
-.contact-info{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px}
-.contact-info h3{font-size:1.05rem;margin-bottom:8px}
-.contact-info>p{color:var(--muted);font-size:.85rem;margin-bottom:20px}
-.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:.88rem}
-.ci:last-of-type{border:none}
-.ci .ic{width:38px;height:38px;border-radius:11px;background:rgba(109,93,246,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ci span{color:var(--muted);font-size:.74rem;display:block}
-.contact-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px}
-.contact-form .fld{margin-bottom:14px}
-.contact-form input,.contact-form textarea{width:100%;padding:12px 15px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.28);color:var(--text);font-size:.9rem;outline:none;font-family:inherit;transition:.2s}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
-.contact-form textarea{min-height:100px;resize:vertical}
+    .website-card { text-align: center; }
+    .website-card .platform-icon { margin: 0 auto 1rem; width: 70px; height: 70px; font-size: 2.2rem; }
+    .website-card h3 { margin-bottom: 0.5rem; }
+    .website-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .website-card .btn { padding: 0.5rem 1.2rem; font-size: 0.95rem; }
 
-/* ===== footer ===== */
-footer{border-top:1px solid var(--border);padding:40px 0 30px;position:relative}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
-.foot-grid p{color:var(--muted);font-size:.83rem;margin-top:10px;line-height:1.7}
-.foot-grid h4{font-size:.85rem;margin-bottom:14px}
-.foot-grid a{display:block;color:var(--muted);font-size:.83rem;padding:4px 0;transition:.2s}
-.foot-grid a:hover{color:var(--accent2)}
-.copyright{text-align:center;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);padding-top:22px}
+    .product-filters { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+    .filter-chip {
+      padding: 0.5rem 1.2rem; border: 2.5px solid var(--border);
+      border-radius: var(--radius-sketch); background: var(--bg-elevated);
+      font-size: 0.95rem; font-weight: 500; transition: 0.2s;
+    }
+    .filter-chip.active { background: var(--accent); color: var(--accent-contrast); }
 
-/* ===== misc ===== */
-.empty{text-align:center;color:var(--muted);padding:36px;font-size:.88rem;grid-column:1/-1}
-#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px);background:#191930;border:1px solid var(--border);color:var(--text);padding:13px 24px;border-radius:13px;font-size:.85rem;opacity:0;transition:.35s;z-index:99;box-shadow:var(--shadow)}
-#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-#tgFloat{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#229ED9;display:none;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(34,158,217,.45);z-index:90;transition:.25s}
-#tgFloat:hover{transform:scale(1.1)}
-#tgFloat svg{width:27px;height:27px;fill:#fff}
-.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
+    .product-card { display: flex; flex-direction: column; }
+    .product-card .product-img {
+      width: 100%; height: 160px; margin-bottom: 1rem;
+      border-radius: var(--radius-sketch); border: 2px solid var(--border);
+      background: var(--paper); display: grid; place-items: center;
+      font-size: 3rem; color: var(--text-muted); overflow: hidden;
+    }
+    .product-card .product-img img { width: 100%; height: 100%; object-fit: cover; }
+    .product-card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+    .product-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .product-price { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; }
+    .product-stock { font-size: 0.85rem; color: var(--text-muted); }
+    .badge-featured {
+      position: absolute; top: -12px; right: 15px;
+      background: var(--accent); color: var(--accent-contrast);
+      padding: 0.2rem 0.8rem; font-size: 0.8rem; font-weight: 700;
+      border-radius: var(--radius-sketch); transform: rotate(4deg);
+      border: 2px solid var(--border);
+    }
 
-@media(max-width:860px){
-  .plats{grid-template-columns:repeat(2,1fr)}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .features{grid-template-columns:repeat(2,1fr)}
-  .about,.contact-wrap{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .nav-links{display:none}
-  #hamburger{display:block}
-  #mobileMenu{display:none;flex-direction:column;gap:4px;padding:12px 24px 18px;border-bottom:1px solid var(--border);background:rgba(10,10,18,.97)}
-  #mobileMenu.open{display:flex}
-  #mobileMenu a{padding:11px 4px;color:var(--muted);font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.05)}
-  .products{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .hero{padding:64px 20px 56px}
-}
-@media(min-width:601px){#mobileMenu{display:none!important}}
-</style>
+    .testimonial-card { text-align: left; }
+    .testimonial-card .stars { color: var(--warn); margin-bottom: 0.6rem; letter-spacing: 2px; }
+    .testimonial-card .author { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; font-weight: 600; }
+    .testimonial-card .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--paper);
+      display: grid; place-items: center; font-weight: 700;
+    }
+
+    .faq-item { margin-bottom: 1rem; }
+    .faq-q {
+      background: var(--bg-elevated); padding: 1.2rem 1.5rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      cursor: pointer; font-weight: 600; font-size: 1.1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: 0.2s;
+    }
+    .faq-q:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--border); }
+    .faq-q i { transition: transform 0.3s; }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s;
+      padding: 0 1.5rem; color: var(--text-muted);
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 1rem 1.5rem; }
+    .faq-item.open .faq-q i { transform: rotate(180deg); }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+    .contact-card { text-align: center; padding: 2rem 1rem; }
+    .contact-card i { font-size: 2.5rem; margin-bottom: 1rem; }
+    .contact-card h3 { margin-bottom: 0.4rem; }
+
+    footer {
+      padding: 2rem 0; text-align: center;
+      border-top: 2.5px solid var(--border); margin-top: 2rem;
+      color: var(--text-muted); font-size: 0.95rem;
+    }
+
+    #floating-btns {
+      position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 90;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    #floating-btns .icon-btn {
+      width: 52px; height: 52px; font-size: 1.3rem;
+      background: var(--bg-elevated); color: var(--text);
+    }
+    #floating-btns .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); }
+    #back-to-top { opacity: 0; pointer-events: none; transition: 0.3s; }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+      display: grid; place-items: center; transition: opacity 0.4s, visibility 0.4s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-content { text-align: center; }
+    .loader-content i { font-size: 3rem; animation: spin 1.5s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #toast-container {
+      position: fixed; top: 90px; right: 1.2rem; z-index: 300;
+      display: flex; flex-direction: column; gap: 0.6rem; max-width: 320px;
+    }
+    .toast {
+      padding: 0.9rem 1.2rem; border: 2.5px solid var(--border);
+      border-radius: var(--radius-sketch); background: var(--bg-elevated);
+      box-shadow: 4px 4px 0 var(--border); animation: slideIn 0.3s;
+      font-size: 0.95rem; display: flex; gap: 0.6rem; align-items: center;
+    }
+    .toast.success { border-color: var(--success); color: var(--success); }
+    .toast.error { border-color: var(--danger); color: var(--danger); }
+    .toast.info { border-color: var(--border); }
+    @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    #admin-panel {
+      position: fixed; inset: 0; z-index: 500;
+      background: var(--bg); overflow-y: auto;
+      display: none; padding: 1rem;
+    }
+    #admin-panel.open { display: block; }
+    .admin-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+      background: var(--bg-elevated);
+    }
+    .admin-header h2 { font-size: 2rem; margin: 0; }
+    .admin-tabs {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem; padding: 0.5rem;
+    }
+    .admin-tab {
+      padding: 0.6rem 1.2rem; border: 2.5px solid var(--border);
+      border-radius: var(--radius-sketch); background: var(--bg-elevated);
+      font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+    }
+    .admin-tab.active { background: var(--accent); color: var(--accent-contrast); }
+    .admin-content { max-width: 1100px; margin: 0 auto; }
+    .admin-card {
+      background: var(--bg-elevated); padding: 1.5rem; margin-bottom: 1.5rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+    }
+    .admin-card h3 { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .admin-form { display: grid; gap: 0.8rem; }
+    .admin-form label { font-weight: 600; font-size: 0.95rem; }
+    .admin-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .admin-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 1.2rem; margin-bottom: 0.6rem;
+      border: 2px solid var(--border); border-radius: var(--radius-sketch);
+      background: var(--paper);
+    }
+    .admin-item-info { flex: 1; }
+    .admin-item-info strong { font-size: 1.05rem; }
+    .admin-item-info small { color: var(--text-muted); display: block; }
+    .admin-item-actions { display: flex; gap: 0.4rem; }
+    .admin-item-actions button {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--bg-elevated);
+      color: var(--text); font-size: 0.9rem; transition: 0.2s;
+    }
+    .admin-item-actions button:hover { background: var(--accent); color: var(--accent-contrast); }
+    .admin-item-actions button.danger { color: var(--danger); }
+    .admin-item-actions button.danger:hover { background: var(--danger); color: white; }
+
+    .login-box {
+      max-width: 420px; margin: 4rem auto;
+      background: var(--bg-elevated); padding: 2.5rem;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+    }
+    .login-box h2 { text-align: center; margin-bottom: 1.5rem; }
+    .login-box .btn { width: 100%; justify-content: center; margin-top: 0.6rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card {
+      background: var(--paper); padding: 1.2rem; text-align: center;
+      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
+    }
+    .stat-card .num { font-family: var(--font-head); font-size: 2.5rem; font-weight: 700; }
+    .stat-card .label { font-size: 0.9rem; color: var(--text-muted); }
+
+    .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
+    .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+    .code-block {
+      background: var(--paper); padding: 1rem;
+      border: 2px solid var(--border); border-radius: var(--radius-sketch);
+      font-family: var(--font-mono); font-size: 0.85rem;
+      overflow-x: auto; white-space: pre; max-height: 400px;
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--bg-elevated); flex-direction: column;
+        padding: 1.2rem; border-bottom: 2.5px solid var(--border);
+        transform: translateY(-130%); transition: transform 0.3s;
+        gap: 1rem; align-items: stretch;
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links a { padding: 0.6rem; border-bottom: 1.5px dashed var(--border); }
+      section { padding: 2.5rem 0; }
+      #hero { padding-top: 6rem; }
+      .admin-form .row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="glow g1"></div><div class="glow g2"></div>
 
-<!-- announcement -->
-<div id="announce"><span id="announceText"></span><button id="announceClose" onclick="closeAnnounce()">✕</button></div>
+<div id="loader">
+  <div class="loader-content">
+    <i class="fa-solid fa-pen-fancy"></i>
+    <p>Memuat...</p>
+  </div>
+</div>
 
-<!-- header -->
-<header>
-  <div class="container nav">
-    <a class="logo" href="#"><span class="logo-mark">Z</span><span id="siteName">ZYANOX STUDIO</span></a>
-    <nav class="nav-links">
-      <a href="#platform">Platform</a>
-      <a href="#link">Link</a>
-      <a href="#produk">Produk</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a href="#produk" class="btn btn-primary" style="padding:9px 18px">Pesan Sekarang</a>
-      <button id="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <i class="fa-solid fa-pen-nib"></i>
+      <span id="site-name-nav">Zyan Studio</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#platforms">Platform</a>
+      <a href="#websites">Website</a>
+      <a href="#products">Produk</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Kontak</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" title="Ganti tema">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+      </button>
+      <button class="icon-btn" id="admin-open-btn" title="Admin">
+        <i class="fa-solid fa-lock"></i>
+      </button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </div>
-  <div id="mobileMenu">
-    <a href="#platform" onclick="closeMenu()">Platform</a>
-    <a href="#link" onclick="closeMenu()">Link</a>
-    <a href="#produk" onclick="closeMenu()">Produk</a>
-    <a href="#tentang" onclick="closeMenu()">Tentang</a>
-    <a href="#kontak" onclick="closeMenu()">Kontak</a>
-  </div>
-</header>
+</nav>
 
 <main>
-  <!-- HERO -->
-  <section class="hero" id="beranda">
-    <div class="badge"><span class="dot"></span> <span id="badgeText">Online & melayani setiap hari</span></div>
-    <h1 id="heroTitle">Solusi Digital <span class="grad">Terpercaya</span><br>Untuk Semua Kebutuhan Kamu</h1>
-    <p class="sub" id="heroSub">Top up game termurah &amp; tercepat, token AI premium, VPS, hosting, domain, dan layanan digital profesional lainnya dengan dukungan penuh 24/7.</p>
-    <div class="hero-cta">
-      <a id="ctaTopup" href="https://zyantopup.fireflazz.com" target="_blank" class="btn btn-primary">🚀 Top Up Sekarang</a>
-      <a href="#produk" class="btn btn-outline">Jelajahi Layanan</a>
-    </div>
-    <div class="trust" id="trustBadges">
-      <span>⚡ Proses <b>Otomatis</b></span><span>💰 Harga <b>Terbaik</b></span><span>🛡️ <b>100%</b> Aman</span><span>🎧 Support <b>24/7</b></span>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="stProducts">0</b><span>Produk Layanan</span></div>
-      <div class="stat"><b id="stLinks">0</b><span>Platform & Link</span></div>
-      <div class="stat"><b>24/7</b><span>Support Online</span></div>
-    </div>
-  </section>
-
-  <!-- PLATFORM -->
-  <section id="platform">
+  <section id="hero">
+    <div class="doodle" style="top: 20%; left: 10%;"><i class="fa-solid fa-pencil"></i></div>
+    <div class="doodle" style="top: 30%; right: 12%; animation-delay: 1s;"><i class="fa-solid fa-star"></i></div>
+    <div class="doodle" style="top: 70%; left: 15%; animation-delay: 2s;"><i class="fa-solid fa-lightbulb"></i></div>
+    <div class="doodle" style="top: 60%; right: 18%; animation-delay: 1.5s;"><i class="fa-solid fa-rocket"></i></div>
     <div class="container">
-      <div class="sec-head reveal"><small>Find Us</small><h2>Platform Kami</h2><p>Terhubung dengan kami di semua platform favorit kamu</p></div>
-      <div class="plats reveal" id="platformGrid"></div>
-    </div>
-  </section>
-
-  <!-- LINKS -->
-  <section id="link">
-    <div class="container">
-      <div class="sec-head reveal"><small>All Links</small><h2>Semua Link</h2><p>Akses semua website dan layanan kami dalam satu tempat</p></div>
-      <div class="links reveal" id="linksGrid"></div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section id="produk">
-    <div class="container">
-      <div class="sec-head reveal"><small>Our Services</small><h2>Produk &amp; Layanan</h2><p>Pilih layanan yang kamu butuhkan, kami siap membantu</p></div>
-      <div class="filters reveal" id="prodFilters"></div>
-      <div class="products reveal" id="productsGrid"></div>
-    </div>
-  </section>
-
-  <!-- WHY US -->
-  <section id="kenapa">
-    <div class="container">
-      <div class="sec-head reveal"><small>Why Us</small><h2>Kenapa Pilih Zyanox?</h2></div>
-      <div class="features reveal" id="featuresGrid"></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="tentang">
-    <div class="container">
-      <div class="sec-head reveal"><small>About</small><h2>Tentang Kami</h2></div>
-      <div class="about reveal">
-        <div class="about-card">
-          <div class="avatar" id="aboutAvatar">ZY</div>
-          <b id="aboutName">Zyanox Studio</b>
-          <p id="aboutRole">Digital Service Provider</p>
-          <div class="soc" id="aboutSoc"></div>
-        </div>
-        <div class="about-txt">
-          <h3 id="aboutTitle">Partner Digital Terpercaya Kamu</h3>
-          <p id="aboutDesc1">Zyanox Studio adalah penyedia layanan digital yang bergerak di bidang top up game, token AI, VPS, hosting, domain, dan kebutuhan digital lainnya. Kami berkomitmen memberikan harga terbaik, pelayanan cepat, dan dukungan penuh untuk setiap pelanggan.</p>
-          <p>Semua produk, link, dan konten di halaman ini dikelola langsung melalui dashboard admin kami — selalu update dan terpercaya.</p>
-          <div class="about-cta">
-            <a id="btnWa" href="https://wa.me/6285166509026" target="_blank" class="btn btn-primary">💬 Chat WhatsApp</a>
-            <a id="btnTg" href="https://t.me/Faanzy18" target="_blank" class="btn btn-outline">✈️ Telegram</a>
-          </div>
-        </div>
+      <span class="hero-badge" id="hero-badge">Digital Creative / Tech Services</span>
+      <h1 class="hero-title">
+        Halo, saya <span class="highlight" id="hero-name">Zyan</span><br/>
+        <span id="hero-tagline">Digital Creative / Tech Services</span>
+      </h1>
+      <p class="hero-desc" id="hero-desc">Portfolio, platform, dan toko digital saya. Token AI, VPS, hosting, domain, top up game, dan banyak lagi.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">
+          <i class="fa-solid fa-shopping-bag"></i> Lihat Produk
+        </a>
+        <a href="#contact" class="btn">
+          <i class="fa-solid fa-paper-plane"></i> Hubungi Saya
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="kontak">
+  <section id="about">
     <div class="container">
-      <div class="sec-head reveal"><small>Contact</small><h2>Hubungi Kami</h2><p>Punya pertanyaan atau butuh layanan khusus? Kirim pesan di sini</p></div>
-      <div class="contact-wrap reveal">
-        <div class="contact-info">
-          <h3>Info Kontak</h3>
-          <p>Tim kami siap membantu kamu setiap hari. Balasan cepat via WhatsApp atau Telegram.</p>
-          <div class="ci"><div class="ic">💬</div><div><span>WhatsApp</span><b id="ciWa">+62 851-6650-9026</b></div></div>
-          <div class="ci"><div class="ic">✈️</div><div><span>Telegram</span><b id="ciTg">@Faanzy18</b></div></div>
-          <div class="ci"><div class="ic">🌐</div><div><span>Website Top Up</span><b>zyantopup.fireflazz.com</b></div></div>
-        </div>
-        <form class="contact-form" onsubmit="sendMessage(event)">
-          <div class="fld"><input id="msgName" placeholder="Nama kamu" required></div>
-          <div class="fld"><input id="msgContact" placeholder="No. WhatsApp / Telegram (opsional)"></div>
-          <div class="fld"><textarea id="msgText" placeholder="Tulis pesan kamu..." required></textarea></div>
-          <button class="btn btn-primary" type="submit" id="msgBtn" style="width:100%">📩 Kirim Pesan</button>
-        </form>
+      <h2 class="section-title">Tentang Saya</h2>
+      <p class="section-sub">Kenalan yuk</p>
+      <div class="card" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        <p id="about-text" style="font-size: 1.1rem; text-align: center;">
+          Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.
+        </p>
       </div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="container">
+      <h2 class="section-title">Platform Saya</h2>
+      <p class="section-sub">Terhubung dengan saya di berbagai platform</p>
+      <div class="grid grid-3" id="platforms-grid">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="websites">
+    <div class="container">
+      <h2 class="section-title">Website dan Toko Saya</h2>
+      <p class="section-sub">Kunjungi website dan toko digital saya</p>
+      <div class="grid grid-3" id="websites-grid">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <h2 class="section-title">Produk dan Layanan</h2>
+      <p class="section-sub">Pilih produk yang kamu butuhkan</p>
+      <div class="product-filters" id="product-filters"></div>
+      <div class="grid grid-3" id="products-grid">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Apa Kata Mereka</h2>
+      <p class="section-sub">Testimoni dari pelanggan setia</p>
+      <div class="grid grid-3" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-sub">Pertanyaan yang sering ditanyakan</p>
+      <div id="faq-list" style="max-width: 800px; margin: 0 auto;"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Hubungi Saya</h2>
+      <p class="section-sub">Ada pertanyaan? Jangan ragu menghubungi saya</p>
+      <div class="contact-grid" id="contact-grid"></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#"><span class="logo-mark">Z</span><span id="footName">ZYANOX STUDIO</span></a>
-        <p id="footDesc">Solusi digital terpercaya untuk top up game, token AI, VPS, hosting, domain, dan kebutuhan digital lainnya.</p>
-      </div>
-      <div><h4>Navigasi</h4>
-        <a href="#platform">Platform</a><a href="#link">Semua Link</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a>
-      </div>
-      <div><h4>Hubungi Kami</h4>
-        <a id="footWa" href="https://wa.me/6285166509026" target="_blank">💬 WhatsApp</a>
-        <a id="footTg" href="https://t.me/Faanzy18" target="_blank">✈️ Telegram</a>
-        <a href="https://zyantopup.fireflazz.com" target="_blank">🚀 ZyanTopUp</a>
-      </div>
-    </div>
-    <div class="copyright">© <span id="year"></span> <span id="copyName">Zyanox Studio</span> — All Rights Reserved · <a href="admin.html" style="color:var(--muted)">Admin</a></div>
+    <p>&copy; <span id="year"></span> <span id="site-name-footer">Zyan Studio</span> - Made with care</p>
+    <p style="margin-top: 0.4rem; font-size: 0.85rem;">Handcrafted with Supabase + Telegram Bot</p>
   </div>
 </footer>
 
-<a id="tgFloat" href="https://t.me/Faanzy18" target="_blank" title="Chat Telegram">
-  <svg viewBox="0 0 24 24"><path d="M9.04 15.9l-.38 5.36c.55 0 .79-.24 1.08-.52l2.6-2.49 5.38 3.94c.99.55 1.69.26 1.96-.9L23.9 4.6c.32-1.45-.52-2.02-1.48-1.66L1.7 10.9c-1.42.55-1.4 1.34-.24 1.7l5.3 1.65L18.98 6.9c.6-.4 1.15-.18.7.22L9.04 15.9z"/></svg>
-</a>
+<div id="floating-btns">
+  <a href="https://wa.me/6285166509026" target="_blank" class="icon-btn" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <a href="https://t.me/Faanzy18" target="_blank" class="icon-btn" title="Telegram">
+    <i class="fa-brands fa-telegram"></i>
+  </a>
+  <button class="icon-btn" id="back-to-top" title="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+</div>
 
-<div id="toast"></div>
+<div id="toast-container"></div>
 
-<script>
-const $=s=>document.querySelector(s);
-function toast(m,err){const t=$('#toast');t.textContent=m;t.style.borderColor=err?'#ff5c7a':'var(--border)';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
-function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function closeMenu(){$('#mobileMenu').classList.remove('open');}
-$('#year').textContent=new Date().getFullYear();
-
-// ===== reveal on scroll =====
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
-function watchReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
-
-// ===== icon helper =====
-function iconEmoji(name){
-  const map={whatsapp:'💬',telegram:'✈️',github:'🐙',threads:'🧵',facebook:'📘',tiktok:'🎵',instagram:'📸',youtube:'▶️',website:'🌐',store:'🛒',default:'🔗'};
-  return map[(name||'').toLowerCase()]||map.default;
-}
-function icoHtml(item,cls){
-  if(item.icon_url) return `<img src="${esc(item.icon_url)}" alt="">`;
-  return iconEmoji(item.icon);
-}
-
-// ===== Settings / Page config =====
-let SETTINGS={}, FEATURES=[];
-async function loadSettings(){
-  try{
-    const {data}=await sb.from('settings').select('key,value');
-    SETTINGS=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
-  }catch(e){}
-  // teks dinamis
-  if(SETTINGS.site_name){ document.title=SETTINGS.site_name+' — Portofolio & Layanan Digital';
-    $('#siteName').textContent=SETTINGS.site_name.toUpperCase(); $('#footName').textContent=SETTINGS.site_name.toUpperCase(); $('#copyName').textContent=SETTINGS.site_name; $('#aboutName').textContent=SETTINGS.site_name; }
-  if(SETTINGS.tagline) $('#heroSub').textContent=SETTINGS.tagline;
-  if(SETTINGS.badge_text) $('#badgeText').textContent=SETTINGS.badge_text;
-  if(SETTINGS.hero_title) $('#heroTitle').innerHTML=esc(SETTINGS.hero_title).replace(/
-/g,'<br>');
-  if(SETTINGS.whatsapp){ $('#btnWa').href='https://wa.me/'+SETTINGS.whatsapp; $('#footWa').href='https://wa.me/'+SETTINGS.whatsapp;
-    $('#ciWa').textContent='+'+SETTINGS.whatsapp.replace(/^62/,'62 ').replace(/(\d{2})(\d{3})(\d{4})(\d+)/,'$1 $2-$3-$4'); }
-  if(SETTINGS.telegram_username){ const u=SETTINGS.telegram_username.replace('@','');
-    $('#btnTg').href='https://t.me/'+u; $('#footTg').href='https://t.me/'+u; $('#ciTg').textContent='@'+u; }
-  if(SETTINGS.about_title) $('#aboutTitle').textContent=SETTINGS.about_title;
-  if(SETTINGS.about_desc) $('#aboutDesc1').textContent=SETTINGS.about_desc;
-  if(SETTINGS.topup_url) $('#ctaTopup').href=SETTINGS.topup_url;
-  // announcement
-  if(SETTINGS.announcement){ $('#announce').style.display='block'; $('#announceText').innerHTML=esc(SETTINGS.announcement);
-    if(sessionStorage.getItem('zy_ann_hide')==='1') $('#announce').style.display='none'; }
-  // telegram float
-  if(SETTINGS.telegram_visible==='true' && SETTINGS.telegram_username){
-    $('#tgFloat').style.display='flex';
-    $('#tgFloat').href='https://t.me/'+SETTINGS.telegram_username.replace('@','');
-  }
-  // features
-  try{ const {data}=await sb.from('features').select('*').order('sort_order').order('created_at'); FEATURES=data||[]; renderFeatures(); }catch(e){}
-}
-function closeAnnounce(){ $('#announce').style.display='none'; sessionStorage.setItem('zy_ann_hide','1'); }
-function renderFeatures(){
-  const defs=[
-    {icon:'⚡',title:'Proses Otomatis',desc:'Transaksi diproses otomatis 24 jam nonstop tanpa antrian.'},
-    {icon:'💰',title:'Harga Terbaik',desc:'Harga termurah di kelasnya dengan kualitas layanan premium.'},
-    {icon:'🛡️',title:'100% Aman',desc:'Semua transaksi aman, garansi penuh, dan terpercaya.'},
-    {icon:'🎧',title:'Support 24/7',desc:'Tim siap membantu kapan pun via WhatsApp & Telegram.'}
-  ];
-  const list=FEATURES.length?FEATURES:defs;
-  $('#featuresGrid').innerHTML=list.map(f=>`<div class="feat"><div class="fi">${f.icon_url?`<img src="${esc(f.icon_url)}" style="width:36px;height:36px;border-radius:9px">`:esc(f.icon||'✨')}</div><b>${esc(f.title)}</b><span>${esc(f.description||'')}</span></div>`).join('');
-}
-
-// ===== Links & Platforms =====
-async function loadLinks(){
-  const {data,error}=await sb.from('links').select('*').order('sort_order').order('created_at');
-  if(error){$('#linksGrid').innerHTML='<div class="empty">Gagal memuat data.</div>';return;}
-  const links=data||[];
-  $('#stLinks').textContent=links.length;
-  const plats=links.filter(l=>l.type==='platform');
-  $('#platformGrid').innerHTML=plats.length?plats.map(l=>`
-    <a class="plat" href="${esc(l.url)}" target="_blank" onclick="trackClick('${l.id}')">
-      <div class="ico">${icoHtml(l)}</div><b>${esc(l.title)}</b><span>${esc(l.description||'')}</span>
-    </a>`).join(''):'<div class="empty">Belum ada platform.</div>';
-  const others=links.filter(l=>l.type!=='platform');
-  $('#linksGrid').innerHTML=others.length?others.map(l=>`
-    <a class="link-card" href="${esc(l.url)}" target="_blank" onclick="trackClick('${l.id}')">
-      <div class="ico">${icoHtml(l)}</div>
-      <div class="t"><b>${esc(l.title)}</b><span>${esc(l.description||l.url)}</span></div>
-      <span class="arr">→</span>
-    </a>`).join(''):'<div class="empty">Belum ada link.</div>';
-  $('#aboutSoc').innerHTML=plats.slice(0,6).map(l=>`<a href="${esc(l.url)}" target="_blank" title="${esc(l.title)}">${icoHtml(l)}</a>`).join('');
-  watchReveals();
-}
-async function trackClick(id){ try{ await sb.rpc('increment_click',{row_id:id}); }catch(e){} }
-
-// ===== Products =====
-let ALL_PRODUCTS=[];
-async function loadProducts(){
-  const {data,error}=await sb.from('products').select('*').order('sort_order').order('created_at');
-  if(error){$('#productsGrid').innerHTML='<div class="empty">Gagal memuat produk.</div>';return;}
-  ALL_PRODUCTS=data||[];
-  $('#stProducts').textContent=ALL_PRODUCTS.length;
-  const cats=['Semua',...new Set(ALL_PRODUCTS.map(p=>p.category||'Lainnya'))];
-  const cur=$('#prodFilters .filter.active')?.dataset.cat||'Semua';
-  $('#prodFilters').innerHTML=cats.map(c=>`<button class="filter ${c===cur?'active':''}" data-cat="${esc(c)}" onclick="filterProducts('${esc(c)}',this)">${esc(c)}</button>`).join('');
-  renderProducts(cur);
-  watchReveals();
-}
-function filterProducts(cat,el){
-  document.querySelectorAll('.filter').forEach(f=>f.classList.remove('active'));
-  if(el) el.classList.add('active');
-  renderProducts(cat);
-}
-function renderProducts(cat){
-  const list=ALL_PRODUCTS.filter(p=>cat==='Semua'||(p.category||'Lainnya')===cat);
-  $('#productsGrid').innerHTML=list.length?list.map(p=>`
-    <div class="prod">
-      <div class="prod-img">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:'🛍️'}</div>
-      <div class="prod-body">
-        <span class="prod-cat">${esc(p.category||'Layanan')}</span>
-        <h3>${esc(p.name)}</h3>
-        <p>${esc(p.description||'')}</p>
-        <div class="prod-foot">
-          <b>${p.price?'Rp '+Number(p.price).toLocaleString('id-ID'):'Hubungi kami'}</b>
-          <a href="${esc(p.url||('#'))}" ${p.url?'target="_blank"':''} onclick="orderProduct(event,'${p.id}','${esc(p.name)}')">Pesan →</a>
-        </div>
+<div id="admin-panel">
+  <div id="admin-login">
+    <div class="login-box">
+      <h2>Admin Login</h2>
+      <div class="admin-form">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="admin@zyanstudio.com" />
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Password" />
+        <button class="btn btn-primary" id="login-btn">
+          <i class="fa-solid fa-sign-in-alt"></i> Masuk
+        </button>
+        <button class="btn" id="signup-btn" style="margin-top: 0.4rem;">
+          <i class="fa-solid fa-user-plus"></i> Daftar (pertama kali)
+        </button>
+        <button class="btn" id="login-close-btn" style="margin-top: 0.4rem;">
+          <i class="fa-solid fa-times"></i> Tutup
+        </button>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">
+          Setelah signup, aktifkan user di Supabase Dashboard - Authentication
+        </p>
       </div>
-    </div>`).join(''):'<div class="empty">Produk segera hadir.</div>';
+    </div>
+  </div>
+
+  <div id="admin-dashboard" style="display: none;">
+    <div class="admin-header">
+      <h2>Admin Dashboard</h2>
+      <div style="display: flex; gap: 0.6rem; align-items: center;">
+        <span id="admin-email-display" style="font-size: 0.9rem;"></span>
+        <button class="btn" id="admin-refresh-btn" title="Refresh"><i class="fa-solid fa-sync"></i></button>
+        <button class="btn" id="admin-logout-btn"><i class="fa-solid fa-sign-out-alt"></i> Logout</button>
+        <button class="btn" id="admin-close-btn"><i class="fa-solid fa-times"></i></button>
+      </div>
+    </div>
+    <div class="admin-tabs" id="admin-tabs">
+      <button class="admin-tab active" data-tab="overview">Overview</button>
+      <button class="admin-tab" data-tab="platforms">Platforms</button>
+      <button class="admin-tab" data-tab="websites">Websites</button>
+      <button class="admin-tab" data-tab="products">Products</button>
+      <button class="admin-tab" data-tab="orders">Orders</button>
+      <button class="admin-tab" data-tab="testimonials">Testimonials</button>
+      <button class="admin-tab" data-tab="faqs">FAQs</button>
+      <button class="admin-tab" data-tab="settings">Settings</button>
+      <button class="admin-tab" data-tab="telegram">Telegram</button>
+      <button class="admin-tab" data-tab="activity">Activity</button>
+      <button class="admin-tab" data-tab="sql">SQL Setup</button>
+    </div>
+    <div class="admin-content" id="admin-content"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const CFG = window.APP_CONFIG;
+const { createClient } = supabase;
+const db = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
+
+let state = {
+  platforms: [], websites: [], products: [], testimonials: [], faqs: [], settings: {},
+  user: null, activeTab: 'overview', activeCategory: 'all'
+};
+
+const $ = (sel, ctx=document) => ctx.querySelector(sel);
+const $$ = (sel, ctx=document) => [...ctx.querySelectorAll(sel)];
+
+const toast = (msg, type='info') => {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+  el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+  $('#toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+};
+
+const rupiah = (n) => 'Rp ' + (Number(n)||0).toLocaleString('id-ID');
+const escapeHtml = (s) => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logActivity = async (action, details={}) => {
+  try { await db.from('activity_log').insert({ action, details }); } catch(e) {}
+};
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  const icon = $('#theme-toggle i');
+  icon.className = theme === 'dark' ? 'fa-solid fa-moon' :
+                    theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-circle-half-stroke';
 }
-function orderProduct(e,id,name){
-  e.preventDefault();
-  const wa=SETTINGS.whatsapp||'6285166509026';
-  const url=p=>p.url||('https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya mau pesan *'+p.name+'* (Zyanox Studio)'));
-  const p=ALL_PRODUCTS.find(x=>x.id===id);
-  if(!p) return;
-  try{ sb.from('orders').insert({product_id:id,product_name:p.name,price:p.price}).then(()=>{}); }catch(err){}
-  window.open(url(p),'_blank');
+function cycleTheme() {
+  const cur = localStorage.getItem('theme') || 'auto';
+  const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+  applyTheme(next);
+  toast(`Tema: ${next}`, 'info');
 }
 
-// ===== Contact message =====
-async function sendMessage(ev){
-  ev.preventDefault();
-  const btn=$('#msgBtn'); btn.disabled=true; btn.textContent='Mengirim...';
-  try{
-    const {error}=await sb.from('messages').insert({
-      name:$('#msgName').value.trim(), contact:$('#msgContact').value.trim(), message:$('#msgText').value.trim()
+async function loadAllData() {
+  try {
+    const [plats, sites, prods, tests, faqs, setts] = await Promise.all([
+      db.from('platforms').select('*').order('order_index'),
+      db.from('websites').select('*').order('order_index'),
+      db.from('products').select('*').order('order_index'),
+      db.from('testimonials').select('*').order('created_at', { ascending: false }),
+      db.from('faqs').select('*').order('order_index'),
+      db.from('settings').select('*')
+    ]);
+    state.platforms = plats.data?.length ? plats.data : CFG.DEFAULT_PLATFORMS;
+    state.websites = sites.data?.length ? sites.data : CFG.DEFAULT_WEBSITES;
+    state.products = prods.data?.length ? prods.data : CFG.DEFAULT_PRODUCTS;
+    state.testimonials = tests.data || [];
+    state.faqs = faqs.data || [];
+    state.settings = {};
+    (setts.data || []).forEach(s => state.settings[s.key] = s.value);
+  } catch(e) {
+    console.warn('DB error, using defaults:', e);
+    state.platforms = CFG.DEFAULT_PLATFORMS;
+    state.websites = CFG.DEFAULT_WEBSITES;
+    state.products = CFG.DEFAULT_PRODUCTS;
+    toast('Mode offline - pakai data default', 'info');
+  }
+}
+
+function renderHero() {
+  const s = state.settings;
+  const site = CFG.SITE;
+  $('#hero-name').textContent = s.hero_name || 'Zyan';
+  $('#hero-tagline').textContent = s.hero_tagline || site.tagline;
+  $('#hero-desc').textContent = s.hero_desc || site.description;
+  $('#hero-badge').textContent = s.hero_badge || site.tagline;
+  $('#about-text').textContent = s.about_text || 'Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.';
+  const name = s.site_name || site.name;
+  $('#site-name-nav').textContent = name;
+  $('#site-name-footer').textContent = name;
+  document.title = `${name} - Portfolio & Digital Services`;
+}
+
+function renderPlatforms() {
+  const grid = $('#platforms-grid');
+  if (!state.platforms.length) {
+    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>';
+    return;
+  }
+  grid.innerHTML = state.platforms.map(p => `
+    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="card platform-card sketch-hover">
+      <div class="platform-icon"><i class="${escapeHtml(p.icon || 'fa-solid fa-link')}"></i></div>
+      <div class="platform-info">
+        <h3>${escapeHtml(p.name)}</h3>
+        <p>${escapeHtml(p.description || 'Kunjungi platform')}</p>
+      </div>
+    </a>
+  `).join('');
+}
+
+function renderWebsites() {
+  const grid = $('#websites-grid');
+  if (!state.websites.length) {
+    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>';
+    return;
+  }
+  grid.innerHTML = state.websites.map(w => `
+    <div class="card website-card sketch-hover">
+      <div class="platform-icon"><i class="${escapeHtml(w.icon || 'fa-solid fa-globe')}"></i></div>
+      <h3>${escapeHtml(w.name)}</h3>
+      <p>${escapeHtml(w.description || '')}</p>
+      <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener" class="btn btn-primary">
+        <i class="fa-solid fa-external-link-alt"></i> Kunjungi
+      </a>
+    </div>
+  `).join('');
+}
+
+function renderProducts() {
+  const grid = $('#products-grid');
+  const cats = ['all', ...new Set(state.products.map(p => p.category).filter(Boolean))];
+  $('#product-filters').innerHTML = cats.map(c => `
+    <button class="filter-chip ${c===state.activeCategory?'active':''}" data-cat="${escapeHtml(c)}">
+      ${c === 'all' ? 'Semua' : escapeHtml(c)}
+    </button>
+  `).join('');
+  $$('#product-filters .filter-chip').forEach(b => {
+    b.onclick = () => { state.activeCategory = b.dataset.cat; renderProducts(); };
+  });
+  const filtered = state.activeCategory === 'all'
+    ? state.products
+    : state.products.filter(p => p.category === state.activeCategory);
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-box-open"></i><p>Tidak ada produk di kategori ini</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="card product-card sketch-hover" style="position: relative;">
+      ${p.featured ? '<span class="badge-featured">Unggulan</span>' : ''}
+      <div class="product-img">
+        ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : `<i class="fa-solid fa-box"></i>`}
+      </div>
+      <h3>${escapeHtml(p.name)}</h3>
+      <p>${escapeHtml(p.description || '')}</p>
+      <div class="product-meta">
+        <span class="product-price">${rupiah(p.price)}</span>
+        <span class="product-stock">${p.stock > 0 ? `Stok: ${p.stock}` : 'Habis'}</span>
+      </div>
+      <button class="btn btn-primary" onclick="orderProduct(${p.id})">
+        <i class="fa-solid fa-cart-plus"></i> Pesan
+      </button>
+    </div>
+  `).join('');
+}
+
+function renderTestimonials() {
+  const grid = $('#testimonials-grid');
+  if (!state.testimonials.length) {
+    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>';
+    return;
+  }
+  grid.innerHTML = state.testimonials.map(t => {
+    const rating = t.rating || 5;
+    const stars = '<i class="fa-solid fa-star"></i>'.repeat(rating) + '<i class="fa-regular fa-star"></i>'.repeat(5 - rating);
+    return `
+    <div class="card testimonial-card sketch-hover">
+      <div class="stars">${stars}</div>
+      <p>"${escapeHtml(t.text)}"</p>
+      <div class="author">
+        <div class="author-avatar">${escapeHtml((t.name||'?')[0].toUpperCase())}</div>
+        <span>${escapeHtml(t.name)}</span>
+      </div>
+    </div>
+  `}).join('');
+}
+
+function renderFaqs() {
+  const list = $('#faq-list');
+  if (!state.faqs.length) {
+    list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-question-circle"></i><p>Belum ada FAQ</p></div>';
+    return;
+  }
+  list.innerHTML = state.faqs.map(f => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        <span>${escapeHtml(f.question)}</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-a"><p>${escapeHtml(f.answer)}</p></div>
+    </div>
+  `).join('');
+}
+
+function renderContact() {
+  const site = CFG.SITE;
+  const s = state.settings;
+  const wa = (s.whatsapp || site.whatsapp).replace(/\D/g,'');
+  const tg = (s.telegram || site.telegram).replace('@','');
+  const email = s.email || site.email;
+  $('#contact-grid').innerHTML = `
+    <div class="card contact-card sketch-hover">
+      <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+      <h3>WhatsApp</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">+${wa}</p>
+      <a href="https://wa.me/${wa}" target="_blank" class="btn btn-primary">Chat</a>
+    </div>
+    <div class="card contact-card sketch-hover">
+      <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+      <h3>Telegram</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">@${tg}</p>
+      <a href="https://t.me/${tg}" target="_blank" class="btn btn-primary">Chat</a>
+    </div>
+    <div class="card contact-card sketch-hover">
+      <i class="fa-solid fa-envelope" style="color: var(--warn);"></i>
+      <h3>Email</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">${escapeHtml(email)}</p>
+      <a href="mailto:${email}" class="btn btn-primary">Kirim</a>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderHero(); renderPlatforms(); renderWebsites();
+  renderProducts(); renderTestimonials(); renderFaqs(); renderContact();
+}
+
+window.orderProduct = async (productId) => {
+  const product = state.products.find(p => p.id === productId);
+  if (!product) return;
+  const name = prompt('Nama kamu:');
+  if (!name) return;
+  const contact = prompt('Kontak kamu (WA/Telegram):');
+  if (!contact) return;
+  const notes = prompt('Catatan (opsional):') || '';
+  try {
+    await db.from('orders').insert({
+      name, contact, product_id: product.id,
+      product_name: product.name, quantity: 1, notes
     });
-    if(error) throw error;
-    toast('✅ Pesan terkirim! Kami akan segera membalas.');
-    $('#msgName').value=''; $('#msgContact').value=''; $('#msgText').value='';
-  }catch(e){ toast('Gagal mengirim: '+e.message,true); }
-  btn.disabled=false; btn.textContent='📩 Kirim Pesan';
+    await sendTelegramNotification(
+      `<b>Order Baru</b>\n\nNama: ${name}\nKontak: ${contact}\nProduk: ${product.name}\nHarga: ${rupiah(product.price)}\nCatatan: ${notes || '-'}`
+    );
+    logActivity('order_created', { product: product.name, name });
+    toast('Pesanan terkirim. Admin akan menghubungi kamu', 'success');
+    const wa = (state.settings.whatsapp || CFG.SITE.whatsapp).replace(/\D/g,'');
+    setTimeout(() => {
+      const msg = encodeURIComponent(`Halo, saya ${name}. Saya mau pesan ${product.name} (${rupiah(product.price)}). Kontak: ${contact}. Catatan: ${notes}`);
+      window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
+    }, 800);
+  } catch(e) {
+    toast('Gagal kirim pesanan: ' + e.message, 'error');
+  }
+};
+
+async function sendTelegramNotification(message) {
+  const botToken = state.settings.telegram_bot_token;
+  const chatId = state.settings.telegram_chat_id;
+  if (!botToken || !chatId) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML' })
+    });
+    const data = await res.json();
+    return data.ok;
+  } catch(e) { console.warn('Telegram error:', e); return false; }
 }
 
-// ===== init =====
-Promise.all([loadSettings(),loadLinks(),loadProducts()]).then(watchReveals);
+function openAdmin() {
+  $('#admin-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  checkSession();
+}
+function closeAdmin() {
+  $('#admin-panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function checkSession() {
+  const { data: { session } } = await db.auth.getSession();
+  if (session) {
+    state.user = session.user;
+    $('#admin-login').style.display = 'none';
+    $('#admin-dashboard').style.display = 'block';
+    $('#admin-email-display').textContent = session.user.email;
+    renderAdminTab('overview');
+  } else {
+    $('#admin-login').style.display = 'block';
+    $('#admin-dashboard').style.display = 'none';
+  }
+}
+
+async function adminLogin() {
+  const email = $('#login-email').value.trim();
+  const password = $('#login-password').value;
+  if (!email || !password) return toast('Isi email dan password', 'error');
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) return toast('Login gagal: ' + error.message, 'error');
+  toast('Login berhasil', 'success');
+  checkSession();
+  logActivity('admin_login');
+}
+
+async function adminSignup() {
+  const email = $('#login-email').value.trim();
+  const password = $('#login-password').value;
+  if (!email || !password) return toast('Isi email dan password', 'error');
+  if (password.length < 6) return toast('Password minimal 6 karakter', 'error');
+  const { error } = await db.auth.signUp({ email, password });
+  if (error) return toast('Signup gagal: ' + error.message, 'error');
+  toast('Akun dibuat. Cek email dan aktifkan di Supabase Dashboard', 'success');
+}
+
+async function adminLogout() {
+  await db.auth.signOut();
+  state.user = null;
+  toast('Logout berhasil', 'info');
+  closeAdmin();
+  checkSession();
+}
+
+function renderAdminTab(tab) {
+  state.activeTab = tab;
+  $$('#admin-tabs .admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const content = $('#admin-content');
+  switch(tab) {
+    case 'overview': content.innerHTML = renderOverview(); break;
+    case 'platforms': content.innerHTML = renderAdminPlatforms(); bindAdminPlatforms(); break;
+    case 'websites': content.innerHTML = renderAdminWebsites(); bindAdminWebsites(); break;
+    case 'products': content.innerHTML = renderAdminProducts(); bindAdminProducts(); break;
+    case 'orders': content.innerHTML = renderAdminOrders(); break;
+    case 'testimonials': content.innerHTML = renderAdminTestimonials(); bindAdminTestimonials(); break;
+    case 'faqs': content.innerHTML = renderAdminFaqs(); bindAdminFaqs(); break;
+    case 'settings': content.innerHTML = renderAdminSettings(); bindAdminSettings(); break;
+    case 'telegram': content.innerHTML = renderAdminTelegram(); bindAdminTelegram(); break;
+    case 'activity': content.innerHTML = renderAdminActivity(); break;
+    case 'sql': content.innerHTML = renderAdminSql(); break;
+  }
+}
+
+function renderOverview() {
+  return `
+    <div class="admin-card">
+      <h3>Statistik</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="num">${state.platforms.length}</div><div class="label">Platforms</div></div>
+        <div class="stat-card"><div class="num">${state.websites.length}</div><div class="label">Websites</div></div>
+        <div class="stat-card"><div class="num">${state.products.length}</div><div class="label">Products</div></div>
+        <div class="stat-card"><div class="num">${state.testimonials.length}</div><div class="label">Testimonials</div></div>
+        <div class="stat-card"><div class="num">${state.faqs.length}</div><div class="label">FAQs</div></div>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Quick Start</h3>
+      <ol style="padding-left: 1.2rem; line-height: 2;">
+        <li>Sudah jalankan SQL setup di Supabase</li>
+        <li>Isi Settings untuk info situs</li>
+        <li>Isi Telegram (bot token dan chat id) untuk notifikasi order</li>
+        <li>Kelola Platforms, Websites, Products</li>
+        <li>Lihat order masuk di Orders</li>
+      </ol>
+    </div>
+  `;
+}
+
+function renderAdminPlatforms() {
+  return `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-plus"></i> Tambah Platform</h3>
+      <div class="admin-form">
+        <div class="row">
+          <div><label>Nama</label><input id="plat-name" placeholder="WhatsApp"/></div>
+          <div><label>URL</label><input id="plat-url" placeholder="https://..."/></div>
+        </div>
+        <div class="row">
+          <div><label>Icon (FontAwesome class)</label><input id="plat-icon" placeholder="fa-brands fa-whatsapp"/></div>
+          <div><label>Kategori</label><input id="plat-cat" placeholder="social"/></div>
+        </div>
+        <div><label>Deskripsi</label><input id="plat-desc" placeholder="Deskripsi singkat"/></div>
+        <button class="btn btn-primary" id="plat-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Daftar Platform (${state.platforms.length})</h3>
+      <div>${state.platforms.map(p => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong><i class="${escapeHtml(p.icon||'fa-solid fa-link')}"></i> ${escapeHtml(p.name)}</strong>
+            <small>${escapeHtml(p.url)}</small>
+            <small>${escapeHtml(p.description||'')}</small>
+          </div>
+          <div class="admin-item-actions">
+            <button onclick="editPlatform(${p.id})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button class="danger" onclick="deletePlatform(${p.id})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada platform</div>'}</div>
+    </div>
+  `;
+}
+function bindAdminPlatforms() {
+  $('#plat-add-btn').onclick = async () => {
+    const name = $('#plat-name').value.trim();
+    const url = $('#plat-url').value.trim();
+    if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
+    const { error } = await db.from('platforms').insert({
+      name, url,
+      icon: $('#plat-icon').value.trim() || 'fa-solid fa-link',
+      description: $('#plat-desc').value.trim(),
+      category: $('#plat-cat').value.trim() || 'social',
+      order_index: state.platforms.length + 1
+    });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Platform ditambahkan', 'success');
+    await reloadAndRender();
+    renderAdminTab('platforms');
+  };
+}
+window.editPlatform = async (id) => {
+  const p = state.platforms.find(x => x.id === id);
+  if (!p) return;
+  const name = prompt('Nama:', p.name); if (name === null) return;
+  const url = prompt('URL:', p.url); if (url === null) return;
+  const icon = prompt('Icon:', p.icon); if (icon === null) return;
+  const desc = prompt('Deskripsi:', p.description||''); if (desc === null) return;
+  const { error } = await db.from('platforms').update({ name, url, icon, description: desc }).eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Updated', 'success');
+  await reloadAndRender(); renderAdminTab('platforms');
+};
+window.deletePlatform = async (id) => {
+  if (!confirm('Hapus platform ini?')) return;
+  const { error } = await db.from('platforms').delete().eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Terhapus', 'success');
+  await reloadAndRender(); renderAdminTab('platforms');
+};
+
+function renderAdminWebsites() {
+  return `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-plus"></i> Tambah Website</h3>
+      <div class="admin-form">
+        <div class="row">
+          <div><label>Nama</label><input id="web-name" placeholder="Zyan TopUp"/></div>
+          <div><label>URL</label><input id="web-url" placeholder="https://..."/></div>
+        </div>
+        <div class="row">
+          <div><label>Icon</label><input id="web-icon" placeholder="fa-solid fa-store"/></div>
+          <div><label>Kategori</label><input id="web-cat" placeholder="shop"/></div>
+        </div>
+        <div><label>Deskripsi</label><input id="web-desc" placeholder="Deskripsi singkat"/></div>
+        <button class="btn btn-primary" id="web-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Daftar Website (${state.websites.length})</h3>
+      <div>${state.websites.map(w => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong><i class="${escapeHtml(w.icon||'fa-solid fa-globe')}"></i> ${escapeHtml(w.name)}</strong>
+            <small>${escapeHtml(w.url)}</small>
+          </div>
+          <div class="admin-item-actions">
+            <button onclick="editWebsite(${w.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="danger" onclick="deleteWebsite(${w.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada website</div>'}</div>
+    </div>
+  `;
+}
+function bindAdminWebsites() {
+  $('#web-add-btn').onclick = async () => {
+    const name = $('#web-name').value.trim();
+    const url = $('#web-url').value.trim();
+    if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
+    const { error } = await db.from('websites').insert({
+      name, url,
+      icon: $('#web-icon').value.trim() || 'fa-solid fa-globe',
+      description: $('#web-desc').value.trim(),
+      category: $('#web-cat').value.trim() || 'shop',
+      order_index: state.websites.length + 1
+    });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Website ditambahkan', 'success');
+    await reloadAndRender(); renderAdminTab('websites');
+  };
+}
+window.editWebsite = async (id) => {
+  const w = state.websites.find(x => x.id === id);
+  if (!w) return;
+  const name = prompt('Nama:', w.name); if (name === null) return;
+  const url = prompt('URL:', w.url); if (url === null) return;
+  const icon = prompt('Icon:', w.icon); if (icon === null) return;
+  const desc = prompt('Deskripsi:', w.description||''); if (desc === null) return;
+  const { error } = await db.from('websites').update({ name, url, icon, description: desc }).eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Updated', 'success');
+  await reloadAndRender(); renderAdminTab('websites');
+};
+window.deleteWebsite = async (id) => {
+  if (!confirm('Hapus website ini?')) return;
+  const { error } = await db.from('websites').delete().eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Terhapus', 'success');
+  await reloadAndRender(); renderAdminTab('websites');
+};
+
+function renderAdminProducts() {
+  return `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-plus"></i> Tambah Produk</h3>
+      <div class="admin-form">
+        <div class="row">
+          <div><label>Nama</label><input id="prod-name" placeholder="Token AI"/></div>
+          <div><label>Harga (Rp)</label><input id="prod-price" type="number" placeholder="25000"/></div>
+        </div>
+        <div class="row">
+          <div><label>Kategori</label><input id="prod-cat" placeholder="AI"/></div>
+          <div><label>Stok</label><input id="prod-stock" type="number" placeholder="999"/></div>
+        </div>
+        <div><label>Image URL (opsional)</label><input id="prod-img" placeholder="https://..."/></div>
+        <div><label>Deskripsi</label><textarea id="prod-desc" rows="2"></textarea></div>
+        <label style="display: flex; align-items: center; gap: 0.5rem;">
+          <input type="checkbox" id="prod-featured" style="width: auto;"/> Tampilkan sebagai unggulan
+        </label>
+        <button class="btn btn-primary" id="prod-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Daftar Produk (${state.products.length})</h3>
+      <div>${state.products.map(p => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${p.featured ? '<i class="fa-solid fa-star" style="color: var(--warn);"></i> ' : ''}${escapeHtml(p.name)}</strong>
+            <small>${rupiah(p.price)} - ${escapeHtml(p.category||'-')} - Stok: ${p.stock||0}</small>
+            <small>${escapeHtml(p.description||'')}</small>
+          </div>
+          <div class="admin-item-actions">
+            <button onclick="editProduct(${p.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="danger" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada produk</div>'}</div>
+    </div>
+  `;
+}
+function bindAdminProducts() {
+  $('#prod-add-btn').onclick = async () => {
+    const name = $('#prod-name').value.trim();
+    if (!name) return toast('Nama wajib diisi', 'error');
+    const { error } = await db.from('products').insert({
+      name,
+      description: $('#prod-desc').value.trim(),
+      price: Number($('#prod-price').value) || 0,
+      image_url: $('#prod-img').value.trim(),
+      category: $('#prod-cat').value.trim(),
+      stock: Number($('#prod-stock').value) || 0,
+      featured: $('#prod-featured').checked,
+      order_index: state.products.length + 1
+    });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Produk ditambahkan', 'success');
+    await reloadAndRender(); renderAdminTab('products');
+  };
+}
+window.editProduct = async (id) => {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  const name = prompt('Nama:', p.name); if (name === null) return;
+  const price = prompt('Harga:', p.price); if (price === null) return;
+  const desc = prompt('Deskripsi:', p.description||''); if (desc === null) return;
+  const cat = prompt('Kategori:', p.category||''); if (cat === null) return;
+  const stock = prompt('Stok:', p.stock||0); if (stock === null) return;
+  const img = prompt('Image URL:', p.image_url||''); if (img === null) return;
+  const featured = confirm('Tampilkan sebagai unggulan?');
+  const { error } = await db.from('products').update({
+    name, price: Number(price), description: desc, category: cat,
+    stock: Number(stock), image_url: img, featured
+  }).eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Updated', 'success');
+  await reloadAndRender(); renderAdminTab('products');
+};
+window.deleteProduct = async (id) => {
+  if (!confirm('Hapus produk ini?')) return;
+  const { error } = await db.from('products').delete().eq('id', id);
+  if (error) return toast('Gagal: ' + error.message, 'error');
+  toast('Terhapus', 'success');
+  await reloadAndRender(); renderAdminTab('products');
+};
+
+async function renderAdminOrders() {
+  const { data } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
+  const orders = data || [];
+  return `
+    <div class="admin-card">
+      <h3>Orders (${orders.length})</h3>
+      ${orders.length ? orders.map(o => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${escapeHtml(o.name)} - ${escapeHtml(o.product_name||'-')}</strong>
+            <small>Kontak: ${escapeHtml(o.contact)}</small>
+            <small>Catatan: ${escapeHtml(o.notes||'-')}</small>
+            <small>${new Date(o.created_at).toLocaleString('id-ID')} - Status: ${o.status}</small>
+          </div>
+          <div class="admin-item-actions">
+            ${o.status === 'pending' ? `<button onclick="markOrderDone(${o.id})" title="Selesai"><i class="fa-solid fa-check"></i></button>` : ''}
+            <button class="danger" onclick="deleteOrder(${o.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada order</p></div>'}
+    </div>
+  `;
+}
+window.markOrderDone = async (id) => {
+  await db.from('orders').update({ status: 'done' }).eq('id', id);
+  toast('Order ditandai selesai', 'success');
+  renderAdminTab('orders');
+};
+window.deleteOrder = async (id) => {
+  if (!confirm('Hapus order ini?')) return;
+  await db.from('orders').delete().eq('id', id);
+  toast('Terhapus', 'success');
+  renderAdminTab('orders');
+};
+
+function renderAdminTestimonials() {
+  return `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-plus"></i> Tambah Testimoni</h3>
+      <div class="admin-form">
+        <div class="row">
+          <div><label>Nama</label><input id="test-name" placeholder="Budi"/></div>
+          <div><label>Rating (1-5)</label><input id="test-rating" type="number" min="1" max="5" value="5"/></div>
+        </div>
+        <div><label>Testimoni</label><textarea id="test-text" rows="3"></textarea></div>
+        <button class="btn btn-primary" id="test-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Daftar Testimoni (${state.testimonials.length})</h3>
+      <div>${state.testimonials.map(t => {
+        const rating = t.rating || 5;
+        return `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${escapeHtml(t.name)} (${rating}/5)</strong>
+            <small>${escapeHtml(t.text)}</small>
+          </div>
+          <div class="admin-item-actions">
+            <button class="danger" onclick="deleteTestimonial(${t.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `}).join('') || '<div class="empty-state">Belum ada testimoni</div>'}</div>
+    </div>
+  `;
+}
+function bindAdminTestimonials() {
+  $('#test-add-btn').onclick = async () => {
+    const name = $('#test-name').value.trim();
+    const text = $('#test-text').value.trim();
+    if (!name || !text) return toast('Isi semua field', 'error');
+    const { error } = await db.from('testimonials').insert({
+      name, text, rating: Number($('#test-rating').value) || 5
+    });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Testimoni ditambahkan', 'success');
+    await reloadAndRender(); renderAdminTab('testimonials');
+  };
+}
+window.deleteTestimonial = async (id) => {
+  if (!confirm('Hapus testimoni ini?')) return;
+  await db.from('testimonials').delete().eq('id', id);
+  toast('Terhapus', 'success');
+  await reloadAndRender(); renderAdminTab('testimonials');
+};
+
+function renderAdminFaqs() {
+  return `
+    <div class="admin-card">
+      <h3><i class="fa-solid fa-plus"></i> Tambah FAQ</h3>
+      <div class="admin-form">
+        <div><label>Pertanyaan</label><input id="faq-q" placeholder="Bagaimana cara order?"/></div>
+        <div><label>Jawaban</label><textarea id="faq-a" rows="3"></textarea></div>
+        <button class="btn btn-primary" id="faq-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>Daftar FAQ (${state.faqs.length})</h3>
+      <div>${state.faqs.map(f => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${escapeHtml(f.question)}</strong>
+            <small>${escapeHtml(f.answer)}</small>
+          </div>
+          <div class="admin-item-actions">
+            <button class="danger" onclick="deleteFaq(${f.id})"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">Belum ada FAQ</div>'}</div>
+    </div>
+  `;
+}
+function bindAdminFaqs() {
+  $('#faq-add-btn').onclick = async () => {
+    const q = $('#faq-q').value.trim();
+    const a = $('#faq-a').value.trim();
+    if (!q || !a) return toast('Isi semua field', 'error');
+    const { error } = await db.from('faqs').insert({
+      question: q, answer: a, order_index: state.faqs.length + 1
+    });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('FAQ ditambahkan', 'success');
+    await reloadAndRender(); renderAdminTab('faqs');
+  };
+}
+window.deleteFaq = async (id) => {
+  if (!confirm('Hapus FAQ ini?')) return;
+  await db.from('faqs').delete().eq('id', id);
+  toast('Terhapus', 'success');
+  await reloadAndRender(); renderAdminTab('faqs');
+};
+
+function renderAdminSettings() {
+  const s = state.settings;
+  return `
+    <div class="admin-card">
+      <h3>Pengaturan Situs</h3>
+      <div class="admin-form">
+        <div class="row">
+          <div><label>Nama Situs</label><input id="set-site-name" value="${escapeHtml(s.site_name||CFG.SITE.name)}"/></div>
+          <div><label>Hero Name</label><input id="set-hero-name" value="${escapeHtml(s.hero_name||'Zyan')}"/></div>
+        </div>
+        <div><label>Hero Badge</label><input id="set-hero-badge" value="${escapeHtml(s.hero_badge||'Digital Creative / Tech Services')}"/></div>
+        <div><label>Hero Tagline</label><input id="set-hero-tagline" value="${escapeHtml(s.hero_tagline||CFG.SITE.tagline)}"/></div>
+        <div><label>Hero Description</label><textarea id="set-hero-desc" rows="2">${escapeHtml(s.hero_desc||CFG.SITE.description)}</textarea></div>
+        <div><label>About Text</label><textarea id="set-about" rows="3">${escapeHtml(s.about_text||'Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.')}</textarea></div>
+        <div class="row">
+          <div><label>WhatsApp (6285...)</label><input id="set-wa" value="${escapeHtml(s.whatsapp||CFG.SITE.whatsapp)}"/></div>
+          <div><label>Telegram (@username)</label><input id="set-tg" value="${escapeHtml(s.telegram||CFG.SITE.telegram)}"/></div>
+        </div>
+        <div><label>Email</label><input id="set-email" value="${escapeHtml(s.email||CFG.SITE.email)}"/></div>
+        <button class="btn btn-primary" id="set-save-btn"><i class="fa-solid fa-save"></i> Simpan Semua</button>
+      </div>
+    </div>
+  `;
+}
+function bindAdminSettings() {
+  $('#set-save-btn').onclick = async () => {
+    const pairs = {
+      site_name: $('#set-site-name').value.trim(),
+      hero_name: $('#set-hero-name').value.trim(),
+      hero_badge: $('#set-hero-badge').value.trim(),
+      hero_tagline: $('#set-hero-tagline').value.trim(),
+      hero_desc: $('#set-hero-desc').value.trim(),
+      about_text: $('#set-about').value.trim(),
+      whatsapp: $('#set-wa').value.trim(),
+      telegram: $('#set-tg').value.trim(),
+      email: $('#set-email').value.trim()
+    };
+    const upserts = Object.entries(pairs).map(([key, value]) => ({ key, value, updated_at: new Date().toISOString() }));
+    const { error } = await db.from('settings').upsert(upserts, { onConflict: 'key' });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Settings tersimpan', 'success');
+    await reloadAndRender(); renderAdminTab('settings');
+  };
+}
+
+function renderAdminTelegram() {
+  const s = state.settings;
+  return `
+    <div class="admin-card">
+      <h3>Telegram Bot Notification</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">
+        Notifikasi order baru akan dikirim ke Telegram kamu. Cara:
+      </p>
+      <ol style="padding-left: 1.2rem; line-height: 1.8; margin-bottom: 1rem;">
+        <li>Buat bot di @BotFather, dapatkan token</li>
+        <li>Kirim pesan ke bot kamu, lalu buka <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+        <li>Copy chat_id dari JSON response</li>
+      </ol>
+      <div class="admin-form">
+        <div><label>Bot Token</label><input id="tg-token" value="${escapeHtml(s.telegram_bot_token||'')}" placeholder="123456:ABC..."/></div>
+        <div><label>Chat ID</label><input id="tg-chatid" value="${escapeHtml(s.telegram_chat_id||'')}" placeholder="123456789"/></div>
+        <button class="btn btn-primary" id="tg-save-btn"><i class="fa-solid fa-save"></i> Simpan</button>
+        <button class="btn" id="tg-test-btn"><i class="fa-solid fa-paper-plane"></i> Test Kirim</button>
+      </div>
+    </div>
+  `;
+}
+function bindAdminTelegram() {
+  $('#tg-save-btn').onclick = async () => {
+    const upserts = [
+      { key: 'telegram_bot_token', value: $('#tg-token').value.trim(), updated_at: new Date().toISOString() },
+      { key: 'telegram_chat_id', value: $('#tg-chatid').value.trim(), updated_at: new Date().toISOString() }
+    ];
+    const { error } = await db.from('settings').upsert(upserts, { onConflict: 'key' });
+    if (error) return toast('Gagal: ' + error.message, 'error');
+    toast('Telegram tersimpan', 'success');
+    await reloadAndRender(); renderAdminTab('telegram');
+  };
+  $('#tg-test-btn').onclick = async () => {
+    const ok = await sendTelegramNotification('Test notifikasi dari Zyan Studio berhasil');
+    toast(ok ? 'Pesan terkirim ke Telegram' : 'Gagal kirim (cek token dan chat_id)', ok ? 'success' : 'error');
+  };
+}
+
+async function renderAdminActivity() {
+  const { data } = await db.from('activity_log').select('*').order('created_at', { ascending: false }).limit(50);
+  const logs = data || [];
+  return `
+    <div class="admin-card">
+      <h3>Activity Log (${logs.length})</h3>
+      ${logs.length ? logs.map(l => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <strong>${escapeHtml(l.action)}</strong>
+            <small>${escapeHtml(JSON.stringify(l.details||{}))}</small>
+            <small>${new Date(l.created_at).toLocaleString('id-ID')}</small>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Belum ada aktivitas</div>'}
+    </div>
+  `;
+}
+
+function renderAdminSql() {
+  const sql = `-- Sudah dijalankan lewat Supabase SQL Editor
+-- Jika belum, buka:
+-- https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new
+
+-- Tabel yang dibutuhkan:
+-- platforms, websites, products, settings, orders,
+-- testimonials, faqs, activity_log
+
+-- Semua policy sudah di-set:
+-- - public read untuk konten
+-- - auth write untuk admin
+-- - public insert untuk orders dan activity_log`;
+  return `
+    <div class="admin-card">
+      <h3>SQL Setup</h3>
+      <p style="margin-bottom: 1rem; color: var(--text-muted);">
+        Buka <a href="https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new" target="_blank" style="text-decoration: underline;">Supabase SQL Editor</a>
+        dan jalankan SQL dari chat sebelumnya jika belum.
+      </p>
+      <div class="code-block">${escapeHtml(sql)}</div>
+    </div>
+  `;
+}
+
+async function reloadAndRender() {
+  await loadAllData();
+  renderAll();
+}
+
+async function init() {
+  applyTheme(localStorage.getItem('theme') || 'auto');
+  $('#theme-toggle').onclick = cycleTheme;
+  $('#year').textContent = new Date().getFullYear();
+
+  $('#menu-toggle').onclick = () => $('#nav-links').classList.toggle('open');
+  $$('#nav-links a').forEach(a => a.onclick = () => $('#nav-links').classList.remove('open'));
+  window.addEventListener('scroll', () => {
+    $('#navbar').classList.toggle('scrolled', window.scrollY > 20);
+    $('#back-to-top').classList.toggle('visible', window.scrollY > 400);
+  });
+  $('#back-to-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  $('#admin-open-btn').onclick = openAdmin;
+  $('#admin-close-btn').onclick = closeAdmin;
+  $('#login-close-btn').onclick = closeAdmin;
+  $('#login-btn').onclick = adminLogin;
+  $('#signup-btn').onclick = adminSignup;
+  $('#admin-logout-btn').onclick = adminLogout;
+  $('#admin-refresh-btn').onclick = async () => {
+    await reloadAndRender();
+    renderAdminTab(state.activeTab);
+    toast('Data di-refresh', 'success');
+  };
+  $$('#admin-tabs .admin-tab').forEach(b => {
+    b.onclick = () => renderAdminTab(b.dataset.tab);
+  });
+
+  db.auth.onAuthStateChange((event, session) => {
+    state.user = session?.user || null;
+    if (state.user && $('#admin-panel').classList.contains('open')) {
+      $('#admin-login').style.display = 'none';
+      $('#admin-dashboard').style.display = 'block';
+      $('#admin-email-display').textContent = state.user.email;
+    }
+  });
+
+  await loadAllData();
+  renderAll();
+
+  setTimeout(() => $('#loader').classList.add('hidden'), 400);
+}
+
+document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
