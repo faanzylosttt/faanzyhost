@@ -6,7 +6,7 @@
 window.APP_CONFIG = {
   // --- Supabase ---
   SUPABASE_URL: "https://dmnvrorzgteksqcgvbsv.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_9lXeeQK5J-soRNstsO03VQ_4lyd8N27",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_Pm7Wl4gm9F2HEwVyFUZdMg_yu2vKrEp",
   SUPABASE_JWKS_URL: "https://dmnvrorzgteksqcgvbsv.supabase.co/auth/v1/.well-known/jwks.json",
 
   // ⚠️ JANGAN taruh SUPABASE_SECRET_KEY di sini (client-side)
