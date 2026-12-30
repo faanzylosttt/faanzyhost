@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Zyan Studio - Portfolio, platform, dan toko digital. Token AI, VPS, hosting, domain, top up game, dan lebih banyak lagi." />
-  <meta name="author" content="Zyan Studio" />
-  <meta property="og:title" content="Zyan Studio - Digital Creative & Tech Services" />
-  <meta property="og:description" content="Portfolio dan toko digital terpercaya." />
-  <meta property="og:type" content="website" />
+  <meta name="description" content="Zyan Studio - Portfolio, platform, dan toko digital." />
   <title>Zyan Studio - Portfolio & Digital Services</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,9 +15,7 @@
     :root {
       --font-head: 'Caveat', cursive;
       --font-body: 'Patrick Hand', 'Kalam', cursive;
-      --font-mono: 'Kalam', cursive;
       --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      --radius-sketch2: 15px 225px 15px 255px / 225px 15px 255px 15px;
       --bg: #fbf8f1;
       --bg-elevated: #ffffff;
       --paper: #f5efe4;
@@ -62,11 +56,12 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+      padding-bottom: 70px;
     }
     h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; }
-    h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
-    h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
-    h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+    h1 { font-size: clamp(2.4rem, 8vw, 4.8rem); }
+    h2 { font-size: clamp(1.9rem, 5vw, 3rem); margin-bottom: 1rem; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
     a { color: inherit; text-decoration: none; }
     button { font-family: var(--font-body); cursor: pointer; }
     img { max-width: 100%; display: block; }
@@ -75,308 +70,222 @@
       background: var(--bg-elevated); color: var(--text);
       border: 2.5px solid var(--border);
       border-radius: var(--radius-sketch);
-      padding: 0.6rem 1rem; width: 100%;
+      padding: 0.65rem 0.9rem; width: 100%;
       outline: none; transition: 0.2s;
     }
-    input:focus, textarea:focus, select:focus { box-shadow: 3px 3px 0 var(--border); transform: translate(-1px,-1px); }
-
-    .sketch-hover:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
-
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; }
-    section { padding: 4rem 0; }
+    input:focus, textarea:focus, select:focus { box-shadow: 3px 3px 0 var(--border); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; position: relative; z-index: 2; }
+    section { padding: 3.8rem 0; }
 
     #navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: var(--bg-elevated);
       border-bottom: 2.5px solid var(--border);
-      transition: all 0.3s;
     }
     #navbar.scrolled { box-shadow: 0 4px 0 var(--shadow); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.2rem; max-width: 1200px; margin: 0 auto; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.2rem; max-width: 1200px; margin: 0 auto; }
     .nav-logo { font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-    .nav-logo i { font-size: 1.5rem; }
-    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links { display: flex; gap: 1.4rem; align-items: center; }
     .nav-links a { font-size: 1.05rem; font-weight: 500; position: relative; padding: 0.2rem 0; }
-    .nav-links a::after {
-      content: ''; position: absolute; left: 0; bottom: -3px;
-      width: 0; height: 2.5px; background: var(--border);
-      transition: width 0.3s; border-radius: 2px;
-    }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 2.5px; background: var(--border); transition: width 0.3s; }
     .nav-links a:hover::after { width: 100%; }
-    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .nav-actions { display: flex; gap: 0.55rem; align-items: center; }
     .icon-btn {
       background: transparent; border: 2.5px solid var(--border);
       border-radius: 50%; width: 42px; height: 42px;
-      display: grid; place-items: center; font-size: 1.1rem;
+      display: grid; place-items: center; font-size: 1.05rem;
       transition: 0.2s; color: var(--text);
     }
-    .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); transform: rotate(10deg); }
+    .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); }
     .menu-toggle { display: none; }
 
-    #hero { padding-top: 8rem; text-align: center; position: relative; overflow: hidden; }
+    #hero { padding-top: 7.5rem; text-align: center; position: relative; overflow: hidden; }
     .hero-badge {
-      display: inline-block; padding: 0.4rem 1.2rem;
+      display: inline-block; padding: 0.35rem 1.1rem;
       border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem;
-      background: var(--paper); transform: rotate(-2deg);
+      font-size: 0.95rem; font-weight: 600; margin-bottom: 1.4rem;
+      background: var(--paper); transform: rotate(-1.5deg);
     }
     .hero-title { margin-bottom: 1rem; }
     .hero-title .highlight { position: relative; display: inline-block; }
     .hero-title .highlight::after {
       content: ''; position: absolute; left: -4%; right: -4%; bottom: 8%;
-      height: 18px; background: var(--text); opacity: 0.18;
-      border-radius: var(--radius-sketch); z-index: -1;
-      transform: rotate(-1.5deg);
+      height: 16px; background: var(--text); opacity: 0.16; border-radius: var(--radius-sketch); z-index: -1; transform: rotate(-1.5deg);
     }
-    .hero-desc { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2rem; }
-    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-desc { font-size: 1.2rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2rem; }
+    .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+
     .btn {
-      padding: 0.85rem 1.8rem; font-size: 1.05rem; font-weight: 600;
+      padding: 0.8rem 1.6rem; font-size: 1rem; font-weight: 600;
       border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
       background: var(--bg-elevated); color: var(--text);
-      transition: 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
-      cursor: pointer;
+      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     }
-    .btn:hover { transform: translate(-3px,-3px); box-shadow: 5px 5px 0 var(--border); }
+    .btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--border); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-primary { background: var(--accent); color: var(--accent-contrast); }
-    .btn-primary:hover { box-shadow: 5px 5px 0 var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
 
     .doodle {
-      position: absolute; opacity: 0.35; pointer-events: none;
-      font-size: 2.5rem; color: var(--text);
-      animation: float 6s ease-in-out infinite;
+      position: absolute; opacity: 0.14; pointer-events: none;
+      font-size: 2.2rem; color: var(--text); z-index: 0;
+      animation: float 7s ease-in-out infinite;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(8deg); }
-    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
 
-    .section-title { text-align: center; margin-bottom: 0.5rem; position: relative; }
-    .section-title::after {
-      content: ''; display: block; width: 80px; height: 4px;
-      background: var(--border); margin: 0.8rem auto 0;
-      border-radius: var(--radius-sketch);
-    }
-    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem; }
+    .section-title { text-align: center; margin-bottom: 0.4rem; }
+    .section-title::after { content: ''; display: block; width: 75px; height: 3.5px; background: var(--border); margin: 0.7rem auto 0; border-radius: var(--radius-sketch); }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 2.2rem; font-size: 1.05rem; }
 
-    .grid { display: grid; gap: 1.2rem; }
-    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .grid { display: grid; gap: 1.1rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 
     .card {
-      background: var(--bg-elevated); padding: 1.5rem;
+      background: var(--bg-elevated); padding: 1.4rem;
       border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      transition: 0.25s; position: relative;
+      transition: 0.2s; position: relative;
     }
-    .card:hover { transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--border); }
-    .platform-card { display: flex; align-items: center; gap: 1rem; cursor: pointer; }
+    .card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--border); }
+
+    .platform-card { display: flex; align-items: center; gap: 0.9rem; }
     .platform-icon {
-      width: 55px; height: 55px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 1.8rem;
-      border: 2.5px solid var(--border); border-radius: 50%;
-      background: var(--paper);
+      width: 52px; height: 52px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.6rem;
+      border: 2.5px solid var(--border); border-radius: 50%; background: var(--paper);
     }
-    .platform-info h3 { font-size: 1.4rem; margin-bottom: 0.1rem; }
-    .platform-info p { font-size: 0.95rem; color: var(--text-muted); }
+    .platform-info h3 { font-size: 1.3rem; margin-bottom: 0.1rem; }
+    .platform-info p { font-size: 0.92rem; color: var(--text-muted); }
 
     .website-card { text-align: center; }
-    .website-card .platform-icon { margin: 0 auto 1rem; width: 70px; height: 70px; font-size: 2.2rem; }
-    .website-card h3 { margin-bottom: 0.5rem; }
-    .website-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    .website-card .btn { padding: 0.5rem 1.2rem; font-size: 0.95rem; }
+    .website-card .platform-icon { margin: 0 auto 0.9rem; width: 64px; height: 64px; font-size: 2rem; }
+    .website-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 1rem; }
 
-    .product-filters { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
-    .filter-chip {
-      padding: 0.5rem 1.2rem; border: 2.5px solid var(--border);
-      border-radius: var(--radius-sketch); background: var(--bg-elevated);
-      font-size: 0.95rem; font-weight: 500; transition: 0.2s;
-    }
+    .product-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.8rem; }
+    .filter-chip { padding: 0.45rem 1.1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); background: var(--bg-elevated); font-size: 0.92rem; font-weight: 600; }
     .filter-chip.active { background: var(--accent); color: var(--accent-contrast); }
 
     .product-card { display: flex; flex-direction: column; }
-    .product-card .product-img {
-      width: 100%; height: 160px; margin-bottom: 1rem;
-      border-radius: var(--radius-sketch); border: 2px solid var(--border);
-      background: var(--paper); display: grid; place-items: center;
-      font-size: 3rem; color: var(--text-muted); overflow: hidden;
-    }
-    .product-card .product-img img { width: 100%; height: 100%; object-fit: cover; }
-    .product-card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
-    .product-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
-    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-    .product-price { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; }
-    .product-stock { font-size: 0.85rem; color: var(--text-muted); }
-    .badge-featured {
-      position: absolute; top: -12px; right: 15px;
-      background: var(--accent); color: var(--accent-contrast);
-      padding: 0.2rem 0.8rem; font-size: 0.8rem; font-weight: 700;
-      border-radius: var(--radius-sketch); transform: rotate(4deg);
-      border: 2px solid var(--border);
-    }
+    .product-img { width: 100%; height: 150px; margin-bottom: 0.9rem; border-radius: var(--radius-sketch); border: 2px solid var(--border); background: var(--paper); display: grid; place-items: center; font-size: 2.6rem; color: var(--text-muted); overflow: hidden; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; }
+    .product-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 0.9rem; flex-grow: 1; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+    .product-price { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
+    .product-stock { font-size: 0.82rem; color: var(--text-muted); }
+    .badge-featured { position: absolute; top: -11px; right: 14px; background: var(--accent); color: var(--accent-contrast); padding: 0.15rem 0.7rem; font-size: 0.78rem; font-weight: 700; border-radius: var(--radius-sketch); border: 2px solid var(--border); }
 
-    .testimonial-card { text-align: left; }
-    .testimonial-card .stars { color: var(--warn); margin-bottom: 0.6rem; letter-spacing: 2px; }
-    .testimonial-card .author { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; font-weight: 600; }
-    .testimonial-card .author-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 2px solid var(--border); background: var(--paper);
-      display: grid; place-items: center; font-weight: 700;
-    }
+    .testimonial-card .stars { color: var(--warn); margin-bottom: 0.5rem; }
+    .testimonial-card .author { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-weight: 600; }
+    .author-avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: var(--paper); display: grid; place-items: center; font-weight: 700; }
 
-    .faq-item { margin-bottom: 1rem; }
-    .faq-q {
-      background: var(--bg-elevated); padding: 1.2rem 1.5rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      cursor: pointer; font-weight: 600; font-size: 1.1rem;
-      display: flex; justify-content: space-between; align-items: center;
-      transition: 0.2s;
-    }
-    .faq-q:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--border); }
+    .faq-item { margin-bottom: 0.8rem; }
+    .faq-q { background: var(--bg-elevated); padding: 1rem 1.3rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
     .faq-q i { transition: transform 0.3s; }
-    .faq-a {
-      max-height: 0; overflow: hidden; transition: max-height 0.3s;
-      padding: 0 1.5rem; color: var(--text-muted);
-    }
-    .faq-item.open .faq-a { max-height: 300px; padding: 1rem 1.5rem; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s; padding: 0 1.3rem; color: var(--text-muted); }
+    .faq-item.open .faq-a { max-height: 320px; padding: 0.9rem 1.3rem; }
     .faq-item.open .faq-q i { transform: rotate(180deg); }
 
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
-    .contact-card { text-align: center; padding: 2rem 1rem; }
-    .contact-card i { font-size: 2.5rem; margin-bottom: 1rem; }
-    .contact-card h3 { margin-bottom: 0.4rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    .contact-card { text-align: center; padding: 1.8rem 1rem; }
+    .contact-card i { font-size: 2.2rem; margin-bottom: 0.8rem; }
 
-    footer {
-      padding: 2rem 0; text-align: center;
-      border-top: 2.5px solid var(--border); margin-top: 2rem;
-      color: var(--text-muted); font-size: 0.95rem;
-    }
+    footer { padding: 1.8rem 0; text-align: center; border-top: 2.5px solid var(--border); margin-top: 1.5rem; color: var(--text-muted); font-size: 0.92rem; }
 
-    #floating-btns {
-      position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 90;
-      display: flex; flex-direction: column; gap: 0.6rem;
-    }
-    #floating-btns .icon-btn {
-      width: 52px; height: 52px; font-size: 1.3rem;
-      background: var(--bg-elevated); color: var(--text);
-    }
-    #floating-btns .icon-btn:hover { background: var(--accent); color: var(--accent-contrast); }
-    #back-to-top { opacity: 0; pointer-events: none; transition: 0.3s; }
+    #floating-btns { position: fixed; bottom: 1rem; right: 1rem; z-index: 90; display: flex; flex-direction: column; gap: 0.5rem; }
+    #floating-btns .icon-btn { width: 48px; height: 48px; font-size: 1.15rem; background: var(--bg-elevated); }
+    body.admin-open #floating-btns { display: none; }
+    #back-to-top { opacity: 0; pointer-events: none; transition: 0.25s; }
     #back-to-top.visible { opacity: 1; pointer-events: auto; }
 
-    #loader {
-      position: fixed; inset: 0; z-index: 9999; background: var(--bg);
-      display: grid; place-items: center; transition: opacity 0.4s, visibility 0.4s;
-    }
+    #loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: grid; place-items: center; transition: opacity 0.35s, visibility 0.35s; }
     #loader.hidden { opacity: 0; visibility: hidden; }
     .loader-content { text-align: center; }
-    .loader-content i { font-size: 3rem; animation: spin 1.5s linear infinite; }
+    .loader-content i { font-size: 2.6rem; animation: spin 1.4s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    #toast-container {
-      position: fixed; top: 90px; right: 1.2rem; z-index: 300;
-      display: flex; flex-direction: column; gap: 0.6rem; max-width: 320px;
-    }
-    .toast {
-      padding: 0.9rem 1.2rem; border: 2.5px solid var(--border);
-      border-radius: var(--radius-sketch); background: var(--bg-elevated);
-      box-shadow: 4px 4px 0 var(--border); animation: slideIn 0.3s;
-      font-size: 0.95rem; display: flex; gap: 0.6rem; align-items: center;
-    }
+    #toast-container { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 900; display: flex; flex-direction: column; gap: 0.5rem; width: min(92vw, 380px); pointer-events: none; }
+    .toast { padding: 0.75rem 1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); background: var(--bg-elevated); box-shadow: 3px 3px 0 var(--border); font-size: 0.92rem; display: flex; gap: 0.55rem; align-items: center; pointer-events: auto; }
     .toast.success { border-color: var(--success); color: var(--success); }
     .toast.error { border-color: var(--danger); color: var(--danger); }
-    .toast.info { border-color: var(--border); }
-    @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-    #admin-panel {
-      position: fixed; inset: 0; z-index: 500;
-      background: var(--bg); overflow-y: auto;
-      display: none; padding: 1rem;
-    }
+    /* MODAL ORDER */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 700; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: min(460px, 100%); background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 1.5rem; box-shadow: 6px 6px 0 var(--border); }
+    .modal-box h3 { margin-bottom: 1rem; }
+    .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem; }
+
+    /* ADMIN PANEL CLEAN LAYOUT */
+    #admin-panel { position: fixed; inset: 0; z-index: 600; background: var(--bg); overflow-y: auto; display: none; }
     #admin-panel.open { display: block; }
-    .admin-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1rem 1.5rem; margin-bottom: 1.5rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-      background: var(--bg-elevated);
-    }
-    .admin-header h2 { font-size: 2rem; margin: 0; }
-    .admin-tabs {
-      display: flex; gap: 0.6rem; flex-wrap: wrap;
-      margin-bottom: 1.5rem; padding: 0.5rem;
-    }
-    .admin-tab {
-      padding: 0.6rem 1.2rem; border: 2.5px solid var(--border);
-      border-radius: var(--radius-sketch); background: var(--bg-elevated);
-      font-size: 0.95rem; font-weight: 600; transition: 0.2s;
-    }
-    .admin-tab.active { background: var(--accent); color: var(--accent-contrast); }
-    .admin-content { max-width: 1100px; margin: 0 auto; }
-    .admin-card {
-      background: var(--bg-elevated); padding: 1.5rem; margin-bottom: 1.5rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-    }
-    .admin-card h3 { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .admin-form { display: grid; gap: 0.8rem; }
-    .admin-form label { font-weight: 600; font-size: 0.95rem; }
-    .admin-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-    .admin-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.9rem 1.2rem; margin-bottom: 0.6rem;
-      border: 2px solid var(--border); border-radius: var(--radius-sketch);
-      background: var(--paper);
-    }
-    .admin-item-info { flex: 1; }
-    .admin-item-info strong { font-size: 1.05rem; }
-    .admin-item-info small { color: var(--text-muted); display: block; }
-    .admin-item-actions { display: flex; gap: 0.4rem; }
-    .admin-item-actions button {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 2px solid var(--border); background: var(--bg-elevated);
-      color: var(--text); font-size: 0.9rem; transition: 0.2s;
-    }
-    .admin-item-actions button:hover { background: var(--accent); color: var(--accent-contrast); }
-    .admin-item-actions button.danger { color: var(--danger); }
-    .admin-item-actions button.danger:hover { background: var(--danger); color: white; }
 
-    .login-box {
-      max-width: 420px; margin: 4rem auto;
-      background: var(--bg-elevated); padding: 2.5rem;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-    }
-    .login-box h2 { text-align: center; margin-bottom: 1.5rem; }
-    .login-box .btn { width: 100%; justify-content: center; margin-top: 0.6rem; }
+    .admin-login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
+    .login-box { width: min(420px, 100%); background: var(--bg-elevated); padding: 2rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
+    .login-box h2 { text-align: center; margin-bottom: 1.2rem; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .stat-card {
-      background: var(--paper); padding: 1.2rem; text-align: center;
-      border: 2.5px solid var(--border); border-radius: var(--radius-sketch);
-    }
-    .stat-card .num { font-family: var(--font-head); font-size: 2.5rem; font-weight: 700; }
-    .stat-card .label { font-size: 0.9rem; color: var(--text-muted); }
+    .admin-shell { max-width: 1320px; margin: 0 auto; padding: 1rem; }
+    .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+    .admin-topbar h2 { font-size: 1.8rem; margin: 0; }
+    .admin-topbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .admin-user-badge { font-size: 0.88rem; padding: 0.35rem 0.75rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); background: var(--paper); }
 
-    .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
-    .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+    .admin-layout { display: grid; grid-template-columns: 230px 1fr; gap: 1rem; align-items: start; }
+    .admin-sidebar { background: var(--bg-elevated); border: 2.5px solid var(--border); border-radius: var(--radius-sketch); padding: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; position: sticky; top: 1rem; }
+    .admin-tab { text-align: left; padding: 0.65rem 0.9rem; border: 2px solid transparent; border-radius: var(--radius-sketch); background: transparent; color: var(--text); font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+    .admin-tab:hover { background: var(--paper); border-color: var(--border); }
+    .admin-tab.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--border); }
 
-    .code-block {
-      background: var(--paper); padding: 1rem;
-      border: 2px solid var(--border); border-radius: var(--radius-sketch);
-      font-family: var(--font-mono); font-size: 0.85rem;
-      overflow-x: auto; white-space: pre; max-height: 400px;
-    }
+    .admin-main { min-width: 0; }
+    .admin-card { background: var(--bg-elevated); padding: 1.25rem; margin-bottom: 1rem; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
+    .admin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .admin-card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 
-    @media (max-width: 720px) {
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .check-row { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+    .check-row input { width: auto; }
+
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
+
+    .admin-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); background: var(--paper); }
+    .admin-item-info { min-width: 0; flex: 1; }
+    .admin-item-info strong { font-size: 1rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .admin-item-info small { color: var(--text-muted); display: block; word-break: break-word; font-size: 0.86rem; margin-top: 0.1rem; }
+    .admin-item-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+    .admin-item-actions button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 0.85rem; }
+    .admin-item-actions button.danger { color: var(--danger); border-color: var(--danger); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
+    .stat-card { background: var(--paper); padding: 1rem; text-align: center; border: 2.5px solid var(--border); border-radius: var(--radius-sketch); }
+    .stat-card .num { font-family: var(--font-head); font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .stat-card .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .empty-state { text-align: center; padding: 1.8rem 1rem; color: var(--text-muted); }
+    .empty-state i { font-size: 2.4rem; margin-bottom: 0.6rem; opacity: 0.45; display: block; }
+
+    .code-block { background: var(--paper); padding: 0.9rem; border: 2px solid var(--border); border-radius: var(--radius-sketch); font-family: monospace; font-size: 0.82rem; overflow-x: auto; white-space: pre; max-height: 360px; }
+
+    .badge-status { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-sketch); border: 1.5px solid var(--border); font-size: 0.78rem; font-weight: 700; }
+    .badge-pending { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .badge-done { background: var(--success); color: #fff; border-color: var(--success); }
+
+    .admin-banner { padding: 0.8rem 1rem; border: 2px solid var(--warn); border-radius: var(--radius-sketch); background: var(--paper); color: var(--text); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    @media (max-width: 860px) {
       .menu-toggle { display: grid; }
-      .nav-links {
-        position: fixed; top: 68px; left: 0; right: 0;
-        background: var(--bg-elevated); flex-direction: column;
-        padding: 1.2rem; border-bottom: 2.5px solid var(--border);
-        transform: translateY(-130%); transition: transform 0.3s;
-        gap: 1rem; align-items: stretch;
-      }
+      .nav-links { position: fixed; top: 64px; left: 0; right: 0; background: var(--bg-elevated); flex-direction: column; padding: 1rem; border-bottom: 2.5px solid var(--border); transform: translateY(-140%); transition: transform 0.28s; gap: 0.8rem; align-items: stretch; }
       .nav-links.open { transform: translateY(0); }
-      .nav-links a { padding: 0.6rem; border-bottom: 1.5px dashed var(--border); }
-      section { padding: 2.5rem 0; }
+      .nav-links a { padding: 0.5rem; border-bottom: 1.5px dashed var(--border); }
+      section { padding: 2.4rem 0; }
       #hero { padding-top: 6rem; }
-      .admin-form .row { grid-template-columns: 1fr; }
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { position: static; flex-direction: row; overflow-x: auto; padding: 0.5rem; }
+      .admin-tab { white-space: nowrap; flex-shrink: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-item { flex-direction: column; align-items: stretch; }
+      .admin-item-actions { justify-content: flex-end; }
     }
   </style>
 </head>
@@ -405,39 +314,29 @@
       <a href="#contact">Kontak</a>
     </div>
     <div class="nav-actions">
-      <button class="icon-btn" id="theme-toggle" title="Ganti tema">
-        <i class="fa-solid fa-circle-half-stroke"></i>
-      </button>
-      <button class="icon-btn" id="admin-open-btn" title="Admin">
-        <i class="fa-solid fa-lock"></i>
-      </button>
-      <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <button class="icon-btn" id="theme-toggle" title="Ganti tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button class="icon-btn" id="admin-open-btn" title="Admin"><i class="fa-solid fa-lock"></i></button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
 
 <main>
   <section id="hero">
-    <div class="doodle" style="top: 20%; left: 10%;"><i class="fa-solid fa-pencil"></i></div>
-    <div class="doodle" style="top: 30%; right: 12%; animation-delay: 1s;"><i class="fa-solid fa-star"></i></div>
-    <div class="doodle" style="top: 70%; left: 15%; animation-delay: 2s;"><i class="fa-solid fa-lightbulb"></i></div>
-    <div class="doodle" style="top: 60%; right: 18%; animation-delay: 1.5s;"><i class="fa-solid fa-rocket"></i></div>
+    <div class="doodle" style="top:18%; left:5%;"><i class="fa-solid fa-pencil"></i></div>
+    <div class="doodle" style="top:26%; right:5%; animation-delay:1s;"><i class="fa-solid fa-star"></i></div>
+    <div class="doodle" style="top:72%; left:7%; animation-delay:1.8s;"><i class="fa-solid fa-lightbulb"></i></div>
+    <div class="doodle" style="top:66%; right:8%; animation-delay:1.2s;"><i class="fa-solid fa-rocket"></i></div>
     <div class="container">
-      <span class="hero-badge" id="hero-badge">Digital Creative / Tech Services</span>
+      <span class="hero-badge" id="hero-badge">Digital Creative - Tech Services - Top Up</span>
       <h1 class="hero-title">
         Halo, saya <span class="highlight" id="hero-name">Zyan</span><br/>
-        <span id="hero-tagline">Digital Creative / Tech Services</span>
+        <span id="hero-tagline">Digital Creative - Tech Services</span>
       </h1>
       <p class="hero-desc" id="hero-desc">Portfolio, platform, dan toko digital saya. Token AI, VPS, hosting, domain, top up game, dan banyak lagi.</p>
       <div class="hero-cta">
-        <a href="#products" class="btn btn-primary">
-          <i class="fa-solid fa-shopping-bag"></i> Lihat Produk
-        </a>
-        <a href="#contact" class="btn">
-          <i class="fa-solid fa-paper-plane"></i> Hubungi Saya
-        </a>
+        <a href="#products" class="btn btn-primary"><i class="fa-solid fa-shopping-bag"></i> Lihat Produk</a>
+        <a href="#contact" class="btn"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</a>
       </div>
     </div>
   </section>
@@ -446,10 +345,8 @@
     <div class="container">
       <h2 class="section-title">Tentang Saya</h2>
       <p class="section-sub">Kenalan yuk</p>
-      <div class="card" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
-        <p id="about-text" style="font-size: 1.1rem; text-align: center;">
-          Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.
-        </p>
+      <div class="card" style="max-width:800px; margin:0 auto; padding:1.8rem;">
+        <p id="about-text" style="font-size:1.08rem; text-align:center;">Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.</p>
       </div>
     </div>
   </section>
@@ -458,9 +355,7 @@
     <div class="container">
       <h2 class="section-title">Platform Saya</h2>
       <p class="section-sub">Terhubung dengan saya di berbagai platform</p>
-      <div class="grid grid-3" id="platforms-grid">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
-      </div>
+      <div class="grid grid-3" id="platforms-grid"></div>
     </div>
   </section>
 
@@ -468,9 +363,7 @@
     <div class="container">
       <h2 class="section-title">Website dan Toko Saya</h2>
       <p class="section-sub">Kunjungi website dan toko digital saya</p>
-      <div class="grid grid-3" id="websites-grid">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
-      </div>
+      <div class="grid grid-3" id="websites-grid"></div>
     </div>
   </section>
 
@@ -479,9 +372,7 @@
       <h2 class="section-title">Produk dan Layanan</h2>
       <p class="section-sub">Pilih produk yang kamu butuhkan</p>
       <div class="product-filters" id="product-filters"></div>
-      <div class="grid grid-3" id="products-grid">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat...</p></div>
-      </div>
+      <div class="grid grid-3" id="products-grid"></div>
     </div>
   </section>
 
@@ -497,7 +388,7 @@
     <div class="container">
       <h2 class="section-title">FAQ</h2>
       <p class="section-sub">Pertanyaan yang sering ditanyakan</p>
-      <div id="faq-list" style="max-width: 800px; margin: 0 auto;"></div>
+      <div id="faq-list" style="max-width:800px; margin:0 auto;"></div>
     </div>
   </section>
 
@@ -513,155 +404,181 @@
 <footer>
   <div class="container">
     <p>&copy; <span id="year"></span> <span id="site-name-footer">Zyan Studio</span> - Made with care</p>
-    <p style="margin-top: 0.4rem; font-size: 0.85rem;">Handcrafted with Supabase + Telegram Bot</p>
+    <p style="margin-top:0.35rem; font-size:0.82rem;">Handcrafted with Supabase + Telegram Bot</p>
   </div>
 </footer>
 
 <div id="floating-btns">
-  <a href="https://wa.me/6285166509026" target="_blank" class="icon-btn" title="WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
-  <a href="https://t.me/Faanzy18" target="_blank" class="icon-btn" title="Telegram">
-    <i class="fa-brands fa-telegram"></i>
-  </a>
-  <button class="icon-btn" id="back-to-top" title="Kembali ke atas">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <a href="https://wa.me/6285166509026" target="_blank" class="icon-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="https://t.me/Faanzy18" target="_blank" class="icon-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  <button class="icon-btn" id="back-to-top" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
 </div>
 
 <div id="toast-container"></div>
 
+<div id="order-modal" class="modal-overlay">
+  <div class="modal-box">
+    <h3 id="order-modal-title">Pesan Produk</h3>
+    <div class="form-grid">
+      <div class="field full"><label>Nama</label><input id="order-name" placeholder="Nama kamu"/></div>
+      <div class="field full"><label>Kontak (WA/Telegram)</label><input id="order-contact" placeholder="08xxx atau @username"/></div>
+      <div class="field full"><label>Catatan (opsional)</label><textarea id="order-notes" rows="2"></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sm" id="order-cancel-btn">Batal</button>
+      <button class="btn btn-primary btn-sm" id="order-submit-btn">Kirim Pesanan</button>
+    </div>
+  </div>
+</div>
+
 <div id="admin-panel">
-  <div id="admin-login">
+  <div id="admin-login" class="admin-login-wrap">
     <div class="login-box">
       <h2>Admin Login</h2>
-      <div class="admin-form">
-        <label>Email</label>
-        <input type="email" id="login-email" placeholder="admin@zyanstudio.com" />
-        <label>Password</label>
-        <input type="password" id="login-password" placeholder="Password" />
-        <button class="btn btn-primary" id="login-btn">
-          <i class="fa-solid fa-sign-in-alt"></i> Masuk
-        </button>
-        <button class="btn" id="signup-btn" style="margin-top: 0.4rem;">
-          <i class="fa-solid fa-user-plus"></i> Daftar (pertama kali)
-        </button>
-        <button class="btn" id="login-close-btn" style="margin-top: 0.4rem;">
-          <i class="fa-solid fa-times"></i> Tutup
-        </button>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">
-          Setelah signup, aktifkan user di Supabase Dashboard - Authentication
-        </p>
+      <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="admin@zyanstudio.com"/></div>
+      <div class="field" style="margin-top:0.7rem;"><label>Password</label><input type="password" id="login-password" placeholder="Password"/></div>
+      <div class="btn-row" style="flex-direction:column;">
+        <button class="btn btn-primary" id="login-btn"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+        <button class="btn" id="signup-btn"><i class="fa-solid fa-user-plus"></i> Daftar (pertama kali)</button>
+        <button class="btn" id="login-close-btn"><i class="fa-solid fa-xmark"></i> Tutup</button>
       </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.9rem; text-align:center;">Jika signup gagal karena email verifikasi, buat user lewat Supabase Dashboard - Authentication - Users - Add user.</p>
     </div>
   </div>
 
-  <div id="admin-dashboard" style="display: none;">
-    <div class="admin-header">
-      <h2>Admin Dashboard</h2>
-      <div style="display: flex; gap: 0.6rem; align-items: center;">
-        <span id="admin-email-display" style="font-size: 0.9rem;"></span>
-        <button class="btn" id="admin-refresh-btn" title="Refresh"><i class="fa-solid fa-sync"></i></button>
-        <button class="btn" id="admin-logout-btn"><i class="fa-solid fa-sign-out-alt"></i> Logout</button>
-        <button class="btn" id="admin-close-btn"><i class="fa-solid fa-times"></i></button>
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-shell">
+      <div class="admin-topbar">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-topbar-actions">
+          <span class="admin-user-badge" id="admin-email-display"></span>
+          <button class="btn btn-sm" id="admin-refresh-btn" title="Refresh"><i class="fa-solid fa-rotate"></i></button>
+          <button class="btn btn-sm" id="admin-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          <button class="btn btn-sm" id="admin-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-tabs">
+          <button class="admin-tab active" data-tab="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+          <button class="admin-tab" data-tab="platforms"><i class="fa-solid fa-link"></i> Platforms</button>
+          <button class="admin-tab" data-tab="websites"><i class="fa-solid fa-globe"></i> Websites</button>
+          <button class="admin-tab" data-tab="products"><i class="fa-solid fa-box"></i> Products</button>
+          <button class="admin-tab" data-tab="orders"><i class="fa-solid fa-cart-shopping"></i> Orders</button>
+          <button class="admin-tab" data-tab="testimonials"><i class="fa-solid fa-comment-dots"></i> Testimonials</button>
+          <button class="admin-tab" data-tab="faqs"><i class="fa-solid fa-circle-question"></i> FAQs</button>
+          <button class="admin-tab" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+          <button class="admin-tab" data-tab="telegram"><i class="fa-brands fa-telegram"></i> Telegram</button>
+          <button class="admin-tab" data-tab="activity"><i class="fa-solid fa-list-check"></i> Activity</button>
+          <button class="admin-tab" data-tab="sql"><i class="fa-solid fa-database"></i> SQL Setup</button>
+        </aside>
+
+        <div class="admin-main" id="admin-content"></div>
       </div>
     </div>
-    <div class="admin-tabs" id="admin-tabs">
-      <button class="admin-tab active" data-tab="overview">Overview</button>
-      <button class="admin-tab" data-tab="platforms">Platforms</button>
-      <button class="admin-tab" data-tab="websites">Websites</button>
-      <button class="admin-tab" data-tab="products">Products</button>
-      <button class="admin-tab" data-tab="orders">Orders</button>
-      <button class="admin-tab" data-tab="testimonials">Testimonials</button>
-      <button class="admin-tab" data-tab="faqs">FAQs</button>
-      <button class="admin-tab" data-tab="settings">Settings</button>
-      <button class="admin-tab" data-tab="telegram">Telegram</button>
-      <button class="admin-tab" data-tab="activity">Activity</button>
-      <button class="admin-tab" data-tab="sql">SQL Setup</button>
-    </div>
-    <div class="admin-content" id="admin-content"></div>
   </div>
 </div>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script>
 const CFG = window.APP_CONFIG;
-const { createClient } = supabase;
-const db = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
+const db = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
 
-let state = {
+const state = {
   platforms: [], websites: [], products: [], testimonials: [], faqs: [], settings: {},
-  user: null, activeTab: 'overview', activeCategory: 'all'
+  user: null, activeTab: 'overview', activeCategory: 'all',
+  editing: { platform: null, website: null, product: null },
+  dbError: null,
+  orderProductId: null
 };
 
-const $ = (sel, ctx=document) => ctx.querySelector(sel);
-const $$ = (sel, ctx=document) => [...ctx.querySelectorAll(sel)];
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rupiah = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
 
-const toast = (msg, type='info') => {
+let lastToast = { msg: '', time: 0 };
+function toast(msg, type = 'info') {
+  const now = Date.now();
+  if (msg === lastToast.msg && now - lastToast.time < 1500) return;
+  lastToast = { msg, time: now };
+  const container = $('#toast-container');
+  while (container.children.length >= 3) container.firstChild.remove();
   const el = document.createElement('div');
   el.className = `toast ${type}`;
-  const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
-  el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
-  $('#toast-container').appendChild(el);
-  setTimeout(() => el.remove(), 3000);
-};
+  const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+  el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${esc(msg)}</span>`;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
 
-const rupiah = (n) => 'Rp ' + (Number(n)||0).toLocaleString('id-ID');
-const escapeHtml = (s) => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const logActivity = async (action, details={}) => {
-  try { await db.from('activity_log').insert({ action, details }); } catch(e) {}
-};
+function formatError(err, fallback = 'Terjadi kesalahan') {
+  if (!err) return fallback;
+  if (typeof err === 'string') return err;
+  return err.message || err.details || err.hint || err.error_description || fallback;
+}
 
+async function logActivity(action, details = {}) {
+  try { await db.from('activity_log').insert({ action, details }); } catch (_) {}
+}
+
+/* THEME */
 function applyTheme(theme) {
   const root = document.documentElement;
   if (theme === 'auto') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
   const icon = $('#theme-toggle i');
-  icon.className = theme === 'dark' ? 'fa-solid fa-moon' :
-                    theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-circle-half-stroke';
+  icon.className = theme === 'dark' ? 'fa-solid fa-moon' : theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-circle-half-stroke';
 }
 function cycleTheme() {
   const cur = localStorage.getItem('theme') || 'auto';
   const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
   applyTheme(next);
-  toast(`Tema: ${next}`, 'info');
+  toast(`Tema: ${next}`);
 }
 
+/* DATA LOAD */
 async function loadAllData() {
+  state.dbError = null;
   try {
     const [plats, sites, prods, tests, faqs, setts] = await Promise.all([
-      db.from('platforms').select('*').order('order_index'),
-      db.from('websites').select('*').order('order_index'),
-      db.from('products').select('*').order('order_index'),
+      db.from('platforms').select('*').order('order_index', { ascending: true }),
+      db.from('websites').select('*').order('order_index', { ascending: true }),
+      db.from('products').select('*').order('order_index', { ascending: true }),
       db.from('testimonials').select('*').order('created_at', { ascending: false }),
-      db.from('faqs').select('*').order('order_index'),
+      db.from('faqs').select('*').order('order_index', { ascending: true }),
       db.from('settings').select('*')
     ]);
-    state.platforms = plats.data?.length ? plats.data : CFG.DEFAULT_PLATFORMS;
-    state.websites = sites.data?.length ? sites.data : CFG.DEFAULT_WEBSITES;
-    state.products = prods.data?.length ? prods.data : CFG.DEFAULT_PRODUCTS;
+
+    const firstError = [plats, sites, prods, tests, faqs, setts].find(r => r.error)?.error;
+    if (firstError) {
+      state.dbError = formatError(firstError, 'Gagal membaca database');
+      console.warn('DB read error:', firstError);
+    }
+
+    state.platforms = plats.data || [];
+    state.websites = sites.data || [];
+    state.products = prods.data || [];
     state.testimonials = tests.data || [];
     state.faqs = faqs.data || [];
     state.settings = {};
-    (setts.data || []).forEach(s => state.settings[s.key] = s.value);
-  } catch(e) {
-    console.warn('DB error, using defaults:', e);
-    state.platforms = CFG.DEFAULT_PLATFORMS;
-    state.websites = CFG.DEFAULT_WEBSITES;
-    state.products = CFG.DEFAULT_PRODUCTS;
-    toast('Mode offline - pakai data default', 'info');
+    (setts.data || []).forEach(s => { state.settings[s.key] = s.value; });
+  } catch (e) {
+    state.dbError = formatError(e, 'Koneksi database gagal');
+    console.warn('DB exception:', e);
   }
 }
 
+/* PUBLIC RENDER */
 function renderHero() {
   const s = state.settings;
   const site = CFG.SITE;
   $('#hero-name').textContent = s.hero_name || 'Zyan';
   $('#hero-tagline').textContent = s.hero_tagline || site.tagline;
   $('#hero-desc').textContent = s.hero_desc || site.description;
-  $('#hero-badge').textContent = s.hero_badge || site.tagline;
+  $('#hero-badge').textContent = s.hero_badge || 'Digital Creative - Tech Services - Top Up';
   $('#about-text').textContent = s.about_text || 'Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.';
   const name = s.site_name || site.name;
   $('#site-name-nav').textContent = name;
@@ -671,16 +588,17 @@ function renderHero() {
 
 function renderPlatforms() {
   const grid = $('#platforms-grid');
-  if (!state.platforms.length) {
-    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>';
+  const list = state.platforms;
+  if (!list.length) {
+    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>';
     return;
   }
-  grid.innerHTML = state.platforms.map(p => `
-    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="card platform-card sketch-hover">
-      <div class="platform-icon"><i class="${escapeHtml(p.icon || 'fa-solid fa-link')}"></i></div>
+  grid.innerHTML = list.map(p => `
+    <a href="${esc(p.url)}" target="_blank" rel="noopener" class="card platform-card">
+      <div class="platform-icon"><i class="${esc(p.icon || 'fa-solid fa-link')}"></i></div>
       <div class="platform-info">
-        <h3>${escapeHtml(p.name)}</h3>
-        <p>${escapeHtml(p.description || 'Kunjungi platform')}</p>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description || 'Kunjungi platform')}</p>
       </div>
     </a>
   `).join('');
@@ -688,18 +606,17 @@ function renderPlatforms() {
 
 function renderWebsites() {
   const grid = $('#websites-grid');
-  if (!state.websites.length) {
-    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>';
+  const list = state.websites;
+  if (!list.length) {
+    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>';
     return;
   }
-  grid.innerHTML = state.websites.map(w => `
-    <div class="card website-card sketch-hover">
-      <div class="platform-icon"><i class="${escapeHtml(w.icon || 'fa-solid fa-globe')}"></i></div>
-      <h3>${escapeHtml(w.name)}</h3>
-      <p>${escapeHtml(w.description || '')}</p>
-      <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener" class="btn btn-primary">
-        <i class="fa-solid fa-external-link-alt"></i> Kunjungi
-      </a>
+  grid.innerHTML = list.map(w => `
+    <div class="card website-card">
+      <div class="platform-icon"><i class="${esc(w.icon || 'fa-solid fa-globe')}"></i></div>
+      <h3>${esc(w.name)}</h3>
+      <p>${esc(w.description || '')}</p>
+      <a href="${esc(w.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi</a>
     </div>
   `).join('');
 }
@@ -708,35 +625,31 @@ function renderProducts() {
   const grid = $('#products-grid');
   const cats = ['all', ...new Set(state.products.map(p => p.category).filter(Boolean))];
   $('#product-filters').innerHTML = cats.map(c => `
-    <button class="filter-chip ${c===state.activeCategory?'active':''}" data-cat="${escapeHtml(c)}">
-      ${c === 'all' ? 'Semua' : escapeHtml(c)}
-    </button>
+    <button class="filter-chip ${c === state.activeCategory ? 'active' : ''}" data-cat="${esc(c)}">${c === 'all' ? 'Semua' : esc(c)}</button>
   `).join('');
-  $$('#product-filters .filter-chip').forEach(b => {
-    b.onclick = () => { state.activeCategory = b.dataset.cat; renderProducts(); };
+  $$('#product-filters .filter-chip').forEach(btn => {
+    btn.onclick = () => { state.activeCategory = btn.dataset.cat; renderProducts(); };
   });
   const filtered = state.activeCategory === 'all'
     ? state.products
     : state.products.filter(p => p.category === state.activeCategory);
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-box-open"></i><p>Tidak ada produk di kategori ini</p></div>';
+    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-box-open"></i><p>Belum ada produk</p></div>';
     return;
   }
   grid.innerHTML = filtered.map(p => `
-    <div class="card product-card sketch-hover" style="position: relative;">
+    <div class="card product-card">
       ${p.featured ? '<span class="badge-featured">Unggulan</span>' : ''}
       <div class="product-img">
-        ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : `<i class="fa-solid fa-box"></i>`}
+        ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : '<i class="fa-solid fa-box"></i>'}
       </div>
-      <h3>${escapeHtml(p.name)}</h3>
-      <p>${escapeHtml(p.description || '')}</p>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.description || '')}</p>
       <div class="product-meta">
         <span class="product-price">${rupiah(p.price)}</span>
-        <span class="product-stock">${p.stock > 0 ? `Stok: ${p.stock}` : 'Habis'}</span>
+        <span class="product-stock">${Number(p.stock) > 0 ? `Stok: ${esc(p.stock)}` : 'Habis'}</span>
       </div>
-      <button class="btn btn-primary" onclick="orderProduct(${p.id})">
-        <i class="fa-solid fa-cart-plus"></i> Pesan
-      </button>
+      <button class="btn btn-primary btn-sm" onclick="openOrderModal(${Number(p.id)})"><i class="fa-solid fa-cart-plus"></i> Pesan</button>
     </div>
   `).join('');
 }
@@ -744,37 +657,38 @@ function renderProducts() {
 function renderTestimonials() {
   const grid = $('#testimonials-grid');
   if (!state.testimonials.length) {
-    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>';
+    grid.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>';
     return;
   }
   grid.innerHTML = state.testimonials.map(t => {
-    const rating = t.rating || 5;
-    const stars = '<i class="fa-solid fa-star"></i>'.repeat(rating) + '<i class="fa-regular fa-star"></i>'.repeat(5 - rating);
+    const r = Math.max(1, Math.min(5, Number(t.rating) || 5));
+    const stars = '<i class="fa-solid fa-star"></i>'.repeat(r) + '<i class="fa-regular fa-star"></i>'.repeat(5 - r);
     return `
-    <div class="card testimonial-card sketch-hover">
-      <div class="stars">${stars}</div>
-      <p>"${escapeHtml(t.text)}"</p>
-      <div class="author">
-        <div class="author-avatar">${escapeHtml((t.name||'?')[0].toUpperCase())}</div>
-        <span>${escapeHtml(t.name)}</span>
+      <div class="card testimonial-card">
+        <div class="stars">${stars}</div>
+        <p>"${esc(t.text)}"</p>
+        <div class="author">
+          <div class="author-avatar">${esc((t.name || '?').charAt(0).toUpperCase())}</div>
+          <span>${esc(t.name)}</span>
+        </div>
       </div>
-    </div>
-  `}).join('');
+    `;
+  }).join('');
 }
 
 function renderFaqs() {
   const list = $('#faq-list');
   if (!state.faqs.length) {
-    list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-question-circle"></i><p>Belum ada FAQ</p></div>';
+    list.innerHTML = '<div class="card empty-state"><i class="fa-solid fa-circle-question"></i><p>Belum ada FAQ</p></div>';
     return;
   }
   list.innerHTML = state.faqs.map(f => `
     <div class="faq-item">
       <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-        <span>${escapeHtml(f.question)}</span>
+        <span>${esc(f.question)}</span>
         <i class="fa-solid fa-chevron-down"></i>
       </div>
-      <div class="faq-a"><p>${escapeHtml(f.answer)}</p></div>
+      <div class="faq-a"><p>${esc(f.answer)}</p></div>
     </div>
   `).join('');
 }
@@ -782,99 +696,127 @@ function renderFaqs() {
 function renderContact() {
   const site = CFG.SITE;
   const s = state.settings;
-  const wa = (s.whatsapp || site.whatsapp).replace(/\D/g,'');
-  const tg = (s.telegram || site.telegram).replace('@','');
+  const wa = String(s.whatsapp || site.whatsapp).replace(/\D/g, '');
+  const tg = String(s.telegram || site.telegram).replace('@', '');
   const email = s.email || site.email;
   $('#contact-grid').innerHTML = `
-    <div class="card contact-card sketch-hover">
-      <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+    <div class="card contact-card">
+      <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
       <h3>WhatsApp</h3>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">+${wa}</p>
-      <a href="https://wa.me/${wa}" target="_blank" class="btn btn-primary">Chat</a>
+      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">+${esc(wa)}</p>
+      <a href="https://wa.me/${esc(wa)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
     </div>
-    <div class="card contact-card sketch-hover">
-      <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+    <div class="card contact-card">
+      <i class="fa-brands fa-telegram" style="color:#0088cc;"></i>
       <h3>Telegram</h3>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">@${tg}</p>
-      <a href="https://t.me/${tg}" target="_blank" class="btn btn-primary">Chat</a>
+      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">@${esc(tg)}</p>
+      <a href="https://t.me/${esc(tg)}" target="_blank" class="btn btn-primary btn-sm">Chat</a>
     </div>
-    <div class="card contact-card sketch-hover">
-      <i class="fa-solid fa-envelope" style="color: var(--warn);"></i>
+    <div class="card contact-card">
+      <i class="fa-solid fa-envelope" style="color:var(--warn);"></i>
       <h3>Email</h3>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">${escapeHtml(email)}</p>
-      <a href="mailto:${email}" class="btn btn-primary">Kirim</a>
+      <p style="color:var(--text-muted); margin:0.4rem 0 1rem;">${esc(email)}</p>
+      <a href="mailto:${esc(email)}" class="btn btn-primary btn-sm">Kirim</a>
     </div>
   `;
 }
 
 function renderAll() {
-  renderHero(); renderPlatforms(); renderWebsites();
-  renderProducts(); renderTestimonials(); renderFaqs(); renderContact();
+  renderHero();
+  renderPlatforms();
+  renderWebsites();
+  renderProducts();
+  renderTestimonials();
+  renderFaqs();
+  renderContact();
 }
 
-window.orderProduct = async (productId) => {
-  const product = state.products.find(p => p.id === productId);
-  if (!product) return;
-  const name = prompt('Nama kamu:');
-  if (!name) return;
-  const contact = prompt('Kontak kamu (WA/Telegram):');
-  if (!contact) return;
-  const notes = prompt('Catatan (opsional):') || '';
-  try {
-    await db.from('orders').insert({
-      name, contact, product_id: product.id,
-      product_name: product.name, quantity: 1, notes
-    });
-    await sendTelegramNotification(
-      `<b>Order Baru</b>\n\nNama: ${name}\nKontak: ${contact}\nProduk: ${product.name}\nHarga: ${rupiah(product.price)}\nCatatan: ${notes || '-'}`
-    );
-    logActivity('order_created', { product: product.name, name });
-    toast('Pesanan terkirim. Admin akan menghubungi kamu', 'success');
-    const wa = (state.settings.whatsapp || CFG.SITE.whatsapp).replace(/\D/g,'');
-    setTimeout(() => {
-      const msg = encodeURIComponent(`Halo, saya ${name}. Saya mau pesan ${product.name} (${rupiah(product.price)}). Kontak: ${contact}. Catatan: ${notes}`);
-      window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
-    }, 800);
-  } catch(e) {
-    toast('Gagal kirim pesanan: ' + e.message, 'error');
-  }
+/* ORDER MODAL PUBLIC */
+window.openOrderModal = (id) => {
+  const product = state.products.find(p => Number(p.id) === Number(id));
+  if (!product) return toast('Produk tidak ditemukan', 'error');
+  state.orderProductId = id;
+  $('#order-modal-title').textContent = `Pesan: ${product.name} (${rupiah(product.price)})`;
+  $('#order-name').value = '';
+  $('#order-contact').value = '';
+  $('#order-notes').value = '';
+  $('#order-modal').classList.add('open');
 };
 
-async function sendTelegramNotification(message) {
-  const botToken = state.settings.telegram_bot_token;
-  const chatId = state.settings.telegram_chat_id;
-  if (!botToken || !chatId) return false;
+function closeOrderModal() {
+  $('#order-modal').classList.remove('open');
+}
+
+async function submitOrder() {
+  const product = state.products.find(p => Number(p.id) === Number(state.orderProductId));
+  if (!product) return toast('Produk tidak ditemukan', 'error');
+  const name = $('#order-name').value.trim();
+  const contact = $('#order-contact').value.trim();
+  const notes = $('#order-notes').value.trim();
+  if (!name || !contact) return toast('Nama dan kontak wajib diisi', 'error');
+
+  const btn = $('#order-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Mengirim...';
   try {
-    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    const { error } = await db.from('orders').insert({
+      name, contact, product_id: product.id, product_name: product.name, quantity: 1, notes
+    });
+    if (error) throw error;
+    await sendTelegramNotification(`Order Baru\nNama: ${name}\nKontak: ${contact}\nProduk: ${product.name}\nHarga: ${rupiah(product.price)}\nCatatan: ${notes || '-'}`);
+    logActivity('order_created', { product: product.name, name });
+    toast('Pesanan terkirim. Admin akan menghubungi kamu', 'success');
+    closeOrderModal();
+    const wa = String(state.settings.whatsapp || CFG.SITE.whatsapp).replace(/\D/g, '');
+    const text = encodeURIComponent(`Halo, saya ${name}. Saya mau pesan ${product.name} (${rupiah(product.price)}). Kontak: ${contact}. Catatan: ${notes || '-'}`);
+    setTimeout(() => window.open(`https://wa.me/${wa}?text=${text}`, '_blank'), 500);
+  } catch (e) {
+    toast('Gagal kirim pesanan: ' + formatError(e), 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Kirim Pesanan';
+  }
+}
+
+async function sendTelegramNotification(message) {
+  const token = state.settings.telegram_bot_token;
+  const chatId = state.settings.telegram_chat_id;
+  if (!token || !chatId) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML' })
     });
     const data = await res.json();
-    return data.ok;
-  } catch(e) { console.warn('Telegram error:', e); return false; }
+    return !!data.ok;
+  } catch (_) { return false; }
 }
 
+/* AUTH & ADMIN */
 function openAdmin() {
   $('#admin-panel').classList.add('open');
+  document.body.classList.add('admin-open');
   document.body.style.overflow = 'hidden';
   checkSession();
 }
 function closeAdmin() {
   $('#admin-panel').classList.remove('open');
+  document.body.classList.remove('admin-open');
   document.body.style.overflow = '';
 }
 
 async function checkSession() {
   const { data: { session } } = await db.auth.getSession();
-  if (session) {
+  if (session?.user) {
     state.user = session.user;
     $('#admin-login').style.display = 'none';
     $('#admin-dashboard').style.display = 'block';
-    $('#admin-email-display').textContent = session.user.email;
-    renderAdminTab('overview');
+    $('#admin-email-display').textContent = session.user.email || 'Admin';
+    await reloadAllAdmin();
   } else {
-    $('#admin-login').style.display = 'block';
+    state.user = null;
+    $('#admin-login').style.display = 'grid';
     $('#admin-dashboard').style.display = 'none';
   }
 }
@@ -883,11 +825,17 @@ async function adminLogin() {
   const email = $('#login-email').value.trim();
   const password = $('#login-password').value;
   if (!email || !password) return toast('Isi email dan password', 'error');
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) return toast('Login gagal: ' + error.message, 'error');
-  toast('Login berhasil', 'success');
-  checkSession();
-  logActivity('admin_login');
+  const btn = $('#login-btn');
+  btn.disabled = true;
+  try {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    toast('Login berhasil', 'success');
+    await checkSession();
+    logActivity('admin_login');
+  } catch (e) {
+    toast('Login gagal: ' + formatError(e), 'error');
+  } finally { btn.disabled = false; }
 }
 
 async function adminSignup() {
@@ -895,42 +843,101 @@ async function adminSignup() {
   const password = $('#login-password').value;
   if (!email || !password) return toast('Isi email dan password', 'error');
   if (password.length < 6) return toast('Password minimal 6 karakter', 'error');
-  const { error } = await db.auth.signUp({ email, password });
-  if (error) return toast('Signup gagal: ' + error.message, 'error');
-  toast('Akun dibuat. Cek email dan aktifkan di Supabase Dashboard', 'success');
+  const btn = $('#signup-btn');
+  btn.disabled = true;
+  try {
+    const { error } = await db.auth.signUp({ email, password });
+    if (error) throw error;
+    toast('Akun dibuat. Jika perlu verifikasi, cek email atau konfirmasi lewat Supabase Dashboard', 'success');
+  } catch (e) {
+    toast('Signup gagal: ' + formatError(e), 'error');
+  } finally { btn.disabled = false; }
 }
 
 async function adminLogout() {
   await db.auth.signOut();
   state.user = null;
-  toast('Logout berhasil', 'info');
+  toast('Logout berhasil');
   closeAdmin();
   checkSession();
 }
 
-function renderAdminTab(tab) {
+async function reloadAndRender() {
+  await loadAllData();
+  renderAll();
+}
+
+async function reloadAllAdmin() {
+  await reloadAndRender();
+  await renderAdminTab(state.activeTab);
+}
+
+/* ADMIN NAVIGATION */
+async function renderAdminTab(tab) {
   state.activeTab = tab;
   $$('#admin-tabs .admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   const content = $('#admin-content');
-  switch(tab) {
-    case 'overview': content.innerHTML = renderOverview(); break;
-    case 'platforms': content.innerHTML = renderAdminPlatforms(); bindAdminPlatforms(); break;
-    case 'websites': content.innerHTML = renderAdminWebsites(); bindAdminWebsites(); break;
-    case 'products': content.innerHTML = renderAdminProducts(); bindAdminProducts(); break;
-    case 'orders': content.innerHTML = renderAdminOrders(); break;
-    case 'testimonials': content.innerHTML = renderAdminTestimonials(); bindAdminTestimonials(); break;
-    case 'faqs': content.innerHTML = renderAdminFaqs(); bindAdminFaqs(); break;
-    case 'settings': content.innerHTML = renderAdminSettings(); bindAdminSettings(); break;
-    case 'telegram': content.innerHTML = renderAdminTelegram(); bindAdminTelegram(); break;
-    case 'activity': content.innerHTML = renderAdminActivity(); break;
-    case 'sql': content.innerHTML = renderAdminSql(); break;
+
+  if (tab === 'orders') {
+    content.innerHTML = '<div class="admin-card empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat orders...</p></div>';
+    content.innerHTML = await renderAdminOrders();
+    return;
+  }
+  if (tab === 'activity') {
+    content.innerHTML = '<div class="admin-card empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat activity...</p></div>';
+    content.innerHTML = await renderAdminActivity();
+    return;
+  }
+
+  switch (tab) {
+    case 'overview':
+      content.innerHTML = renderOverview();
+      break;
+    case 'platforms':
+      content.innerHTML = renderAdminPlatforms();
+      bindAdminPlatforms();
+      break;
+    case 'websites':
+      content.innerHTML = renderAdminWebsites();
+      bindAdminWebsites();
+      break;
+    case 'products':
+      content.innerHTML = renderAdminProducts();
+      bindAdminProducts();
+      break;
+    case 'testimonials':
+      content.innerHTML = renderAdminTestimonials();
+      bindAdminTestimonials();
+      break;
+    case 'faqs':
+      content.innerHTML = renderAdminFaqs();
+      bindAdminFaqs();
+      break;
+    case 'settings':
+      content.innerHTML = renderAdminSettings();
+      bindAdminSettings();
+      break;
+    case 'telegram':
+      content.innerHTML = renderAdminTelegram();
+      bindAdminTelegram();
+      break;
+    case 'sql':
+      content.innerHTML = renderAdminSql();
+      bindAdminSql();
+      break;
   }
 }
 
+/* OVERVIEW */
 function renderOverview() {
+  const pendingOrders = 0;
+  const banner = state.dbError
+    ? `<div class="admin-banner"><strong>Peringatan database:</strong> ${esc(state.dbError)}. Pastikan SQL setup sudah dijalankan.</div>`
+    : '';
   return `
+    ${banner}
     <div class="admin-card">
-      <h3>Statistik</h3>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-chart-pie"></i> Statistik</h3></div>
       <div class="stats-grid">
         <div class="stat-card"><div class="num">${state.platforms.length}</div><div class="label">Platforms</div></div>
         <div class="stat-card"><div class="num">${state.websites.length}</div><div class="label">Websites</div></div>
@@ -940,402 +947,521 @@ function renderOverview() {
       </div>
     </div>
     <div class="admin-card">
-      <h3>Quick Start</h3>
-      <ol style="padding-left: 1.2rem; line-height: 2;">
-        <li>Sudah jalankan SQL setup di Supabase</li>
-        <li>Isi Settings untuk info situs</li>
-        <li>Isi Telegram (bot token dan chat id) untuk notifikasi order</li>
-        <li>Kelola Platforms, Websites, Products</li>
-        <li>Lihat order masuk di Orders</li>
+      <h3><i class="fa-solid fa-bolt"></i> Panduan Cepat</h3>
+      <ol style="padding-left:1.2rem; line-height:1.9; margin-top:0.6rem;">
+        <li>Jalankan SQL Setup di tab SQL Setup / Supabase SQL Editor.</li>
+        <li>Tambahkan atau edit link di Platforms dan Websites.</li>
+        <li>Atur produk di tab Products.</li>
+        <li>Atur WhatsApp, Telegram, dan teks situs di Settings.</li>
+        <li>Isi Bot Token dan Chat ID di Telegram untuk notifikasi order.</li>
       </ol>
     </div>
   `;
 }
 
+/* PLATFORMS ADMIN */
 function renderAdminPlatforms() {
+  const e = state.editing.platform;
   return `
     <div class="admin-card">
-      <h3><i class="fa-solid fa-plus"></i> Tambah Platform</h3>
-      <div class="admin-form">
-        <div class="row">
-          <div><label>Nama</label><input id="plat-name" placeholder="WhatsApp"/></div>
-          <div><label>URL</label><input id="plat-url" placeholder="https://..."/></div>
-        </div>
-        <div class="row">
-          <div><label>Icon (FontAwesome class)</label><input id="plat-icon" placeholder="fa-brands fa-whatsapp"/></div>
-          <div><label>Kategori</label><input id="plat-cat" placeholder="social"/></div>
-        </div>
-        <div><label>Deskripsi</label><input id="plat-desc" placeholder="Deskripsi singkat"/></div>
-        <button class="btn btn-primary" id="plat-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-link"></i> ${e ? 'Edit Platform' : 'Tambah Platform'}</h3>
+        ${e ? `<button class="btn btn-sm" id="plat-cancel-btn">Batal Edit</button>` : ''}
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Nama</label><input id="plat-name" value="${esc(e?.name || '')}" placeholder="Contoh: WhatsApp"/></div>
+        <div class="field"><label>URL</label><input id="plat-url" value="${esc(e?.url || '')}" placeholder="https://..."/></div>
+        <div class="field"><label>Icon (FontAwesome class)</label><input id="plat-icon" value="${esc(e?.icon || 'fa-solid fa-link')}" placeholder="fa-brands fa-whatsapp"/></div>
+        <div class="field"><label>Kategori</label><input id="plat-cat" value="${esc(e?.category || 'social')}" placeholder="social"/></div>
+        <div class="field full"><label>Deskripsi</label><input id="plat-desc" value="${esc(e?.description || '')}" placeholder="Deskripsi singkat"/></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="plat-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Platform'}</button>
       </div>
     </div>
+
     <div class="admin-card">
-      <h3>Daftar Platform (${state.platforms.length})</h3>
-      <div>${state.platforms.map(p => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong><i class="${escapeHtml(p.icon||'fa-solid fa-link')}"></i> ${escapeHtml(p.name)}</strong>
-            <small>${escapeHtml(p.url)}</small>
-            <small>${escapeHtml(p.description||'')}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Platform (${state.platforms.length})</h3></div>
+      <div class="admin-list">
+        ${state.platforms.map(p => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong><i class="${esc(p.icon || 'fa-solid fa-link')}"></i> ${esc(p.name)}</strong>
+              <small>${esc(p.url)}</small>
+              <small>${esc(p.description || '')}</small>
+            </div>
+            <div class="admin-item-actions">
+              <button onclick="editPlatform(${Number(p.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="danger" onclick="deletePlatform(${Number(p.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <button onclick="editPlatform(${p.id})" title="Edit"><i class="fa-solid fa-pen"></i></button>
-            <button class="danger" onclick="deletePlatform(${p.id})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('') || '<div class="empty-state">Belum ada platform</div>'}</div>
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-link-slash"></i><p>Belum ada platform</p></div>'}
+      </div>
     </div>
   `;
 }
+
 function bindAdminPlatforms() {
-  $('#plat-add-btn').onclick = async () => {
+  const cancel = $('#plat-cancel-btn');
+  if (cancel) cancel.onclick = () => { state.editing.platform = null; renderAdminTab('platforms'); };
+
+  $('#plat-save-btn').onclick = async () => {
     const name = $('#plat-name').value.trim();
     const url = $('#plat-url').value.trim();
     if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
-    const { error } = await db.from('platforms').insert({
-      name, url,
+
+    const payload = {
+      name,
+      url,
       icon: $('#plat-icon').value.trim() || 'fa-solid fa-link',
-      description: $('#plat-desc').value.trim(),
       category: $('#plat-cat').value.trim() || 'social',
-      order_index: state.platforms.length + 1
-    });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Platform ditambahkan', 'success');
-    await reloadAndRender();
-    renderAdminTab('platforms');
+      description: $('#plat-desc').value.trim()
+    };
+
+    const btn = $('#plat-save-btn');
+    btn.disabled = true;
+    try {
+      let res;
+      if (state.editing.platform) {
+        res = await db.from('platforms').update(payload).eq('id', state.editing.platform);
+      } else {
+        payload.order_index = state.platforms.length + 1;
+        res = await db.from('platforms').insert(payload);
+      }
+      if (res.error) throw res.error;
+      toast(state.editing.platform ? 'Platform diperbarui' : 'Platform ditambahkan', 'success');
+      state.editing.platform = null;
+      await reloadAndRender();
+      await renderAdminTab('platforms');
+    } catch (err) {
+      toast('Gagal simpan: ' + formatError(err), 'error');
+    } finally { btn.disabled = false; }
   };
 }
-window.editPlatform = async (id) => {
-  const p = state.platforms.find(x => x.id === id);
-  if (!p) return;
-  const name = prompt('Nama:', p.name); if (name === null) return;
-  const url = prompt('URL:', p.url); if (url === null) return;
-  const icon = prompt('Icon:', p.icon); if (icon === null) return;
-  const desc = prompt('Deskripsi:', p.description||''); if (desc === null) return;
-  const { error } = await db.from('platforms').update({ name, url, icon, description: desc }).eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Updated', 'success');
-  await reloadAndRender(); renderAdminTab('platforms');
-};
-window.deletePlatform = async (id) => {
-  if (!confirm('Hapus platform ini?')) return;
-  const { error } = await db.from('platforms').delete().eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Terhapus', 'success');
-  await reloadAndRender(); renderAdminTab('platforms');
+
+window.editPlatform = (id) => {
+  const item = state.platforms.find(p => Number(p.id) === Number(id));
+  if (!item) return toast('Data tidak ditemukan', 'error');
+  state.editing.platform = id;
+  renderAdminTab('platforms');
 };
 
+window.deletePlatform = async (id) => {
+  if (!confirm('Hapus platform ini?')) return;
+  try {
+    const { error } = await db.from('platforms').delete().eq('id', id);
+    if (error) throw error;
+    toast('Platform dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab('platforms');
+  } catch (err) {
+    toast('Gagal hapus: ' + formatError(err), 'error');
+  }
+};
+
+/* WEBSITES ADMIN */
 function renderAdminWebsites() {
+  const e = state.editing.website;
   return `
     <div class="admin-card">
-      <h3><i class="fa-solid fa-plus"></i> Tambah Website</h3>
-      <div class="admin-form">
-        <div class="row">
-          <div><label>Nama</label><input id="web-name" placeholder="Zyan TopUp"/></div>
-          <div><label>URL</label><input id="web-url" placeholder="https://..."/></div>
-        </div>
-        <div class="row">
-          <div><label>Icon</label><input id="web-icon" placeholder="fa-solid fa-store"/></div>
-          <div><label>Kategori</label><input id="web-cat" placeholder="shop"/></div>
-        </div>
-        <div><label>Deskripsi</label><input id="web-desc" placeholder="Deskripsi singkat"/></div>
-        <button class="btn btn-primary" id="web-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-globe"></i> ${e ? 'Edit Website' : 'Tambah Website'}</h3>
+        ${e ? `<button class="btn btn-sm" id="web-cancel-btn">Batal Edit</button>` : ''}
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Nama</label><input id="web-name" value="${esc(e?.name || '')}" placeholder="Contoh: Zyan TopUp"/></div>
+        <div class="field"><label>URL</label><input id="web-url" value="${esc(e?.url || '')}" placeholder="https://..."/></div>
+        <div class="field"><label>Icon</label><input id="web-icon" value="${esc(e?.icon || 'fa-solid fa-store')}" placeholder="fa-solid fa-store"/></div>
+        <div class="field"><label>Kategori</label><input id="web-cat" value="${esc(e?.category || 'shop')}" placeholder="shop"/></div>
+        <div class="field full"><label>Deskripsi</label><input id="web-desc" value="${esc(e?.description || '')}" placeholder="Deskripsi singkat"/></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="web-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Website'}</button>
       </div>
     </div>
+
     <div class="admin-card">
-      <h3>Daftar Website (${state.websites.length})</h3>
-      <div>${state.websites.map(w => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong><i class="${escapeHtml(w.icon||'fa-solid fa-globe')}"></i> ${escapeHtml(w.name)}</strong>
-            <small>${escapeHtml(w.url)}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Website (${state.websites.length})</h3></div>
+      <div class="admin-list">
+        ${state.websites.map(w => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong><i class="${esc(w.icon || 'fa-solid fa-globe')}"></i> ${esc(w.name)}</strong>
+              <small>${esc(w.url)}</small>
+              <small>${esc(w.description || '')}</small>
+            </div>
+            <div class="admin-item-actions">
+              <button onclick="editWebsite(${Number(w.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="danger" onclick="deleteWebsite(${Number(w.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <button onclick="editWebsite(${w.id})"><i class="fa-solid fa-pen"></i></button>
-            <button class="danger" onclick="deleteWebsite(${w.id})"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('') || '<div class="empty-state">Belum ada website</div>'}</div>
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-globe"></i><p>Belum ada website</p></div>'}
+      </div>
     </div>
   `;
 }
+
 function bindAdminWebsites() {
-  $('#web-add-btn').onclick = async () => {
+  const cancel = $('#web-cancel-btn');
+  if (cancel) cancel.onclick = () => { state.editing.website = null; renderAdminTab('websites'); };
+
+  $('#web-save-btn').onclick = async () => {
     const name = $('#web-name').value.trim();
     const url = $('#web-url').value.trim();
     if (!name || !url) return toast('Nama dan URL wajib diisi', 'error');
-    const { error } = await db.from('websites').insert({
-      name, url,
+
+    const payload = {
+      name,
+      url,
       icon: $('#web-icon').value.trim() || 'fa-solid fa-globe',
-      description: $('#web-desc').value.trim(),
       category: $('#web-cat').value.trim() || 'shop',
-      order_index: state.websites.length + 1
-    });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Website ditambahkan', 'success');
-    await reloadAndRender(); renderAdminTab('websites');
+      description: $('#web-desc').value.trim()
+    };
+
+    const btn = $('#web-save-btn');
+    btn.disabled = true;
+    try {
+      let res;
+      if (state.editing.website) {
+        res = await db.from('websites').update(payload).eq('id', state.editing.website);
+      } else {
+        payload.order_index = state.websites.length + 1;
+        res = await db.from('websites').insert(payload);
+      }
+      if (res.error) throw res.error;
+      toast(state.editing.website ? 'Website diperbarui' : 'Website ditambahkan', 'success');
+      state.editing.website = null;
+      await reloadAndRender();
+      await renderAdminTab('websites');
+    } catch (err) {
+      toast('Gagal simpan: ' + formatError(err), 'error');
+    } finally { btn.disabled = false; }
   };
 }
-window.editWebsite = async (id) => {
-  const w = state.websites.find(x => x.id === id);
-  if (!w) return;
-  const name = prompt('Nama:', w.name); if (name === null) return;
-  const url = prompt('URL:', w.url); if (url === null) return;
-  const icon = prompt('Icon:', w.icon); if (icon === null) return;
-  const desc = prompt('Deskripsi:', w.description||''); if (desc === null) return;
-  const { error } = await db.from('websites').update({ name, url, icon, description: desc }).eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Updated', 'success');
-  await reloadAndRender(); renderAdminTab('websites');
-};
-window.deleteWebsite = async (id) => {
-  if (!confirm('Hapus website ini?')) return;
-  const { error } = await db.from('websites').delete().eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Terhapus', 'success');
-  await reloadAndRender(); renderAdminTab('websites');
+
+window.editWebsite = (id) => {
+  const item = state.websites.find(w => Number(w.id) === Number(id));
+  if (!item) return toast('Data tidak ditemukan', 'error');
+  state.editing.website = id;
+  renderAdminTab('websites');
 };
 
+window.deleteWebsite = async (id) => {
+  if (!confirm('Hapus website ini?')) return;
+  try {
+    const { error } = await db.from('websites').delete().eq('id', id);
+    if (error) throw error;
+    toast('Website dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab('websites');
+  } catch (err) {
+    toast('Gagal hapus: ' + formatError(err), 'error');
+  }
+};
+
+/* PRODUCTS ADMIN */
 function renderAdminProducts() {
+  const e = state.editing.product;
   return `
     <div class="admin-card">
-      <h3><i class="fa-solid fa-plus"></i> Tambah Produk</h3>
-      <div class="admin-form">
-        <div class="row">
-          <div><label>Nama</label><input id="prod-name" placeholder="Token AI"/></div>
-          <div><label>Harga (Rp)</label><input id="prod-price" type="number" placeholder="25000"/></div>
+      <div class="admin-card-head">
+        <h3><i class="fa-solid fa-box"></i> ${e ? 'Edit Produk' : 'Tambah Produk'}</h3>
+        ${e ? `<button class="btn btn-sm" id="prod-cancel-btn">Batal Edit</button>` : ''}
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Nama</label><input id="prod-name" value="${esc(e?.name || '')}" placeholder="Token AI Premium"/></div>
+        <div class="field"><label>Harga (Rp)</label><input id="prod-price" type="number" value="${esc(e?.price ?? '')}" placeholder="25000"/></div>
+        <div class="field"><label>Kategori</label><input id="prod-cat" value="${esc(e?.category || '')}" placeholder="AI"/></div>
+        <div class="field"><label>Stok</label><input id="prod-stock" type="number" value="${esc(e?.stock ?? 0)}" placeholder="999"/></div>
+        <div class="field full"><label>Image URL (opsional)</label><input id="prod-img" value="${esc(e?.image_url || '')}" placeholder="https://..."/></div>
+        <div class="field full"><label>Deskripsi</label><textarea id="prod-desc" rows="2">${esc(e?.description || '')}</textarea></div>
+        <div class="field full">
+          <label class="check-row"><input type="checkbox" id="prod-featured" ${e?.featured ? 'checked' : ''}/> Tampilkan sebagai unggulan</label>
         </div>
-        <div class="row">
-          <div><label>Kategori</label><input id="prod-cat" placeholder="AI"/></div>
-          <div><label>Stok</label><input id="prod-stock" type="number" placeholder="999"/></div>
-        </div>
-        <div><label>Image URL (opsional)</label><input id="prod-img" placeholder="https://..."/></div>
-        <div><label>Deskripsi</label><textarea id="prod-desc" rows="2"></textarea></div>
-        <label style="display: flex; align-items: center; gap: 0.5rem;">
-          <input type="checkbox" id="prod-featured" style="width: auto;"/> Tampilkan sebagai unggulan
-        </label>
-        <button class="btn btn-primary" id="prod-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="prod-save-btn"><i class="fa-solid fa-floppy-disk"></i> ${e ? 'Simpan Perubahan' : 'Tambah Produk'}</button>
       </div>
     </div>
+
     <div class="admin-card">
-      <h3>Daftar Produk (${state.products.length})</h3>
-      <div>${state.products.map(p => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong>${p.featured ? '<i class="fa-solid fa-star" style="color: var(--warn);"></i> ' : ''}${escapeHtml(p.name)}</strong>
-            <small>${rupiah(p.price)} - ${escapeHtml(p.category||'-')} - Stok: ${p.stock||0}</small>
-            <small>${escapeHtml(p.description||'')}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Produk (${state.products.length})</h3></div>
+      <div class="admin-list">
+        ${state.products.map(p => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>${p.featured ? '<i class="fa-solid fa-star" style="color:var(--warn);"></i>' : ''} ${esc(p.name)}</strong>
+              <small>${rupiah(p.price)} - ${esc(p.category || '-')} - Stok: ${esc(p.stock ?? 0)}</small>
+              <small>${esc(p.description || '')}</small>
+            </div>
+            <div class="admin-item-actions">
+              <button onclick="editProduct(${Number(p.id)})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="danger" onclick="deleteProduct(${Number(p.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <button onclick="editProduct(${p.id})"><i class="fa-solid fa-pen"></i></button>
-            <button class="danger" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('') || '<div class="empty-state">Belum ada produk</div>'}</div>
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-box-open"></i><p>Belum ada produk</p></div>'}
+      </div>
     </div>
   `;
 }
+
 function bindAdminProducts() {
-  $('#prod-add-btn').onclick = async () => {
+  const cancel = $('#prod-cancel-btn');
+  if (cancel) cancel.onclick = () => { state.editing.product = null; renderAdminTab('products'); };
+
+  $('#prod-save-btn').onclick = async () => {
     const name = $('#prod-name').value.trim();
     if (!name) return toast('Nama wajib diisi', 'error');
-    const { error } = await db.from('products').insert({
+
+    const payload = {
       name,
       description: $('#prod-desc').value.trim(),
       price: Number($('#prod-price').value) || 0,
       image_url: $('#prod-img').value.trim(),
       category: $('#prod-cat').value.trim(),
       stock: Number($('#prod-stock').value) || 0,
-      featured: $('#prod-featured').checked,
-      order_index: state.products.length + 1
-    });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Produk ditambahkan', 'success');
-    await reloadAndRender(); renderAdminTab('products');
+      featured: $('#prod-featured').checked
+    };
+
+    const btn = $('#prod-save-btn');
+    btn.disabled = true;
+    try {
+      let res;
+      if (state.editing.product) {
+        res = await db.from('products').update(payload).eq('id', state.editing.product);
+      } else {
+        payload.order_index = state.products.length + 1;
+        res = await db.from('products').insert(payload);
+      }
+      if (res.error) throw res.error;
+      toast(state.editing.product ? 'Produk diperbarui' : 'Produk ditambahkan', 'success');
+      state.editing.product = null;
+      await reloadAndRender();
+      await renderAdminTab('products');
+    } catch (err) {
+      toast('Gagal simpan: ' + formatError(err), 'error');
+    } finally { btn.disabled = false; }
   };
 }
-window.editProduct = async (id) => {
-  const p = state.products.find(x => x.id === id);
-  if (!p) return;
-  const name = prompt('Nama:', p.name); if (name === null) return;
-  const price = prompt('Harga:', p.price); if (price === null) return;
-  const desc = prompt('Deskripsi:', p.description||''); if (desc === null) return;
-  const cat = prompt('Kategori:', p.category||''); if (cat === null) return;
-  const stock = prompt('Stok:', p.stock||0); if (stock === null) return;
-  const img = prompt('Image URL:', p.image_url||''); if (img === null) return;
-  const featured = confirm('Tampilkan sebagai unggulan?');
-  const { error } = await db.from('products').update({
-    name, price: Number(price), description: desc, category: cat,
-    stock: Number(stock), image_url: img, featured
-  }).eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Updated', 'success');
-  await reloadAndRender(); renderAdminTab('products');
-};
-window.deleteProduct = async (id) => {
-  if (!confirm('Hapus produk ini?')) return;
-  const { error } = await db.from('products').delete().eq('id', id);
-  if (error) return toast('Gagal: ' + error.message, 'error');
-  toast('Terhapus', 'success');
-  await reloadAndRender(); renderAdminTab('products');
+
+window.editProduct = (id) => {
+  const item = state.products.find(p => Number(p.id) === Number(id));
+  if (!item) return toast('Data tidak ditemukan', 'error');
+  state.editing.product = id;
+  renderAdminTab('products');
 };
 
+window.deleteProduct = async (id) => {
+  if (!confirm('Hapus produk ini?')) return;
+  try {
+    const { error } = await db.from('products').delete().eq('id', id);
+    if (error) throw error;
+    toast('Produk dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab('products');
+  } catch (err) {
+    toast('Gagal hapus: ' + formatError(err), 'error');
+  }
+};
+
+/* ORDERS ADMIN */
 async function renderAdminOrders() {
-  const { data } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
+  const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
+  if (error) {
+    return `<div class="admin-card"><h3><i class="fa-solid fa-cart-shopping"></i> Orders</h3><div class="admin-banner">Gagal memuat orders: ${esc(formatError(error))}</div></div>`;
+  }
   const orders = data || [];
   return `
     <div class="admin-card">
-      <h3>Orders (${orders.length})</h3>
-      ${orders.length ? orders.map(o => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong>${escapeHtml(o.name)} - ${escapeHtml(o.product_name||'-')}</strong>
-            <small>Kontak: ${escapeHtml(o.contact)}</small>
-            <small>Catatan: ${escapeHtml(o.notes||'-')}</small>
-            <small>${new Date(o.created_at).toLocaleString('id-ID')} - Status: ${o.status}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-cart-shopping"></i> Orders (${orders.length})</h3></div>
+      <div class="admin-list">
+        ${orders.map(o => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>${esc(o.name)} - ${esc(o.product_name || '-')} <span class="badge-status ${o.status === 'done' ? 'badge-done' : 'badge-pending'}">${esc(o.status || 'pending')}</span></strong>
+              <small>Kontak: ${esc(o.contact)}</small>
+              <small>Catatan: ${esc(o.notes || '-')}</small>
+              <small>${new Date(o.created_at).toLocaleString('id-ID')}</small>
+            </div>
+            <div class="admin-item-actions">
+              ${o.status !== 'done' ? `<button onclick="markOrderDone(${Number(o.id)})" title="Tandai selesai"><i class="fa-solid fa-check"></i></button>` : ''}
+              <button class="danger" onclick="deleteOrder(${Number(o.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            ${o.status === 'pending' ? `<button onclick="markOrderDone(${o.id})" title="Selesai"><i class="fa-solid fa-check"></i></button>` : ''}
-            <button class="danger" onclick="deleteOrder(${o.id})"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('') : '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada order</p></div>'}
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>Belum ada order</p></div>'}
+      </div>
     </div>
   `;
 }
+
 window.markOrderDone = async (id) => {
-  await db.from('orders').update({ status: 'done' }).eq('id', id);
-  toast('Order ditandai selesai', 'success');
-  renderAdminTab('orders');
-};
-window.deleteOrder = async (id) => {
-  if (!confirm('Hapus order ini?')) return;
-  await db.from('orders').delete().eq('id', id);
-  toast('Terhapus', 'success');
-  renderAdminTab('orders');
+  try {
+    const { error } = await db.from('orders').update({ status: 'done' }).eq('id', id);
+    if (error) throw error;
+    toast('Order ditandai selesai', 'success');
+    await renderAdminTab('orders');
+  } catch (e) { toast('Gagal update: ' + formatError(e), 'error'); }
 };
 
+window.deleteOrder = async (id) => {
+  if (!confirm('Hapus order ini?')) return;
+  try {
+    const { error } = await db.from('orders').delete().eq('id', id);
+    if (error) throw error;
+    toast('Order dihapus', 'success');
+    await renderAdminTab('orders');
+  } catch (e) { toast('Gagal hapus: ' + formatError(e), 'error'); }
+};
+
+/* TESTIMONIALS ADMIN */
 function renderAdminTestimonials() {
   return `
     <div class="admin-card">
-      <h3><i class="fa-solid fa-plus"></i> Tambah Testimoni</h3>
-      <div class="admin-form">
-        <div class="row">
-          <div><label>Nama</label><input id="test-name" placeholder="Budi"/></div>
-          <div><label>Rating (1-5)</label><input id="test-rating" type="number" min="1" max="5" value="5"/></div>
-        </div>
-        <div><label>Testimoni</label><textarea id="test-text" rows="3"></textarea></div>
-        <button class="btn btn-primary" id="test-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-plus"></i> Tambah Testimoni</h3></div>
+      <div class="form-grid">
+        <div class="field"><label>Nama</label><input id="test-name" placeholder="Budi"/></div>
+        <div class="field"><label>Rating (1-5)</label><input id="test-rating" type="number" min="1" max="5" value="5"/></div>
+        <div class="field full"><label>Testimoni</label><textarea id="test-text" rows="3"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="test-add-btn"><i class="fa-solid fa-plus"></i> Tambah Testimoni</button>
       </div>
     </div>
+
     <div class="admin-card">
-      <h3>Daftar Testimoni (${state.testimonials.length})</h3>
-      <div>${state.testimonials.map(t => {
-        const rating = t.rating || 5;
-        return `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong>${escapeHtml(t.name)} (${rating}/5)</strong>
-            <small>${escapeHtml(t.text)}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar Testimoni (${state.testimonials.length})</h3></div>
+      <div class="admin-list">
+        ${state.testimonials.map(t => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>${esc(t.name)} (${esc(t.rating || 5)}/5)</strong>
+              <small>${esc(t.text)}</small>
+            </div>
+            <div class="admin-item-actions">
+              <button class="danger" onclick="deleteTestimonial(${Number(t.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <button class="danger" onclick="deleteTestimonial(${t.id})"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `}).join('') || '<div class="empty-state">Belum ada testimoni</div>'}</div>
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-comment-dots"></i><p>Belum ada testimoni</p></div>'}
+      </div>
     </div>
   `;
 }
+
 function bindAdminTestimonials() {
   $('#test-add-btn').onclick = async () => {
     const name = $('#test-name').value.trim();
     const text = $('#test-text').value.trim();
-    if (!name || !text) return toast('Isi semua field', 'error');
-    const { error } = await db.from('testimonials').insert({
-      name, text, rating: Number($('#test-rating').value) || 5
-    });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Testimoni ditambahkan', 'success');
-    await reloadAndRender(); renderAdminTab('testimonials');
+    if (!name || !text) return toast('Isi nama dan testimoni', 'error');
+    const btn = $('#test-add-btn');
+    btn.disabled = true;
+    try {
+      const { error } = await db.from('testimonials').insert({ name, text, rating: Number($('#test-rating').value) || 5 });
+      if (error) throw error;
+      toast('Testimoni ditambahkan', 'success');
+      await reloadAndRender();
+      await renderAdminTab('testimonials');
+    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
+    finally { btn.disabled = false; }
   };
 }
+
 window.deleteTestimonial = async (id) => {
   if (!confirm('Hapus testimoni ini?')) return;
-  await db.from('testimonials').delete().eq('id', id);
-  toast('Terhapus', 'success');
-  await reloadAndRender(); renderAdminTab('testimonials');
+  try {
+    const { error } = await db.from('testimonials').delete().eq('id', id);
+    if (error) throw error;
+    toast('Testimoni dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab('testimonials');
+  } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
 };
 
+/* FAQS ADMIN */
 function renderAdminFaqs() {
   return `
     <div class="admin-card">
-      <h3><i class="fa-solid fa-plus"></i> Tambah FAQ</h3>
-      <div class="admin-form">
-        <div><label>Pertanyaan</label><input id="faq-q" placeholder="Bagaimana cara order?"/></div>
-        <div><label>Jawaban</label><textarea id="faq-a" rows="3"></textarea></div>
-        <button class="btn btn-primary" id="faq-add-btn"><i class="fa-solid fa-plus"></i> Tambah</button>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-plus"></i> Tambah FAQ</h3></div>
+      <div class="form-grid">
+        <div class="field full"><label>Pertanyaan</label><input id="faq-q" placeholder="Bagaimana cara order?"/></div>
+        <div class="field full"><label>Jawaban</label><textarea id="faq-a" rows="3"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="faq-add-btn"><i class="fa-solid fa-plus"></i> Tambah FAQ</button>
       </div>
     </div>
+
     <div class="admin-card">
-      <h3>Daftar FAQ (${state.faqs.length})</h3>
-      <div>${state.faqs.map(f => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong>${escapeHtml(f.question)}</strong>
-            <small>${escapeHtml(f.answer)}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list"></i> Daftar FAQ (${state.faqs.length})</h3></div>
+      <div class="admin-list">
+        ${state.faqs.map(f => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>${esc(f.question)}</strong>
+              <small>${esc(f.answer)}</small>
+            </div>
+            <div class="admin-item-actions">
+              <button class="danger" onclick="deleteFaq(${Number(f.id)})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <button class="danger" onclick="deleteFaq(${f.id})"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('') || '<div class="empty-state">Belum ada FAQ</div>'}</div>
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-circle-question"></i><p>Belum ada FAQ</p></div>'}
+      </div>
     </div>
   `;
 }
+
 function bindAdminFaqs() {
   $('#faq-add-btn').onclick = async () => {
-    const q = $('#faq-q').value.trim();
-    const a = $('#faq-a').value.trim();
-    if (!q || !a) return toast('Isi semua field', 'error');
-    const { error } = await db.from('faqs').insert({
-      question: q, answer: a, order_index: state.faqs.length + 1
-    });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('FAQ ditambahkan', 'success');
-    await reloadAndRender(); renderAdminTab('faqs');
+    const question = $('#faq-q').value.trim();
+    const answer = $('#faq-a').value.trim();
+    if (!question || !answer) return toast('Isi pertanyaan dan jawaban', 'error');
+    const btn = $('#faq-add-btn');
+    btn.disabled = true;
+    try {
+      const { error } = await db.from('faqs').insert({ question, answer, order_index: state.faqs.length + 1 });
+      if (error) throw error;
+      toast('FAQ ditambahkan', 'success');
+      await reloadAndRender();
+      await renderAdminTab('faqs');
+    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
+    finally { btn.disabled = false; }
   };
 }
+
 window.deleteFaq = async (id) => {
   if (!confirm('Hapus FAQ ini?')) return;
-  await db.from('faqs').delete().eq('id', id);
-  toast('Terhapus', 'success');
-  await reloadAndRender(); renderAdminTab('faqs');
+  try {
+    const { error } = await db.from('faqs').delete().eq('id', id);
+    if (error) throw error;
+    toast('FAQ dihapus', 'success');
+    await reloadAndRender();
+    await renderAdminTab('faqs');
+  } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
 };
 
+/* SETTINGS ADMIN */
 function renderAdminSettings() {
   const s = state.settings;
   return `
     <div class="admin-card">
-      <h3>Pengaturan Situs</h3>
-      <div class="admin-form">
-        <div class="row">
-          <div><label>Nama Situs</label><input id="set-site-name" value="${escapeHtml(s.site_name||CFG.SITE.name)}"/></div>
-          <div><label>Hero Name</label><input id="set-hero-name" value="${escapeHtml(s.hero_name||'Zyan')}"/></div>
-        </div>
-        <div><label>Hero Badge</label><input id="set-hero-badge" value="${escapeHtml(s.hero_badge||'Digital Creative / Tech Services')}"/></div>
-        <div><label>Hero Tagline</label><input id="set-hero-tagline" value="${escapeHtml(s.hero_tagline||CFG.SITE.tagline)}"/></div>
-        <div><label>Hero Description</label><textarea id="set-hero-desc" rows="2">${escapeHtml(s.hero_desc||CFG.SITE.description)}</textarea></div>
-        <div><label>About Text</label><textarea id="set-about" rows="3">${escapeHtml(s.about_text||'Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.')}</textarea></div>
-        <div class="row">
-          <div><label>WhatsApp (6285...)</label><input id="set-wa" value="${escapeHtml(s.whatsapp||CFG.SITE.whatsapp)}"/></div>
-          <div><label>Telegram (@username)</label><input id="set-tg" value="${escapeHtml(s.telegram||CFG.SITE.telegram)}"/></div>
-        </div>
-        <div><label>Email</label><input id="set-email" value="${escapeHtml(s.email||CFG.SITE.email)}"/></div>
-        <button class="btn btn-primary" id="set-save-btn"><i class="fa-solid fa-save"></i> Simpan Semua</button>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-gear"></i> Pengaturan Situs</h3></div>
+      <div class="form-grid">
+        <div class="field"><label>Nama Situs</label><input id="set-site-name" value="${esc(s.site_name || CFG.SITE.name)}"/></div>
+        <div class="field"><label>Hero Name</label><input id="set-hero-name" value="${esc(s.hero_name || 'Zyan')}"/></div>
+        <div class="field full"><label>Hero Badge</label><input id="set-hero-badge" value="${esc(s.hero_badge || 'Digital Creative - Tech Services - Top Up')}"/></div>
+        <div class="field full"><label>Hero Tagline</label><input id="set-hero-tagline" value="${esc(s.hero_tagline || CFG.SITE.tagline)}"/></div>
+        <div class="field full"><label>Hero Description</label><textarea id="set-hero-desc" rows="2">${esc(s.hero_desc || CFG.SITE.description)}</textarea></div>
+        <div class="field full"><label>About Text</label><textarea id="set-about" rows="3">${esc(s.about_text || 'Saya adalah developer dan digital creator yang fokus pada penyediaan layanan digital berkualitas.')}</textarea></div>
+        <div class="field"><label>WhatsApp (6285...)</label><input id="set-wa" value="${esc(s.whatsapp || CFG.SITE.whatsapp)}"/></div>
+        <div class="field"><label>Telegram (@username)</label><input id="set-tg" value="${esc(s.telegram || CFG.SITE.telegram)}"/></div>
+        <div class="field full"><label>Email</label><input id="set-email" value="${esc(s.email || CFG.SITE.email)}"/></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="set-save-btn"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua</button>
       </div>
     </div>
   `;
 }
+
 function bindAdminSettings() {
   $('#set-save-btn').onclick = async () => {
     const pairs = {
@@ -1349,102 +1475,105 @@ function bindAdminSettings() {
       telegram: $('#set-tg').value.trim(),
       email: $('#set-email').value.trim()
     };
-    const upserts = Object.entries(pairs).map(([key, value]) => ({ key, value, updated_at: new Date().toISOString() }));
-    const { error } = await db.from('settings').upsert(upserts, { onConflict: 'key' });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Settings tersimpan', 'success');
-    await reloadAndRender(); renderAdminTab('settings');
+    const rows = Object.entries(pairs).map(([key, value]) => ({ key, value, updated_at: new Date().toISOString() }));
+    const btn = $('#set-save-btn');
+    btn.disabled = true;
+    try {
+      const { error } = await db.from('settings').upsert(rows, { onConflict: 'key' });
+      if (error) throw error;
+      toast('Settings tersimpan', 'success');
+      await reloadAndRender();
+      await renderAdminTab('settings');
+    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
+    finally { btn.disabled = false; }
   };
 }
 
+/* TELEGRAM ADMIN */
 function renderAdminTelegram() {
   const s = state.settings;
   return `
     <div class="admin-card">
-      <h3>Telegram Bot Notification</h3>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">
-        Notifikasi order baru akan dikirim ke Telegram kamu. Cara:
-      </p>
-      <ol style="padding-left: 1.2rem; line-height: 1.8; margin-bottom: 1rem;">
-        <li>Buat bot di @BotFather, dapatkan token</li>
-        <li>Kirim pesan ke bot kamu, lalu buka <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
-        <li>Copy chat_id dari JSON response</li>
+      <div class="admin-card-head"><h3><i class="fa-brands fa-telegram"></i> Telegram Bot Notification</h3></div>
+      <p style="color:var(--text-muted); margin-bottom:0.8rem;">Notifikasi order baru dikirim ke Telegram. Langkah:</p>
+      <ol style="padding-left:1.2rem; line-height:1.8; margin-bottom:1rem;">
+        <li>Buat bot di @BotFather untuk mendapatkan token.</li>
+        <li>Kirim pesan ke bot, buka <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+        <li>Salin chat_id dari JSON response.</li>
       </ol>
-      <div class="admin-form">
-        <div><label>Bot Token</label><input id="tg-token" value="${escapeHtml(s.telegram_bot_token||'')}" placeholder="123456:ABC..."/></div>
-        <div><label>Chat ID</label><input id="tg-chatid" value="${escapeHtml(s.telegram_chat_id||'')}" placeholder="123456789"/></div>
-        <button class="btn btn-primary" id="tg-save-btn"><i class="fa-solid fa-save"></i> Simpan</button>
+      <div class="form-grid">
+        <div class="field full"><label>Bot Token</label><input id="tg-token" value="${esc(s.telegram_bot_token || '')}" placeholder="123456:ABC..."/></div>
+        <div class="field full"><label>Chat ID</label><input id="tg-chatid" value="${esc(s.telegram_chat_id || '')}" placeholder="123456789"/></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="tg-save-btn"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
         <button class="btn" id="tg-test-btn"><i class="fa-solid fa-paper-plane"></i> Test Kirim</button>
       </div>
     </div>
   `;
 }
+
 function bindAdminTelegram() {
   $('#tg-save-btn').onclick = async () => {
-    const upserts = [
+    const rows = [
       { key: 'telegram_bot_token', value: $('#tg-token').value.trim(), updated_at: new Date().toISOString() },
       { key: 'telegram_chat_id', value: $('#tg-chatid').value.trim(), updated_at: new Date().toISOString() }
     ];
-    const { error } = await db.from('settings').upsert(upserts, { onConflict: 'key' });
-    if (error) return toast('Gagal: ' + error.message, 'error');
-    toast('Telegram tersimpan', 'success');
-    await reloadAndRender(); renderAdminTab('telegram');
+    try {
+      const { error } = await db.from('settings').upsert(rows, { onConflict: 'key' });
+      if (error) throw error;
+      toast('Telegram tersimpan', 'success');
+      await reloadAndRender();
+      await renderAdminTab('telegram');
+    } catch (e) { toast('Gagal: ' + formatError(e), 'error'); }
   };
   $('#tg-test-btn').onclick = async () => {
     const ok = await sendTelegramNotification('Test notifikasi dari Zyan Studio berhasil');
-    toast(ok ? 'Pesan terkirim ke Telegram' : 'Gagal kirim (cek token dan chat_id)', ok ? 'success' : 'error');
+    toast(ok ? 'Pesan terkirim ke Telegram' : 'Gagal kirim. Cek token dan chat_id', ok ? 'success' : 'error');
   };
 }
 
+/* ACTIVITY ADMIN */
 async function renderAdminActivity() {
-  const { data } = await db.from('activity_log').select('*').order('created_at', { ascending: false }).limit(50);
+  const { data, error } = await db.from('activity_log').select('*').order('created_at', { ascending: false }).limit(50);
+  if (error) {
+    return `<div class="admin-card"><h3><i class="fa-solid fa-list-check"></i> Activity Log</h3><div class="admin-banner">Gagal memuat activity: ${esc(formatError(error))}</div></div>`;
+  }
   const logs = data || [];
   return `
     <div class="admin-card">
-      <h3>Activity Log (${logs.length})</h3>
-      ${logs.length ? logs.map(l => `
-        <div class="admin-item">
-          <div class="admin-item-info">
-            <strong>${escapeHtml(l.action)}</strong>
-            <small>${escapeHtml(JSON.stringify(l.details||{}))}</small>
-            <small>${new Date(l.created_at).toLocaleString('id-ID')}</small>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-list-check"></i> Activity Log (${logs.length})</h3></div>
+      <div class="admin-list">
+        ${logs.map(l => `
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>${esc(l.action)}</strong>
+              <small>${esc(JSON.stringify(l.details || {}))}</small>
+              <small>${new Date(l.created_at).toLocaleString('id-ID')}</small>
+            </div>
           </div>
-        </div>
-      `).join('') : '<div class="empty-state">Belum ada aktivitas</div>'}
+        `).join('') || '<div class="empty-state"><i class="fa-solid fa-list"></i><p>Belum ada aktivitas</p></div>'}
+      </div>
     </div>
   `;
 }
 
+/* SQL TAB */
 function renderAdminSql() {
-  const sql = `-- Sudah dijalankan lewat Supabase SQL Editor
--- Jika belum, buka:
--- https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new
-
--- Tabel yang dibutuhkan:
--- platforms, websites, products, settings, orders,
--- testimonials, faqs, activity_log
-
--- Semua policy sudah di-set:
--- - public read untuk konten
--- - auth write untuk admin
--- - public insert untuk orders dan activity_log`;
   return `
     <div class="admin-card">
-      <h3>SQL Setup</h3>
-      <p style="margin-bottom: 1rem; color: var(--text-muted);">
-        Buka <a href="https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new" target="_blank" style="text-decoration: underline;">Supabase SQL Editor</a>
-        dan jalankan SQL dari chat sebelumnya jika belum.
-      </p>
-      <div class="code-block">${escapeHtml(sql)}</div>
+      <div class="admin-card-head"><h3><i class="fa-solid fa-database"></i> SQL Setup</h3></div>
+      <p style="margin-bottom:0.8rem; color:var(--text-muted);">Jika admin masih gagal menyimpan data, jalankan SQL reset lengkap dari chat di Supabase SQL Editor.</p>
+      <div class="btn-row">
+        <a href="https://supabase.com/dashboard/project/dmnvrorzgteksqcgvbsv/sql/new" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Supabase SQL Editor</a>
+      </div>
     </div>
   `;
 }
 
-async function reloadAndRender() {
-  await loadAllData();
-  renderAll();
-}
+function bindAdminSql() {}
 
+/* INIT */
 async function init() {
   applyTheme(localStorage.getItem('theme') || 'auto');
   $('#theme-toggle').onclick = cycleTheme;
@@ -1458,6 +1587,10 @@ async function init() {
   });
   $('#back-to-top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  $('#order-cancel-btn').onclick = closeOrderModal;
+  $('#order-submit-btn').onclick = submitOrder;
+  $('#order-modal').onclick = (e) => { if (e.target.id === 'order-modal') closeOrderModal(); };
+
   $('#admin-open-btn').onclick = openAdmin;
   $('#admin-close-btn').onclick = closeAdmin;
   $('#login-close-btn').onclick = closeAdmin;
@@ -1465,27 +1598,28 @@ async function init() {
   $('#signup-btn').onclick = adminSignup;
   $('#admin-logout-btn').onclick = adminLogout;
   $('#admin-refresh-btn').onclick = async () => {
-    await reloadAndRender();
-    renderAdminTab(state.activeTab);
-    toast('Data di-refresh', 'success');
+    toast('Memuat ulang data...');
+    await reloadAllAdmin();
+    toast('Data diperbarui', 'success');
   };
-  $$('#admin-tabs .admin-tab').forEach(b => {
-    b.onclick = () => renderAdminTab(b.dataset.tab);
+
+  $$('#admin-tabs .admin-tab').forEach(btn => {
+    btn.onclick = () => renderAdminTab(btn.dataset.tab);
   });
 
-  db.auth.onAuthStateChange((event, session) => {
+  db.auth.onAuthStateChange((_event, session) => {
     state.user = session?.user || null;
     if (state.user && $('#admin-panel').classList.contains('open')) {
       $('#admin-login').style.display = 'none';
       $('#admin-dashboard').style.display = 'block';
-      $('#admin-email-display').textContent = state.user.email;
+      $('#admin-email-display').textContent = state.user.email || 'Admin';
+      reloadAllAdmin();
     }
   });
 
   await loadAllData();
   renderAll();
-
-  setTimeout(() => $('#loader').classList.add('hidden'), 400);
+  setTimeout(() => $('#loader').classList.add('hidden'), 350);
 }
 
 document.addEventListener('DOMContentLoaded', init);
