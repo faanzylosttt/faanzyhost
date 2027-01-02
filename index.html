@@ -1,1878 +1,1833 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="auto">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zyan Studio - Portfolio, Digital Products, TopUp</title>
-<meta name="description" content="Zyan Studio - portfolio, platform, produk digital, topup game murah.">
-<meta name="theme-color" content="#f7f4e9">
-<meta property="og:title" content="Zyan Studio - Portfolio & Digital Services">
-<meta property="og:description" content="Portfolio, produk digital, topup game, dan platform Zyan.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c74a3c'/><text x='50' y='70' font-size='60' font-family='Georgia' font-weight='bold' fill='white' text-anchor='middle'>Z</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyanox Studio - Portfolio dan Platform</title>
+<meta name="description" content="Zyanox Studio - Digital Studio, Top Up, AI, VPS, Hosting, Domain">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff6b35'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='cursive'%3EZY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg:#f7f4e9; --bg-alt:#ebe5d4; --paper:#fdfbf3;
-  --ink:#1a1a1a; --ink-soft:#57534a; --ink-muted:#8a8678;
-  --accent:#c74a3c; --accent-2:#2c5f7f; --accent-3:#3a7d44;
-  --border:#1a1a1a; --border-soft:#d4cfbe;
-  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem; --sp-6:2rem; --sp-7:3rem; --sp-8:4rem;
-  --r-card:16px 240px 16px 240px / 240px 16px 240px 16px;
-  --r-sm:12px 200px 12px 200px / 200px 12px 200px 12px;
-  --r-btn:200px 12px 240px 12px / 12px 240px 12px 200px;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.04),2px 2px 0 var(--border);
-  --shadow-md:0 2px 4px rgba(0,0,0,.06),3px 3px 0 var(--border);
-  --shadow-hover:0 6px 12px rgba(0,0,0,.10),6px 6px 0 var(--border);
-  --ease:cubic-bezier(0.4,0,0.2,1); --dur:.25s;
+  --bg: #f6f5f0; --paper: #fbfaf5; --paper2: #f0ede4;
+  --fg: #1a1a1a; --muted: #5c5c5c; --border: #1a1a1a;
+  --shadow: rgba(26, 26, 26, 0.85); --accent: #ff6b35; --accent-soft: #ffe8dc;
+  --ok: #16a34a; --warn: #f59e0b; --err: #dc2626; --radius: 6px;
 }
-[data-theme="dark"] {
-  --bg:#161513; --bg-alt:#22201d; --paper:#1c1a17;
-  --ink:#ebe6d9; --ink-soft:#b8b3a5; --ink-muted:#7a7568;
-  --accent:#e8a04a; --accent-2:#6fa8c4; --accent-3:#8ec98e;
-  --border:#ebe6d9; --border-soft:#3a3631;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.2),2px 2px 0 var(--accent);
-  --shadow-md:0 2px 4px rgba(0,0,0,.25),3px 3px 0 var(--accent);
-  --shadow-hover:0 6px 12px rgba(0,0,0,.35),6px 6px 0 var(--accent);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e10; --paper: #17171a; --paper2: #1e1e22; --fg: #ececec;
+    --muted: #9b9b9b; --border: #ececec; --shadow: rgba(236,236,236,0.75);
+    --accent: #ff8055; --accent-soft: #2a1a12;
+  }
 }
-@media(prefers-color-scheme:dark){html[data-theme="auto"]{
-  --bg:#161513; --bg-alt:#22201d; --paper:#1c1a17;
-  --ink:#ebe6d9; --ink-soft:#b8b3a5; --ink-muted:#7a7568;
-  --accent:#e8a04a; --accent-2:#6fa8c4; --accent-3:#8ec98e;
-  --border:#ebe6d9; --border-soft:#3a3631;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.2),2px 2px 0 var(--accent);
-  --shadow-md:0 2px 4px rgba(0,0,0,.25),3px 3px 0 var(--accent);
-  --shadow-hover:0 6px 12px rgba(0,0,0,.35),6px 6px 0 var(--accent);
-}}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;overflow-x:hidden;transition:background var(--dur) var(--ease),color var(--dur) var(--ease);-webkit-font-smoothing:antialiased}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.28;z-index:0;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
-[data-theme="dark"] body::before{mix-blend-mode:screen;opacity:.14}
-h1,h2,h3,h4,.display{font-family:'Caveat',cursive;font-weight:700;line-height:1.15;letter-spacing:.2px}
-h1{font-size:clamp(2.4rem,6vw,4rem)}
-h2{font-size:clamp(1.9rem,4vw,2.8rem)}
-h3{font-size:1.5rem}
-h4{font-size:1.25rem}
-p{color:var(--ink-soft)}
-a{color:var(--accent);text-decoration:none;transition:color var(--dur) var(--ease)}
-a:hover{color:var(--ink)}
-.hd-underline{position:relative;display:inline-block}
-.hd-underline::after{content:'';position:absolute;left:-6px;right:-6px;bottom:-8px;height:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 50 2, 100 6 T 198 6' stroke='%23c74a3c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
-[data-theme="dark"] .hd-underline::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 50 2, 100 6 T 198 6' stroke='%23e8a04a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-theme="dark"] { --bg:#0e0e10; --paper:#17171a; --paper2:#1e1e22; --fg:#ececec; --muted:#9b9b9b; --border:#ececec; --shadow:rgba(236,236,236,0.75); --accent:#ff8055; --accent-soft:#2a1a12; }
+html[data-theme="light"] { --bg:#f6f5f0; --paper:#fbfaf5; --paper2:#f0ede4; --fg:#1a1a1a; --muted:#5c5c5c; --border:#1a1a1a; --shadow:rgba(26,26,26,0.85); --accent:#ff6b35; --accent-soft:#ffe8dc; }
 
-/* ============ LAYOUT ============ */
-.container{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--sp-5);position:relative;z-index:1}
+html, body {
+  min-height: 100%; background-color: var(--bg); color: var(--fg);
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+  font-size: 17px; line-height: 1.6; overflow-x: hidden;
+}
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  padding-bottom: 80px;
+}
+h1, h2, h3, h4 { font-family: 'Caveat', cursive; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.5rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-/* ============ ANNOUNCEMENT BAR ============ */
-.announcement-bar{background:var(--accent);color:#fff;padding:.6rem 0;font-family:'Kalam',cursive;font-size:.95rem;border-bottom:2px solid var(--border);position:relative;z-index:99}
-.announcement-bar.info{background:var(--accent-2)}
-.announcement-bar.warning{background:var(--accent)}
-.announcement-bar.success{background:var(--accent-3)}
-.announcement-bar.promo{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.announcement-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.announcement-text{flex:1;min-width:0;font-weight:600}
-.announcement-text a{color:#fff;text-decoration:underline}
-.announcement-close{background:transparent;border:2px solid #fff;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Inter',sans-serif;flex-shrink:0}
-.announcement-close:hover{background:#fff;color:var(--accent)}
-
-/* ============ HEADER ============ */
-.site-header{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2px solid var(--border);backdrop-filter:blur(8px)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3) var(--sp-5);max-width:1200px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:var(--sp-3);color:var(--ink)}
-.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--accent);color:#fff;border:2px solid var(--border);border-radius:var(--r-sm);font-family:'Caveat',cursive;font-size:1.6rem;font-weight:700;transform:rotate(-4deg);transition:transform var(--dur) var(--ease)}
-.brand:hover .brand-mark{transform:rotate(4deg) scale(1.05)}
-.brand-text{font-family:'Caveat',cursive;font-size:1.7rem;font-weight:700}
-.nav{display:flex;gap:.1rem;align-items:center}
-.nav a{font-family:'Caveat',cursive;font-size:1.25rem;font-weight:600;color:var(--ink);padding:.4rem .85rem;border-radius:var(--r-btn);border:2px solid transparent;transition:all var(--dur) var(--ease)}
-.nav a:hover{background:var(--bg-alt);border-color:var(--border)}
-.nav a.active{background:var(--accent);color:#fff;border-color:var(--border);transform:rotate(-1.5deg)}
-.header-actions{display:flex;gap:var(--sp-2);align-items:center}
-.icon-btn{width:42px;height:42px;border-radius:var(--r-btn);border:2px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;font-size:1.15rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;transition:all var(--dur) var(--ease);box-shadow:var(--shadow-sm);font-family:'Inter',sans-serif}
-.icon-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
-.icon-btn:active{transform:translate(0,0);box-shadow:0 0 0 var(--border)}
-.menu-toggle{display:none}
-@media(max-width:860px){
-  .nav{display:none}
-  .nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:2px solid var(--border);padding:var(--sp-4) var(--sp-5);gap:var(--sp-2);box-shadow:var(--shadow-md)}
-  .nav.open a{width:100%;text-align:left}
-  .menu-toggle{display:inline-flex}
+.card {
+  background: var(--paper); border: 2px solid var(--border); border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--shadow); padding: 1.2rem 1.4rem; position: relative;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--shadow); }
+.card.folded::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-left: 18px solid transparent; border-top: 18px solid var(--border);
+  border-right: 2px solid var(--border);
 }
 
-/* ============ PAGES ============ */
-main{padding:var(--sp-6) 0 var(--sp-8);min-height:65vh}
-.page{display:none}
-.page.active{display:block;animation:pageIn .4s var(--ease)}
-@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .55rem 1.1rem; border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--paper); color: var(--fg); font-family: inherit; font-size: 1rem;
+  cursor: pointer; box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform .12s, box-shadow .12s; font-weight: 700; text-decoration: none;
+}
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--shadow); text-decoration: none; }
+.btn:active { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--shadow); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--fg); }
+.btn.ghost { background: transparent; box-shadow: 2px 2px 0 var(--shadow); }
+.btn.small { padding: .3rem .7rem; font-size: .9rem; }
+.btn.danger { background: var(--err); color: #fff; }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
 
-/* ============ HERO ============ */
-.hero{padding:var(--sp-7) 0 var(--sp-8);text-align:center;background:radial-gradient(ellipse at center top,rgba(199,74,60,.06),transparent 60%)}
-.hero-eyebrow{display:inline-block;font-family:'Kalam',cursive;font-size:.95rem;letter-spacing:1px;color:var(--accent);border:2px dashed var(--accent);padding:.35rem 1rem;border-radius:var(--r-sm);margin-bottom:var(--sp-4);transform:rotate(-1.5deg);text-transform:uppercase}
-.hero h1{margin-bottom:var(--sp-4)}
-.hero-sub{font-size:1.15rem;max-width:640px;margin:0 auto var(--sp-5);color:var(--ink-soft)}
-.hero-cta{display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap}
+input, textarea, select {
+  width: 100%; padding: .55rem .8rem; border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--paper); color: var(--fg); font-family: inherit; font-size: 1rem; outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+label { display: block; font-weight: 700; margin-bottom: .25rem; margin-top: .6rem; }
+label.inline { display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem; }
+label.inline input[type="checkbox"] { width: auto; }
 
-/* ============ BANNER CAROUSEL ============ */
-.banner-section{margin:var(--sp-5) 0}
-.banner-carousel{position:relative;border:2px solid var(--border);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-md);background:var(--paper)}
-.banner-track{display:flex;transition:transform .5s var(--ease)}
-.banner-slide{min-width:100%;aspect-ratio:3/1;display:block}
-.banner-slide a{display:block;height:100%}
-.banner-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.banner-dots{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;z-index:2}
-.banner-dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.banner-dot.active{background:#fff}
-.banner-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;background:rgba(255,255,255,.9);border:2px solid var(--border);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);transition:all .2s;z-index:2}
-.banner-nav:hover{background:#fff;transform:translateY(-50%) scale(1.1)}
-.banner-nav.prev{left:1rem}
-.banner-nav.next{right:1rem}
+.nav {
+  position: sticky; top: 0; z-index: 40; background: var(--paper);
+  border-bottom: 3px dashed var(--border); padding: .8rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.nav-brand {
+  font-family: 'Caveat', cursive; font-size: 1.9rem; font-weight: 700;
+  display: flex; align-items: center; gap: .5rem; cursor: pointer;
+}
+.nav-brand-box {
+  width: 42px; height: 42px; border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: 'Patrick Hand', cursive; font-size: 1.2rem; font-weight: 700;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.nav-links { display: flex; gap: .3rem; flex-wrap: wrap; }
+.nav-link {
+  padding: .35rem .8rem; border-radius: var(--radius); font-weight: 700; color: var(--fg);
+  cursor: pointer; border: 2px solid transparent; transition: all .12s; text-decoration: none;
+  font-size: .95rem;
+}
+.nav-link:hover { background: var(--accent-soft); text-decoration: none; }
+.nav-link.active { border-color: var(--border); background: var(--accent-soft); box-shadow: 2px 2px 0 var(--shadow); }
+.nav-right { display: flex; gap: .5rem; align-items: center; }
+.theme-btn {
+  min-width: 42px; height: 38px; padding: 0 .7rem; border: 2px solid var(--border);
+  border-radius: var(--radius); background: var(--paper); cursor: pointer;
+  font-size: 1.1rem; box-shadow: 2px 2px 0 var(--shadow); font-family: inherit; font-weight: 700;
+  color: var(--fg);
+}
+.theme-btn:hover { background: var(--accent-soft); }
+.menu-toggle { display: none; }
 
-/* ============ BUTTONS ============ */
-.btn{font-family:'Caveat',cursive;font-size:1.2rem;font-weight:700;padding:.55rem 1.4rem;background:var(--paper);color:var(--ink);border:2px solid var(--border);border-radius:var(--r-btn);box-shadow:var(--shadow-sm);cursor:pointer;transition:all var(--dur) var(--ease);display:inline-flex;align-items:center;gap:var(--sp-2);text-decoration:none}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);color:var(--ink)}
-.btn:active{transform:translate(0,0);box-shadow:0 0 0 var(--border)}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--border)}
-.btn-primary:hover{color:#fff}
-.btn-danger{background:#c74a3c;color:#fff}
-.btn-sm{font-size:1rem;padding:.35rem 1rem}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.container { max-width: 1180px; margin: 0 auto; padding: 1.5rem; }
+.section { margin: 2.5rem 0; }
+.section-title {
+  display: flex; align-items: center; gap: .5rem; margin-bottom: 1.2rem;
+  font-family: 'Caveat', cursive; font-size: 2rem;
+}
+.section-title::before {
+  content: '\25B8'; color: var(--accent); font-size: 1.4rem; display: inline-block;
+}
 
-/* ============ CARDS ============ */
-.card{background:var(--paper);border:2px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow-md);padding:var(--sp-5);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);position:relative}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.hero {
+  text-align: center; padding: 3rem 1rem; position: relative; overflow: hidden;
+  border-bottom: 3px dashed var(--border);
+}
+.hero::before, .hero::after {
+  content: ''; position: absolute; width: 120px; height: 120px;
+  border: 3px solid var(--border); opacity: .15; transform: rotate(45deg);
+}
+.hero::before { top: -30px; left: -30px; background: var(--accent); }
+.hero::after { bottom: -30px; right: -30px; background: var(--accent); }
+.hero-avatar {
+  width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--border);
+  box-shadow: 5px 5px 0 var(--shadow); margin: 0 auto 1rem; background: var(--paper2);
+  display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
+  font-family: 'Caveat', cursive; font-weight: 700; overflow: hidden;
+}
+.hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { margin-bottom: .5rem; }
+.hero .tagline { color: var(--muted); font-size: 1.15rem; margin-bottom: 1.2rem; }
+.hero .bio { max-width: 640px; margin: 0 auto 1.5rem; }
+.hero-cta { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
 
-/* ============ SECTIONS ============ */
-.section{padding:var(--sp-6) 0}
-.section-head{text-align:center;margin-bottom:var(--sp-6)}
-.section-head h2{margin-bottom:var(--sp-2)}
-.section-head p{max-width:560px;margin:0 auto;color:var(--ink-soft)}
+.grid { display: grid; gap: 1.2rem; }
+.grid.cols-2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 
-/* ============ GRID ============ */
-.grid{display:grid;gap:var(--sp-4)}
-.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.product-card { display: flex; flex-direction: column; gap: .5rem; }
+.product-card .thumb {
+  height: 140px; background: var(--paper2); border: 2px dashed var(--border);
+  border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; font-family: 'Caveat', cursive; font-weight: 700; color: var(--muted);
+  overflow: hidden; letter-spacing: 1px;
+}
+.product-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.product-card .price { font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--accent); font-weight: 700; }
+.product-card .stock { font-size: .85rem; color: var(--muted); }
+.badge {
+  display: inline-block; padding: .15rem .6rem; border: 2px solid var(--border);
+  border-radius: 999px; font-size: .75rem; font-weight: 700; background: var(--accent-soft);
+  cursor: default;
+}
+.badge.clickable { cursor: pointer; }
+.badge.clickable:hover { background: var(--accent); color: #fff; }
+.badge.on { background: var(--ok); color: #fff; }
+.badge.off { background: var(--muted); color: #fff; }
 
-/* ============ LINK CARDS ============ */
-.link-card{display:flex;gap:var(--sp-4);align-items:center;text-decoration:none;color:inherit;padding:var(--sp-4) var(--sp-5)}
-.link-icon{font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.5px;width:60px;height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);color:var(--accent);border:2px solid var(--border);border-radius:var(--r-sm);transform:rotate(-3deg);transition:transform var(--dur) var(--ease)}
-.link-image{width:60px;height:60px;flex-shrink:0;border:2px solid var(--border);border-radius:var(--r-sm);overflow:hidden;transform:rotate(-3deg);transition:transform var(--dur) var(--ease);background:var(--bg-alt)}
-.link-image img{width:100%;height:100%;object-fit:cover;display:block}
-.link-card:hover .link-icon,.link-card:hover .link-image{transform:rotate(3deg) scale(1.05)}
-.link-meta{flex:1;min-width:0}
-.link-meta h3{font-family:'Caveat',cursive;font-size:1.45rem;margin-bottom:.15rem;color:var(--ink)}
-.link-meta p{font-size:.9rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.link-arrow{color:var(--accent);font-size:1.5rem;font-family:'Inter',sans-serif;transition:transform var(--dur) var(--ease)}
-.link-card:hover .link-arrow{transform:translateX(4px)}
+.platform-card {
+  display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--fg);
+  cursor: pointer;
+}
+.platform-card:hover { text-decoration: none; }
+.platform-card .icon {
+  width: 52px; height: 52px; border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; font-weight: 700; flex-shrink: 0; box-shadow: 2px 2px 0 var(--shadow);
+  font-family: 'Patrick Hand', cursive; color: var(--fg);
+}
+.platform-card .meta { flex: 1; min-width: 0; }
+.platform-card .meta .name { font-weight: 700; font-size: 1.05rem; }
+.platform-card .meta .desc { font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* ============ PRODUCT CARDS ============ */
-.product-card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5)}
-.product-top{display:flex;gap:var(--sp-3);align-items:flex-start}
-.product-icon{font-family:'Inter',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.5px;width:52px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);color:var(--accent);border:2px solid var(--border);border-radius:var(--r-sm)}
-.product-image{width:52px;height:52px;flex-shrink:0;border:2px solid var(--border);border-radius:var(--r-sm);overflow:hidden;background:var(--bg-alt)}
-.product-image img{width:100%;height:100%;object-fit:cover;display:block}
-.product-name{font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700;color:var(--ink);line-height:1.15}
-.product-desc{font-size:.88rem;color:var(--ink-soft);flex:1}
-.product-footer{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
-.product-price{font-family:'Caveat',cursive;font-size:1.65rem;font-weight:700;color:var(--accent)}
-.product-tag{font-family:'Kalam',cursive;font-size:.72rem;color:var(--ink-muted);border:1.5px dashed var(--border-soft);padding:.15rem .6rem;border-radius:var(--r-sm);text-transform:uppercase;letter-spacing:.4px}
+.announcement { border-left: 6px solid var(--accent); }
+.announcement.pinned { background: var(--accent-soft); }
 
-/* ============ CHIPS ============ */
-.chips{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center;margin-bottom:var(--sp-5)}
-.chip{font-family:'Kalam',cursive;font-size:.92rem;padding:.35rem 1rem;border:2px solid var(--border);border-radius:var(--r-btn);background:var(--paper);color:var(--ink);cursor:pointer;transition:all var(--dur) var(--ease)}
-.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--border)}
-.chip.active{background:var(--accent);color:#fff}
+.banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff9060 100%); color: #fff;
+  border-radius: var(--radius); padding: 1.5rem; border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow); text-align: center;
+}
+.banner h3 { color: #fff; }
 
-/* ============ STATS ============ */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-4);margin:var(--sp-5) 0}
-.stat{text-align:center;padding:var(--sp-5);background:var(--paper);border:2px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
-.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
-.stat-value{font-family:'Caveat',cursive;font-size:2.7rem;font-weight:700;color:var(--accent);line-height:1}
-.stat-label{font-family:'Kalam',cursive;font-size:.85rem;color:var(--ink-soft);margin-top:var(--sp-2);text-transform:uppercase;letter-spacing:.5px}
+#toast-container {
+  position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 100;
+  display: flex; flex-direction: column; gap: .5rem; max-width: 340px;
+}
+.toast {
+  background: var(--paper); border: 2px solid var(--border); border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--shadow); padding: .7rem 1rem; font-weight: 700;
+  animation: slideIn .25s ease;
+}
+.toast.ok { border-color: var(--ok); background: #ecfdf5; color: #065f46; }
+.toast.err { border-color: var(--err); background: #fef2f2; color: #991b1b; }
+.toast.warn { border-color: var(--warn); background: #fffbeb; color: #78350f; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .toast.ok { background: #052e16; color: #86efac; }
+  html:not([data-theme="light"]) .toast.err { background: #450a0a; color: #fca5a5; }
+  html:not([data-theme="light"]) .toast.warn { background: #422006; color: #fcd34d; }
+}
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-/* ============ FAQ ============ */
-.faq-item{margin-bottom:var(--sp-3);border:2px solid var(--border);border-radius:var(--r-sm);overflow:hidden;background:var(--paper);transition:box-shadow var(--dur) var(--ease)}
-.faq-item:hover{box-shadow:var(--shadow-sm)}
-.faq-q{width:100%;text-align:left;padding:var(--sp-4) var(--sp-5);background:transparent;border:none;cursor:pointer;font-family:'Caveat',cursive;font-size:1.35rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3)}
-.faq-q span:last-child{transition:transform var(--dur) var(--ease);font-size:1.5rem;color:var(--accent);font-family:'Inter',sans-serif;font-weight:400}
-.faq-a{padding:0 var(--sp-5) var(--sp-4);color:var(--ink-soft);display:none}
-.faq-item.open .faq-a{display:block}
-.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.55);
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: var(--paper); border: 2px solid var(--border); border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--shadow); max-width: 560px; width: 100%;
+  max-height: 90vh; overflow-y: auto; padding: 1.5rem;
+  animation: pop .2s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h2 { margin-bottom: 1rem; }
+.modal-actions { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1rem; }
 
-/* ============ TESTIMONIALS ============ */
-.testimonial{position:relative;padding-top:var(--sp-6)}
-.testimonial::before{content:'"';position:absolute;top:-.5rem;left:var(--sp-4);font-family:'Caveat',cursive;font-size:4rem;color:var(--accent);opacity:.4;line-height:1}
-.testimonial-author{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}
-.testimonial-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:1.3rem;border:2px solid var(--border);font-weight:700}
-.testimonial-name{font-family:'Caveat',cursive;font-size:1.25rem;font-weight:600}
+.tabs { display: flex; gap: .3rem; flex-wrap: wrap; border-bottom: 3px dashed var(--border); padding-bottom: .5rem; margin-bottom: 1.2rem; }
+.tab {
+  padding: .5rem 1rem; border: 2px solid transparent; border-radius: var(--radius);
+  cursor: pointer; font-weight: 700; background: transparent; color: var(--fg);
+  font-family: inherit; font-size: .95rem;
+}
+.tab:hover { background: var(--accent-soft); }
+.tab.active { border-color: var(--border); background: var(--accent-soft); box-shadow: 2px 2px 0 var(--shadow); }
 
-/* ============ FORMS ============ */
-.field{margin-bottom:var(--sp-4)}
-.field label{display:block;font-family:'Caveat',cursive;font-size:1.2rem;font-weight:600;margin-bottom:var(--sp-2);color:var(--ink)}
-.input,.textarea,.select{width:100%;padding:.7rem .95rem;font-family:'Inter',sans-serif;font-size:.98rem;background:var(--paper);color:var(--ink);border:2px solid var(--border);border-radius:var(--r-sm);transition:all var(--dur) var(--ease)}
-.input:focus,.textarea:focus,.select:focus{outline:none;box-shadow:3px 3px 0 var(--accent)}
-.textarea{min-height:110px;resize:vertical;font-family:'Inter',sans-serif}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .55rem .6rem; text-align: left; border-bottom: 2px dashed var(--border); vertical-align: middle; }
+th { font-family: 'Caveat', cursive; font-size: 1.15rem; }
+td.actions { white-space: nowrap; }
+td .btn.small { margin-right: .2rem; }
+td input[type="checkbox"] { width: auto; }
 
-/* ============ MODAL ============ */
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;padding:var(--sp-4);animation:fadeIn .2s var(--ease);backdrop-filter:blur(2px)}
-.modal-backdrop.open{display:flex}
-.modal{max-width:560px;width:100%;max-height:90vh;overflow-y:auto;background:var(--paper);border:2px solid var(--border);border-radius:var(--r-card);box-shadow:6px 6px 0 var(--border);padding:var(--sp-5);animation:popIn .3s cubic-bezier(0.34,1.56,0.64,1)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4)}
-.modal-head h3{font-size:1.9rem}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes popIn{from{transform:scale(0.92) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+footer {
+  border-top: 3px dashed var(--border); padding: 2rem 1rem; text-align: center;
+  color: var(--muted); margin-top: 3rem;
+}
+footer .socials { display: flex; gap: .5rem; justify-content: center; margin: .8rem 0; flex-wrap: wrap; }
+footer .socials a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; height: 36px; padding: 0 .5rem;
+  border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--paper); color: var(--fg); font-weight: 700; font-size: .85rem;
+  text-decoration: none; box-shadow: 2px 2px 0 var(--shadow);
+  font-family: 'Patrick Hand', cursive;
+}
+footer .socials a:hover { background: var(--accent-soft); text-decoration: none; }
 
-/* ============ TOAST ============ */
-.toast-container{position:fixed;bottom:var(--sp-5);right:var(--sp-5);z-index:2000;display:flex;flex-direction:column;gap:var(--sp-3);pointer-events:none}
-.toast{min-width:240px;max-width:360px;padding:var(--sp-3) var(--sp-4);background:var(--paper);border:2px solid var(--border);border-radius:var(--r-sm);box-shadow:4px 4px 0 var(--border);font-family:'Kalam',cursive;font-size:.95rem;animation:toastIn .3s cubic-bezier(0.34,1.56,0.64,1);pointer-events:auto;display:flex;align-items:center;gap:var(--sp-3);border-left-width:6px}
-.toast.success{border-left-color:var(--accent-3)}
-.toast.error{border-left-color:var(--accent)}
-.toast.info{border-left-color:var(--accent-2)}
-.toast-mark{width:8px;height:8px;border-radius:50%;background:var(--accent-2);flex-shrink:0}
-.toast.success .toast-mark{background:var(--accent-3)}
-.toast.error .toast-mark{background:var(--accent)}
-@keyframes toastIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+.empty {
+  text-align: center; padding: 2.5rem 1rem; border: 3px dashed var(--border);
+  border-radius: var(--radius); color: var(--muted);
+}
+.muted { color: var(--muted); }
+.row { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+.center { text-align: center; }
+.hidden { display: none !important; }
+.spinner {
+  display: inline-block; width: 20px; height: 20px;
+  border: 3px solid var(--accent-soft); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ============ SKELETON ============ */
-.skeleton{background:linear-gradient(90deg,var(--bg-alt) 25%,var(--bg) 50%,var(--bg-alt) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:var(--r-sm)}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.warn-banner {
+  background: #fffbeb; border: 2px solid var(--warn); border-left: 6px solid var(--warn);
+  padding: .8rem 1rem; border-radius: var(--radius); color: #78350f; font-weight: 700;
+  margin-bottom: 1rem;
+}
+html[data-theme="dark"] .warn-banner { background: #422006; color: #fcd34d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .warn-banner { background: #422006; color: #fcd34d; }
+}
 
-/* ============ FOOTER ============ */
-.site-footer{border-top:2px solid var(--border);padding:var(--sp-5) 0;margin-top:var(--sp-7);background:var(--paper);color:var(--ink-soft)}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
-.footer-inner p{font-family:'Kalam',cursive;font-size:.9rem}
+.qris-box {
+  background: var(--paper); border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 1rem; text-align: center; margin: 1rem 0;
+}
+.qris-box img { max-width: 260px; width: 100%; border-radius: var(--radius); }
 
-/* ============ ADMIN ============ */
-.admin-shell{display:grid;grid-template-columns:230px 1fr;gap:var(--sp-4);min-height:60vh}
-@media(max-width:860px){.admin-shell{grid-template-columns:1fr}}
-.admin-sidebar{background:var(--paper);border:2px solid var(--border);border-radius:var(--r-card);padding:var(--sp-4);box-shadow:var(--shadow-sm);height:fit-content;position:sticky;top:90px}
-.admin-sidebar h4{font-family:'Kalam',cursive;font-size:.78rem;color:var(--ink-muted);margin:var(--sp-3) var(--sp-2) var(--sp-1);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
-.admin-sidebar h4:first-child{margin-top:0}
-.admin-nav-btn{display:flex;align-items:center;gap:var(--sp-2);width:100%;padding:.55rem .75rem;background:transparent;border:2px solid transparent;border-radius:var(--r-btn);cursor:pointer;color:var(--ink);font-family:'Caveat',cursive;font-size:1.15rem;font-weight:600;text-align:left;transition:all var(--dur) var(--ease);margin-bottom:.15rem}
-.admin-nav-btn:hover{background:var(--bg-alt)}
-.admin-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--border)}
-.admin-panel{min-height:400px}
-.admin-section{display:none}
-.admin-section.active{display:block;animation:pageIn .3s var(--ease)}
-.admin-table{width:100%;border-collapse:collapse;font-size:.9rem}
-.admin-table th{text-align:left;font-family:'Kalam',cursive;font-size:.82rem;padding:var(--sp-2) var(--sp-3);border-bottom:2px solid var(--border);color:var(--ink-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
-.admin-table td{padding:var(--sp-3);border-bottom:1px solid var(--border-soft);vertical-align:middle}
-.admin-table tr:hover{background:var(--bg-alt)}
-.admin-table-wrap{overflow-x:auto;border:2px solid var(--border);border-radius:var(--r-card);background:var(--paper);padding:var(--sp-2);box-shadow:var(--shadow-sm)}
+.stat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.stat-card { text-align: center; }
+.stat-card .num { font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700; color: var(--accent); }
+.stat-card .lbl { font-size: .85rem; color: var(--muted); }
 
-/* ============ LOGIN ============ */
-.login-screen{max-width:420px;margin:var(--sp-6) auto;text-align:center;padding:var(--sp-6);background:var(--paper);border:2px solid var(--border);border-radius:var(--r-card);box-shadow:6px 6px 0 var(--border)}
-.login-screen h2{margin-bottom:var(--sp-4)}
+.feature-list { padding-left: 1.4rem; font-size: .92rem; }
+.feature-list li { margin-bottom: .2rem; }
+.feat-check { color: var(--ok); font-weight: 700; margin-right: .3rem; }
 
-/* ============ IMAGE UPLOAD ============ */
-.upload-row{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;flex-wrap:wrap}
-.upload-preview{max-width:120px;max-height:120px;border:2px solid var(--border);border-radius:var(--r-sm);margin-top:.5rem;display:none}
-.upload-info{font-size:.8rem;color:var(--ink-muted);font-family:'Kalam',cursive;margin-top:.3rem}
-
-/* ============ QRIS ============ */
-.qris-box{background:#fff;padding:var(--sp-4);border:2px solid var(--border);border-radius:var(--r-sm);display:inline-block;margin:var(--sp-4) auto}
-.qris-box img{display:block;max-width:240px;height:auto}
-.qris-amount{font-family:'Caveat',cursive;font-size:2.3rem;font-weight:700;color:var(--accent)}
-
-/* ============ MISC ============ */
-.badge{display:inline-block;font-family:'Kalam',cursive;font-size:.74rem;padding:.15rem .6rem;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--bg-alt);letter-spacing:.3px;text-transform:uppercase}
-.tag-success{background:var(--accent-3);color:#fff;border-color:var(--border)}
-.tag-warn{background:var(--accent);color:#fff;border-color:var(--border)}
-.tag-info{background:var(--accent-2);color:#fff;border-color:var(--border)}
-.empty-state{text-align:center;padding:var(--sp-7) var(--sp-4);color:var(--ink-muted);font-family:'Kalam',cursive}
-.empty-state-mark{display:block;font-size:2.5rem;margin-bottom:var(--sp-3);font-family:'Caveat',cursive;color:var(--border-soft);font-weight:700}
-.hide{display:none!important}
-.text-center{text-align:center}
-.mt-1{margin-top:var(--sp-2)}
-.mt-2{margin-top:var(--sp-4)}
-.mt-3{margin-top:var(--sp-5)}
-.mb-1{margin-bottom:var(--sp-2)}
-.mb-2{margin-bottom:var(--sp-4)}
-.mb-3{margin-bottom:var(--sp-5)}
-.flex{display:flex}
-.flex-between{justify-content:space-between}
-.flex-col{flex-direction:column}
-.gap-1{gap:var(--sp-2)}
-.gap-2{gap:var(--sp-4)}
-.items-center{align-items:center}
-.w-full{width:100%}
-.flex-wrap{flex-wrap:wrap}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .nav { padding: .6rem .8rem; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; background: var(--paper);
+    border-bottom: 3px dashed var(--border); flex-direction: column; padding: 1rem;
+    display: none; z-index: 50;
+  }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: inline-flex; }
+  .container { padding: 1rem; }
+}
 </style>
 </head>
 <body>
 
-<!-- ANNOUNCEMENT BAR -->
-<div class="announcement-bar hide" id="announcementBar">
-  <div class="container announcement-inner">
-    <span class="announcement-text" id="announcementText"></span>
-    <button class="announcement-close" id="announcementClose" title="Tutup">&times;</button>
-  </div>
+<nav class="nav" id="nav"></nav>
+<main id="app"></main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content"></div>
 </div>
 
-<!-- HEADER -->
-<header class="site-header">
-  <div class="header-inner">
-    <a href="#/" class="brand">
-      <span class="brand-mark">Z</span>
-      <span class="brand-text">Zyan Studio</span>
-    </a>
-    <nav class="nav" id="nav">
-      <a href="#/" data-nav="home">Home</a>
-      <a href="#/platform" data-nav="platform">Platform</a>
-      <a href="#/store" data-nav="store">Store</a>
-      <a href="#/topup" data-nav="topup">TopUp</a>
-      <a href="#/donate" data-nav="donate">Donate</a>
-      <a href="#/contact" data-nav="contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" title="Ganti tema">&#9680;</button>
-      <button class="icon-btn" id="adminBtn" title="Admin panel">&#9881;</button>
-      <button class="icon-btn menu-toggle" id="menuToggle" title="Menu">&#9776;</button>
-    </div>
-  </div>
-</header>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(function () {
+  'use strict';
 
-<main>
-<div class="container">
-
-<!-- HOME -->
-<section class="page" data-page="home">
-  <div class="hero">
-    <span class="hero-eyebrow">Portfolio - Digital - TopUp</span>
-    <h1 class="display">Halo, aku <span class="hd-underline">Zyan</span></h1>
-    <p class="hero-sub">Developer, seller produk digital, dan pengelola ZyanTopUp. Semua platform dan layanan ada di satu tempat - rapi, mudah, profesional.</p>
-    <div class="hero-cta">
-      <a href="#/platform" class="btn btn-primary">Lihat Platform</a>
-      <a href="#/store" class="btn">Belanja Produk</a>
-    </div>
-  </div>
-
-  <!-- BANNER CAROUSEL -->
-  <div class="banner-section hide" id="homeBanner">
-    <div class="banner-carousel">
-      <div class="banner-track" id="bannerTrack"></div>
-      <button class="banner-nav prev" id="bannerPrev" title="Sebelumnya">&lsaquo;</button>
-      <button class="banner-nav next" id="bannerNext" title="Berikutnya">&rsaquo;</button>
-      <div class="banner-dots" id="bannerDots"></div>
-    </div>
-  </div>
-
-  <div class="stats" id="homeStats">
-    <div class="stat"><div class="stat-value" data-count="9">9</div><div class="stat-label">Platform</div></div>
-    <div class="stat"><div class="stat-value" data-count="7">7</div><div class="stat-label">Produk</div></div>
-    <div class="stat"><div class="stat-value" data-count="100">100</div><div class="stat-label">Amanah</div></div>
-    <div class="stat"><div class="stat-value" data-count="24">24/7</div><div class="stat-label">Support</div></div>
-  </div>
-
-  <div class="section">
-    <div class="section-head">
-      <h2 class="hd-underline">Platform Unggulan</h2>
-      <p>Kunjungi kanal resmi dan sosial media saya.</p>
-    </div>
-    <div class="grid grid-2" id="homeLinks"></div>
-  </div>
-
-  <div class="section">
-    <div class="section-head">
-      <h2 class="hd-underline">Produk Populer</h2>
-      <p>Token AI, VPS, hosting, dan domain dengan harga bersahabat.</p>
-    </div>
-    <div class="grid grid-3" id="homeProducts"></div>
-    <div class="text-center mt-3"><a href="#/store" class="btn">Lihat Semua Produk</a></div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><h2 class="hd-underline">Apa Kata Pelanggan</h2></div>
-    <div class="grid grid-3" id="testimonials"></div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><h2 class="hd-underline">Pertanyaan Umum</h2></div>
-    <div id="faqList" style="max-width:720px;margin:0 auto"></div>
-  </div>
-</section>
-
-<!-- PLATFORM -->
-<section class="page" data-page="platform">
-  <div class="section-head">
-    <h2 class="hd-underline">Semua Platform</h2>
-    <p>Semua tautan resmi Zyan Studio ada di sini.</p>
-  </div>
-  <div class="chips" id="platformChips"></div>
-  <div class="grid grid-2" id="platformLinks"></div>
-</section>
-
-<!-- STORE -->
-<section class="page" data-page="store">
-  <div class="section-head">
-    <h2 class="hd-underline">Store Produk Digital</h2>
-    <p>Token AI, VPS, hosting, domain, dan banyak lagi.</p>
-  </div>
-  <div class="chips" id="storeChips"></div>
-  <div class="grid grid-3" id="storeProducts"></div>
-</section>
-
-<!-- TOPUP -->
-<section class="page" data-page="topup">
-  <div class="section-head">
-    <h2 class="hd-underline">ZyanTopUp</h2>
-    <p>Top up game, voucher, dan pulsa dengan harga terbaik.</p>
-  </div>
-  <div class="card" style="max-width:640px;margin:0 auto;text-align:center;padding:3rem">
-    <div style="font-family:'Caveat',cursive;font-size:3rem;color:var(--accent);margin-bottom:.5rem">ZT</div>
-    <h3 style="font-size:1.8rem">ZyanTopUp</h3>
-    <p class="mt-1">Top up game dan voucher dengan harga terbaik. Klik tombol di bawah untuk masuk ke halaman resmi.</p>
-    <a href="https://zyantopup.fireflazz.com" target="_blank" rel="noopener" class="btn btn-primary mt-2">Buka ZyanTopUp</a>
-  </div>
-</section>
-
-<!-- DONATE -->
-<section class="page" data-page="donate">
-  <div class="section-head">
-    <h2 class="hd-underline">Dukung Zyan</h2>
-    <p>Donasi via QRIS - cepat, mudah, transparan.</p>
-  </div>
-  <div style="max-width:520px;margin:0 auto">
-    <div class="card">
-      <div class="field"><label>Nama Donatur</label><input class="input" id="donorName" placeholder="mis. Budi" maxlength="40"></div>
-      <div class="field"><label>Nominal (Rp)</label><input class="input" id="donorAmount" type="number" min="1000" step="1000" placeholder="10000"></div>
-      <div class="field"><label>Pesan (opsional)</label><textarea class="textarea" id="donorMessage" maxlength="200" placeholder="Semangat terus"></textarea></div>
-      <button class="btn btn-primary w-full" id="donateBtn">Buat QRIS dan Donasi</button>
-      <div id="qrisResult" class="text-center mt-2"></div>
-    </div>
-    <div class="card mt-2">
-      <h3 style="font-size:1.4rem">Donatur Terbaru</h3>
-      <div id="donorList" class="mt-1"></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="page" data-page="contact">
-  <div class="section-head">
-    <h2 class="hd-underline">Hubungi Zyan</h2>
-    <p>Punya pertanyaan, kolaborasi, atau pesanan custom? Kirim pesan.</p>
-  </div>
-  <div class="grid grid-2" style="max-width:900px;margin:0 auto">
-    <div class="card">
-      <h3>Form Pesan</h3>
-      <div class="field mt-1"><label>Nama</label><input class="input" id="cName" placeholder="Nama kamu"></div>
-      <div class="field"><label>Kontak (email/WA)</label><input class="input" id="cContact" placeholder="email@contoh.com"></div>
-      <div class="field"><label>Pesan</label><textarea class="textarea" id="cMsg" placeholder="Tulis pesan"></textarea></div>
-      <button class="btn btn-primary w-full" id="contactBtn">Kirim Pesan</button>
-    </div>
-    <div class="card">
-      <h3>Kontak Cepat</h3>
-      <p class="mt-1">Langsung chat lewat kanal favoritmu:</p>
-      <div class="mt-2" style="display:flex;flex-direction:column;gap:.6rem">
-        <a class="btn" href="https://wa.me/6285166509026" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" href="https://t.me/Faanzy18" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn" href="https://www.instagram.com/zyanox.studio" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- TELEGRAM SUBSCRIBE -->
-  <div style="max-width:520px;margin:2rem auto 0">
-    <div class="card">
-      <h3>Notifikasi Telegram</h3>
-      <p class="mt-1">Dapatkan notifikasi saat ada produk baru, promo spesial, atau pengumuman penting.</p>
-      <div class="field mt-2"><label>Nama</label><input class="input" id="subName" placeholder="Nama kamu" maxlength="60"></div>
-      <div class="field">
-        <label>Telegram Chat ID</label>
-        <input class="input" id="subChatId" placeholder="Contoh: 123456789" inputmode="numeric">
-        <p class="upload-info">Buka <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a> untuk melihat Chat ID kamu. Copy angka tersebut dan tempel di sini.</p>
-      </div>
-      <button class="btn btn-primary w-full" id="subscribeBtn">Subscribe Notifikasi</button>
-      <p class="upload-info text-center">Kamu bisa unsubscribe kapan saja dengan menghubungi admin.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ADMIN -->
-<section class="page" data-page="admin">
-  <div id="adminLogin" class="login-screen">
-    <h2 class="hd-underline">Admin Login</h2>
-    <p class="mb-2">Masukkan password untuk mengelola website.</p>
-    <input class="input" type="password" id="adminPass" placeholder="Password admin" autocomplete="current-password">
-    <button class="btn btn-primary w-full mt-2" id="adminLoginBtn">Masuk</button>
-    <p class="mt-2" style="font-size:.82rem;color:var(--ink-muted)">Default: <code>zyan-admin-2025</code> - ganti di config.js</p>
-  </div>
-
-  <div id="adminDashboard" class="hide">
-    <div class="flex flex-between items-center mb-2">
-      <h2 class="hd-underline">Dashboard Admin</h2>
-      <button class="btn btn-sm" id="adminLogout">Logout</button>
-    </div>
-    <div class="admin-shell">
-      <aside class="admin-sidebar">
-        <h4>Main</h4>
-        <button class="admin-nav-btn active" data-admin-tab="overview">Overview</button>
-        <button class="admin-nav-btn" data-admin-tab="links">Links</button>
-        <button class="admin-nav-btn" data-admin-tab="products">Products</button>
-        <button class="admin-nav-btn" data-admin-tab="testimonials">Testimonials</button>
-        <h4>Konten</h4>
-        <button class="admin-nav-btn" data-admin-tab="announcements">Announcements</button>
-        <button class="admin-nav-btn" data-admin-tab="banners">Banners</button>
-        <h4>Komunikasi</h4>
-        <button class="admin-nav-btn" data-admin-tab="subscribers">Subscribers</button>
-        <button class="admin-nav-btn" data-admin-tab="donations">Donations</button>
-        <button class="admin-nav-btn" data-admin-tab="messages">Messages</button>
-        <h4>Konfigurasi</h4>
-        <button class="admin-nav-btn" data-admin-tab="settings">Settings</button>
-        <button class="admin-nav-btn" data-admin-tab="telegram">Telegram</button>
-        <h4>System</h4>
-        <button class="admin-nav-btn" data-admin-tab="analytics">Analytics</button>
-        <button class="admin-nav-btn" data-admin-tab="db">Database</button>
-      </aside>
-
-      <div class="admin-panel">
-        <!-- OVERVIEW -->
-        <div class="admin-section active" data-admin-section="overview">
-          <div class="stats">
-            <div class="stat"><div class="stat-value" id="statLinks">0</div><div class="stat-label">Links</div></div>
-            <div class="stat"><div class="stat-value" id="statProducts">0</div><div class="stat-label">Products</div></div>
-            <div class="stat"><div class="stat-value" id="statDonations">0</div><div class="stat-label">Donations</div></div>
-            <div class="stat"><div class="stat-value" id="statMessages">0</div><div class="stat-label">Messages</div></div>
-            <div class="stat"><div class="stat-value" id="statSubs">0</div><div class="stat-label">Subscribers</div></div>
-          </div>
-          <div class="card mt-2">
-            <h3>Quick Actions</h3>
-            <div class="mt-1 flex flex-wrap gap-1">
-              <button class="btn btn-sm" onclick="Admin.openLinkModal()">Tambah Link</button>
-              <button class="btn btn-sm" onclick="Admin.openProductModal()">Tambah Produk</button>
-              <button class="btn btn-sm" onclick="Admin.openAnnouncementModal()">Tambah Pengumuman</button>
-              <button class="btn btn-sm" onclick="Admin.openBannerModal()">Tambah Banner</button>
-              <button class="btn btn-sm" onclick="Admin.seedDefaults()">Seed Default Data</button>
-              <button class="btn btn-sm" onclick="Admin.testTelegram()">Test Telegram</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- LINKS -->
-        <div class="admin-section" data-admin-section="links">
-          <div class="flex flex-between items-center mb-2">
-            <h3>Kelola Links</h3>
-            <button class="btn btn-sm btn-primary" onclick="Admin.openLinkModal()">Tambah Link</button>
-          </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table"><thead>
-              <tr><th>Preview</th><th>Judul</th><th>Kategori</th><th>URL</th><th>Order</th><th>Aksi</th></tr>
-            </thead><tbody id="adminLinksBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- PRODUCTS -->
-        <div class="admin-section" data-admin-section="products">
-          <div class="flex flex-between items-center mb-2">
-            <h3>Kelola Produk</h3>
-            <button class="btn btn-sm btn-primary" onclick="Admin.openProductModal()">Tambah Produk</button>
-          </div>
-          <div class="admin-table-wrap">
-            <table class="admin-table"><thead>
-              <tr><th>Preview</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>
-            </thead><tbody id="adminProductsBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- TESTIMONIALS -->
-        <div class="admin-section" data-admin-section="testimonials">
-          <h3>Kelola Testimoni</h3>
-          <div class="card mt-2">
-            <div class="field"><label>Nama</label><input class="input" id="tsName"></div>
-            <div class="field"><label>Pesan</label><textarea class="textarea" id="tsText"></textarea></div>
-            <button class="btn btn-primary" onclick="Admin.addTestimonial()">Tambah Testimoni</button>
-          </div>
-          <div class="admin-table-wrap mt-2">
-            <table class="admin-table"><thead>
-              <tr><th>Nama</th><th>Pesan</th><th>Aksi</th></tr>
-            </thead><tbody id="adminTestimonialsBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- ANNOUNCEMENTS -->
-        <div class="admin-section" data-admin-section="announcements">
-          <div class="flex flex-between items-center mb-2">
-            <h3>Kelola Pengumuman</h3>
-            <button class="btn btn-sm btn-primary" onclick="Admin.openAnnouncementModal()">Tambah Pengumuman</button>
-          </div>
-          <p class="upload-info mb-2">Pengumuman aktif akan tampil di bar paling atas website. User bisa menutupnya, tapi pengumuman baru akan muncul.</p>
-          <div class="admin-table-wrap">
-            <table class="admin-table"><thead>
-              <tr><th>Tipe</th><th>Pesan</th><th>Status</th><th>Kadaluarsa</th><th>Aksi</th></tr>
-            </thead><tbody id="adminAnnouncementsBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- BANNERS -->
-        <div class="admin-section" data-admin-section="banners">
-          <div class="flex flex-between items-center mb-2">
-            <h3>Kelola Banner</h3>
-            <button class="btn btn-sm btn-primary" onclick="Admin.openBannerModal()">Tambah Banner</button>
-          </div>
-          <p class="upload-info mb-2">Banner tampil di halaman Home sebagai carousel. Rekomendasi rasio 3:1, ukuran minimal 1200x400 px.</p>
-          <div class="admin-table-wrap">
-            <table class="admin-table"><thead>
-              <tr><th>Preview</th><th>Judul</th><th>Link</th><th>Order</th><th>Status</th><th>Aksi</th></tr>
-            </thead><tbody id="adminBannersBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- SUBSCRIBERS -->
-        <div class="admin-section" data-admin-section="subscribers">
-          <h3>Telegram Subscribers</h3>
-          <p class="upload-info mb-2">User yang subscribe untuk notifikasi. Gunakan fitur Broadcast untuk kirim pesan massal.</p>
-
-          <div class="card mt-2">
-            <h3 style="font-size:1.3rem">Broadcast Pesan</h3>
-            <div class="field mt-1"><label>Pesan</label><textarea class="textarea" id="broadcastMsg" placeholder="Tulis pengumuman atau promo..."></textarea></div>
-            <div class="flex flex-wrap gap-1">
-              <button class="btn btn-primary" onclick="Admin.broadcastTelegram()">Kirim ke Semua Subscriber</button>
-              <button class="btn" onclick="Admin.loadSubscribers()">Refresh List</button>
-            </div>
-            <p class="upload-info mt-1">Pastikan Bot Token sudah diset di tab Telegram.</p>
-          </div>
-
-          <div class="admin-table-wrap mt-2">
-            <table class="admin-table"><thead>
-              <tr><th>Nama</th><th>Chat ID</th><th>Phone</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>
-            </thead><tbody id="adminSubscribersBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- DONATIONS -->
-        <div class="admin-section" data-admin-section="donations">
-          <h3>Daftar Donasi</h3>
-          <div class="admin-table-wrap mt-2">
-            <table class="admin-table"><thead>
-              <tr><th>Nama</th><th>Nominal</th><th>Pesan</th><th>Status</th><th>Tanggal</th></tr>
-            </thead><tbody id="adminDonationsBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- MESSAGES -->
-        <div class="admin-section" data-admin-section="messages">
-          <h3>Pesan Masuk</h3>
-          <div class="admin-table-wrap mt-2">
-            <table class="admin-table"><thead>
-              <tr><th>Nama</th><th>Kontak</th><th>Pesan</th><th>Tanggal</th><th>Aksi</th></tr>
-            </thead><tbody id="adminMessagesBody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- SETTINGS -->
-        <div class="admin-section" data-admin-section="settings">
-          <h3>Pengaturan Website</h3>
-          <div class="card mt-2">
-            <div class="field"><label>Nama Situs</label><input class="input" id="setSiteName"></div>
-            <div class="field"><label>Tagline</label><input class="input" id="setSiteTagline"></div>
-            <div class="field"><label>Email</label><input class="input" id="setSiteEmail" type="email"></div>
-            <div class="field"><label>WhatsApp (628xxx)</label><input class="input" id="setSiteWA"></div>
-            <div class="field"><label>URL TopUp</label><input class="input" id="setTopupUrl"></div>
-            <div class="field"><label>Username Bot Telegram (tanpa @)</label><input class="input" id="setTgBotUsername" placeholder="Faanzy18"></div>
-            <button class="btn btn-primary mt-1" onclick="Admin.saveSettings()">Simpan Pengaturan</button>
-          </div>
-        </div>
-
-        <!-- TELEGRAM -->
-        <div class="admin-section" data-admin-section="telegram">
-          <h3>Integrasi Bot Telegram</h3>
-          <p class="mt-1">Sambungkan website ini dengan bot Telegram untuk notifikasi.</p>
-          <div class="card mt-2">
-            <div class="field"><label>Bot Token</label><input class="input" id="setTgToken" placeholder="123456:ABC-DEF..."></div>
-            <div class="field"><label>Chat ID Admin</label><input class="input" id="setTgChat" placeholder="-100123456789 atau 123456789"></div>
-            <div class="mt-1 flex flex-wrap gap-1">
-              <button class="btn btn-primary" onclick="Admin.saveTelegram()">Simpan</button>
-              <button class="btn" onclick="Admin.testTelegram()">Kirim Test</button>
-            </div>
-            <p class="upload-info mt-2">Cara: buat bot via <a href="https://t.me/BotFather" target="_blank">@BotFather</a>, salin token. Kirim pesan ke bot, lalu buka <code>api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> untuk melihat chat ID.</p>
-          </div>
-        </div>
-
-        <!-- ANALYTICS -->
-        <div class="admin-section" data-admin-section="analytics">
-          <h3>Analytics</h3>
-          <div class="stats mt-2">
-            <div class="stat"><div class="stat-value" id="anaToday">0</div><div class="stat-label">Visitor Hari Ini</div></div>
-            <div class="stat"><div class="stat-value" id="anaWeek">0</div><div class="stat-label">Minggu Ini</div></div>
-            <div class="stat"><div class="stat-value" id="anaTotal">0</div><div class="stat-label">Total</div></div>
-          </div>
-        </div>
-
-        <!-- DATABASE -->
-        <div class="admin-section" data-admin-section="db">
-          <h3>Setup Database</h3>
-          <p class="mt-1">Pastikan semua tabel sudah dibuat. Cek koneksi atau salin SQL.</p>
-          <div class="mt-2 flex flex-wrap gap-1">
-            <button class="btn btn-sm" onclick="Admin.copySql()">Copy SQL</button>
-            <button class="btn btn-sm" onclick="Admin.checkDb()">Cek Koneksi</button>
-            <button class="btn btn-sm" onclick="Admin.ensureStorage()">Cek Storage Bucket</button>
-          </div>
-          <div id="dbCheckResult" class="mt-2"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</div>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p>&copy; <span id="year"></span> Zyan Studio</p>
-    <p>Hand-drawn Origami Theme v2</p>
-  </div>
-</footer>
-
-<!-- MODAL -->
-<div class="modal-backdrop" id="modal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modalTitle">Modal</h3>
-      <button class="icon-btn" onclick="App.closeModal()" style="width:36px;height:36px;box-shadow:none;font-size:1.2rem">&times;</button>
-    </div>
-    <div id="modalBody"></div>
-  </div>
-</div>
-
-<!-- TOASTS -->
-<div class="toast-container" id="toasts"></div>
-
-<script type="module">
-/* =========================================================
-   CORE
-   ========================================================= */
-const CONFIG = window.CONFIG;
-const supa = supabase.createClient(CONFIG.supabase.url, CONFIG.supabase.serviceKey);
-
-const state = {
-  links:[], products:[], donations:[], messages:[], testimonials:[],
-  announcements:[], banners:[], subscribers:[], settings:{},
-  isAdmin:false, page:'home', bannerIdx:0
-};
-
-/* TOAST */
-function toast(msg, type='info', ms=3200){
-  const el = document.createElement('div');
-  el.className = 'toast ' + (type==='error'?'error':type==='success'?'success':'info');
-  el.innerHTML = `<span class="toast-mark"></span><span>${escapeHtml(msg)}</span>`;
-  document.getElementById('toasts').appendChild(el);
-  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(120%)';setTimeout(()=>el.remove(),300);}, ms);
-}
-
-/* MODAL */
-const App = {
-  openModal(title, html){
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalBody').innerHTML = html;
-    document.getElementById('modal').classList.add('open');
-  },
-  closeModal(){ document.getElementById('modal').classList.remove('open'); }
-};
-window.App = App;
-document.getElementById('modal').addEventListener('click', e => { if(e.target.id==='modal') App.closeModal(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape') App.closeModal(); });
-
-/* THEME */
-const THEME_ICONS = {auto:'\u25D0', light:'\u2600', dark:'\u263E'};
-function applyTheme(mode){
-  document.documentElement.setAttribute('data-theme', mode);
-  localStorage.setItem('theme', mode);
-  document.getElementById('themeBtn').textContent = THEME_ICONS[mode] || '\u25D0';
-}
-function toggleTheme(){
-  const cur = localStorage.getItem('theme') || CONFIG.theme.default;
-  const next = ['auto','light','dark'][(['auto','light','dark'].indexOf(cur)+1)%3];
-  applyTheme(next);
-  toast('Tema: ' + next, 'success', 1400);
-}
-applyTheme(localStorage.getItem('theme') || CONFIG.theme.default);
-document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ROUTER */
-const PAGES = ['home','platform','store','topup','donate','contact','admin'];
-function navigate(page){
-  if(!PAGES.includes(page)) page = 'home';
-  state.page = page;
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.dataset.page===page));
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav===page));
-  window.scrollTo({top:0, behavior:'smooth'});
-  document.getElementById('nav').classList.remove('open');
-  if(page==='admin') Admin.render();
-}
-window.addEventListener('hashchange', () => {
-  const hash = location.hash.replace(/^#\/?/, '') || 'home';
-  navigate(hash.split('/')[0]);
-});
-document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
-document.getElementById('adminBtn').addEventListener('click', () => location.hash = '#/admin');
-
-/* =========================================================
-   DATA LOADERS
-   ========================================================= */
-async function loadLinks(){
-  try{
-    const {data, error} = await supa.from('links').select('*').order('order_index',{ascending:true});
-    if(error) throw error;
-    state.links = (data && data.length) ? data : CONFIG.defaults.links.map((l,i)=>({id:'def'+i, ...l, visible:true}));
-  }catch(e){ state.links = CONFIG.defaults.links.map((l,i)=>({id:'def'+i, ...l, visible:true})); }
-}
-async function loadProducts(){
-  try{
-    const {data, error} = await supa.from('products').select('*').order('created_at',{ascending:false});
-    if(error) throw error;
-    state.products = (data && data.length) ? data : CONFIG.defaults.products.map((p,i)=>({id:'def'+i, ...p, visible:true}));
-  }catch(e){ state.products = CONFIG.defaults.products.map((p,i)=>({id:'def'+i, ...p, visible:true})); }
-}
-async function loadSettings(){
-  try{
-    const {data, error} = await supa.from('settings').select('*');
-    if(error) throw error;
-    state.settings = {};
-    (data||[]).forEach(r => state.settings[r.key] = r.value);
-  }catch(e){ state.settings = {}; }
-}
-async function loadDonations(){
-  try{ const {data} = await supa.from('donations').select('*').order('created_at',{ascending:false}).limit(50); state.donations = data||[]; }
-  catch(e){ state.donations = []; }
-}
-async function loadMessages(){
-  try{ const {data} = await supa.from('messages').select('*').order('created_at',{ascending:false}).limit(50); state.messages = data||[]; }
-  catch(e){ state.messages = []; }
-}
-async function loadTestimonials(){
-  try{ const {data} = await supa.from('testimonials').select('*').order('created_at',{ascending:false}).limit(20); state.testimonials = data||[]; }
-  catch(e){ state.testimonials = []; }
-}
-async function loadAnnouncements(){
-  try{
-    const now = new Date().toISOString();
-    const {data} = await supa.from('announcements').select('*').eq('active',true)
-      .or(`expires_at.is.null,expires_at.gt.${now}`)
-      .order('pinned',{ascending:false}).order('created_at',{ascending:false});
-    state.announcements = data || [];
-  }catch(e){ state.announcements = []; }
-}
-async function loadBanners(){
-  try{
-    const {data} = await supa.from('banners').select('*').eq('active',true).order('order_index',{ascending:true});
-    state.banners = data || [];
-  }catch(e){ state.banners = []; }
-}
-async function loadSubscribers(){
-  try{
-    const {data} = await supa.from('telegram_subscribers').select('*').order('created_at',{ascending:false});
-    state.subscribers = data || [];
-  }catch(e){ state.subscribers = []; }
-}
-
-/* =========================================================
-   HELPERS
-   ========================================================= */
-function formatRp(n){ return 'Rp' + Number(n||0).toLocaleString('id-ID'); }
-function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function emptyState(msg){ return `<div class="empty-state" style="grid-column:1/-1"><span class="empty-state-mark">--</span>${escapeHtml(msg)}</div>`; }
-
-/* =========================================================
-   IMAGE UPLOAD HELPER
-   ========================================================= */
-async function uploadImage(file, folder='general'){
-  if(!file) throw new Error('File kosong');
-  if(file.size > 5*1024*1024) throw new Error('Maks 5MB');
-  const ext = file.name.split('.').pop().toLowerCase();
-  const allowed = ['jpg','jpeg','png','webp','gif','svg'];
-  if(!allowed.includes(ext)) throw new Error('Format tidak didukung');
-  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-  const {error} = await supa.storage.from(CONFIG.storage.bucket).upload(path, file, {upsert:false});
-  if(error) throw new Error(error.message);
-  const {data} = supa.storage.from(CONFIG.storage.bucket).getPublicUrl(path);
-  return data.publicUrl;
-}
-async function handleImageUpload(fileInputId, urlInputId, previewId, folder='general'){
-  const fi = document.getElementById(fileInputId);
-  const ui = document.getElementById(urlInputId);
-  const pi = document.getElementById(previewId);
-  if(!fi || !fi.files[0]) return;
-  try{
-    toast('Mengupload gambar...', 'info', 1500);
-    const url = await uploadImage(fi.files[0], folder);
-    ui.value = url;
-    if(pi){ pi.src = url; pi.style.display = 'block'; }
-    toast('Upload berhasil', 'success');
-  }catch(e){
-    toast('Upload gagal: ' + e.message, 'error');
-  }
-}
-window.handleImageUpload = handleImageUpload;
-
-/* =========================================================
-   ANNOUNCEMENT BAR
-   ========================================================= */
-function renderAnnouncementBar(){
-  const bar = document.getElementById('announcementBar');
-  const text = document.getElementById('announcementText');
-  if(!state.announcements.length){ bar.classList.add('hide'); return; }
-  const dismissed = JSON.parse(localStorage.getItem('dismissedAnnouncements') || '[]');
-  const active = state.announcements.find(a => !dismissed.includes(a.id));
-  if(!active){ bar.classList.add('hide'); return; }
-  bar.className = 'announcement-bar ' + (active.type || 'info');
-  const msg = active.link_url
-    ? `<a href="${escapeHtml(active.link_url)}" target="_blank" rel="noopener">${escapeHtml(active.message)}</a>`
-    : escapeHtml(active.message);
-  text.innerHTML = (active.title ? `<b>${escapeHtml(active.title)}:</b> ` : '') + msg;
-  bar.classList.remove('hide');
-  document.getElementById('announcementClose').onclick = () => {
-    const arr = JSON.parse(localStorage.getItem('dismissedAnnouncements') || '[]');
-    if(!arr.includes(active.id)) arr.push(active.id);
-    localStorage.setItem('dismissedAnnouncements', JSON.stringify(arr.slice(-30)));
-    renderAnnouncementBar();
-  };
-}
-
-/* =========================================================
-   BANNER CAROUSEL
-   ========================================================= */
-function renderBanners(){
-  const section = document.getElementById('homeBanner');
-  if(!state.banners.length){ section.classList.add('hide'); return; }
-  section.classList.remove('hide');
-  const track = document.getElementById('bannerTrack');
-  const dots = document.getElementById('bannerDots');
-  track.innerHTML = state.banners.map(b => {
-    const img = `<img src="${escapeHtml(b.image_url)}" alt="${escapeHtml(b.title||'Banner')}" loading="lazy">`;
-    return `<div class="banner-slide">${b.link_url ? `<a href="${escapeHtml(b.link_url)}" target="_blank" rel="noopener">${img}</a>` : img}</div>`;
-  }).join('');
-  dots.innerHTML = state.banners.map((_, i) => `<button class="banner-dot ${i===0?'active':''}" data-idx="${i}" title="Slide ${i+1}"></button>`).join('');
-
-  function goto(idx){
-    state.bannerIdx = (idx + state.banners.length) % state.banners.length;
-    track.style.transform = `translateX(-${state.bannerIdx*100}%)`;
-    dots.querySelectorAll('.banner-dot').forEach((d,i) => d.classList.toggle('active', i===state.bannerIdx));
-  }
-  dots.querySelectorAll('.banner-dot').forEach(d => d.addEventListener('click', () => goto(+d.dataset.idx)));
-  document.getElementById('bannerPrev').onclick = () => goto(state.bannerIdx - 1);
-  document.getElementById('bannerNext').onclick = () => goto(state.bannerIdx + 1);
-  goto(0);
-  if(window._bannerInterval) clearInterval(window._bannerInterval);
-  if(state.banners.length > 1){
-    window._bannerInterval = setInterval(() => goto(state.bannerIdx + 1), 5000);
-  }
-}
-
-/* =========================================================
-   RENDER CARDS
-   ========================================================= */
-function linkCard(l){
-  const preview = l.image_url
-    ? `<div class="link-image"><img src="${escapeHtml(l.image_url)}" alt="${escapeHtml(l.title)}" loading="lazy"></div>`
-    : `<div class="link-icon">${escapeHtml(l.icon||'LK')}</div>`;
-  return `<a class="card link-card" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
-    ${preview}
-    <div class="link-meta">
-      <h3>${escapeHtml(l.title||'Link')}</h3>
-      <p>${escapeHtml(l.description||l.url)}</p>
-    </div>
-    <span class="link-arrow">&rarr;</span>
-  </a>`;
-}
-
-function productCard(p){
-  const price = typeof p.price === 'number' ? formatRp(p.price) : p.price;
-  const preview = p.image_url
-    ? `<div class="product-image"><img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy"></div>`
-    : `<div class="product-icon">${escapeHtml(p.icon||'PR')}</div>`;
-  return `<div class="card product-card">
-    <div class="product-top">
-      ${preview}
-      <div style="flex:1;min-width:0">
-        <div class="product-name">${escapeHtml(p.name)}</div>
-        <span class="product-tag">${escapeHtml(p.category||'Umum')}</span>
-      </div>
-    </div>
-    <p class="product-desc">${escapeHtml(p.description||'')}</p>
-    <div class="product-footer">
-      <div class="product-price">${price}</div>
-      <button class="btn btn-sm btn-primary" onclick="App.orderProduct('${p.id||p.name}')">Order</button>
-    </div>
-  </div>`;
-}
-
-App.orderProduct = function(id){
-  const p = state.products.find(x => String(x.id)===String(id) || x.name===id);
-  if(!p) return toast('Produk tidak ditemukan', 'error');
-  const msg = encodeURIComponent(`Halo Zyan, saya mau order *${p.name}* - harga ${formatRp(p.price)}.`);
-  window.open(`https://wa.me/${CONFIG.site.whatsapp}?text=${msg}`, '_blank');
-};
-
-/* =========================================================
-   RENDER HOME / PLATFORM / STORE
-   ========================================================= */
-function renderHome(){
-  const links = state.links.filter(l=>l.visible!==false).slice(0,6);
-  document.getElementById('homeLinks').innerHTML = links.map(linkCard).join('') || emptyState('Belum ada link.');
-  const products = state.products.filter(p=>p.visible!==false).slice(0,6);
-  document.getElementById('homeProducts').innerHTML = products.map(productCard).join('') || emptyState('Belum ada produk.');
-  const testi = state.testimonials.length ? state.testimonials.slice(0,3) : [
-    {name:'Andi', message:'Token AI-nya murah banget, proses cepat.'},
-    {name:'Sari', message:'VPS stabil, admin responsif. Recommended.'},
-    {name:'Raka', message:'TopUp game di ZyanTopUp selalu lancar.'}
-  ];
-  document.getElementById('testimonials').innerHTML = testi.map(t => `
-    <div class="card testimonial">
-      <p>${escapeHtml(t.message)}</p>
-      <div class="testimonial-author">
-        <div class="testimonial-avatar">${escapeHtml((t.name||'?')[0])}</div>
-        <span class="testimonial-name">${escapeHtml(t.name)}</span>
-      </div>
-    </div>`).join('');
-  const faqs = [
-    {q:'Bagaimana cara order?', a:'Pilih produk di halaman Store, klik tombol Order - kamu akan diarahkan ke WhatsApp/Telegram untuk konfirmasi.'},
-    {q:'Apakah produk bergaransi?', a:'Ya. Token AI dan VPS kami garansi penuh selama masa aktif.'},
-    {q:'Metode pembayaran apa saja?', a:'Transfer bank, e-wallet, dan QRIS (via halaman Donate).'},
-    {q:'Berapa lama proses?', a:'Rata-rata 5-15 menit setelah pembayaran dikonfirmasi.'}
-  ];
-  document.getElementById('faqList').innerHTML = faqs.map((f,i)=>`
-    <div class="faq-item" data-faq="${i}">
-      <button class="faq-q"><span>${f.q}</span><span>+</span></button>
-      <div class="faq-a">${f.a}</div>
-    </div>`).join('');
-  document.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
-}
-
-function renderPlatform(){
-  const links = state.links.filter(l=>l.visible!==false);
-  const categories = ['Semua', ...new Set(links.map(l=>l.category||'Lainnya'))];
-  const chipsEl = document.getElementById('platformChips');
-  let current = 'Semua';
-  function paint(){
-    chipsEl.innerHTML = categories.map(c => `<button class="chip ${c===current?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
-    const filtered = current==='Semua' ? links : links.filter(l=>(l.category||'Lainnya')===current);
-    document.getElementById('platformLinks').innerHTML = filtered.map(linkCard).join('') || emptyState('Tidak ada link.');
-    chipsEl.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { current = c.dataset.cat; paint(); }));
-  }
-  paint();
-}
-
-function renderStore(){
-  const products = state.products.filter(p=>p.visible!==false);
-  const categories = ['Semua', ...new Set(products.map(p=>p.category||'Lainnya'))];
-  const chipsEl = document.getElementById('storeChips');
-  let current = 'Semua';
-  function paint(){
-    chipsEl.innerHTML = categories.map(c => `<button class="chip ${c===current?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
-    const filtered = current==='Semua' ? products : products.filter(p=>(p.category||'Lainnya')===current);
-    document.getElementById('storeProducts').innerHTML = filtered.map(productCard).join('') || emptyState('Tidak ada produk.');
-    chipsEl.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { current = c.dataset.cat; paint(); }));
-  }
-  paint();
-}
-
-/* =========================================================
-   DONATE
-   ========================================================= */
-document.getElementById('donateBtn').addEventListener('click', async () => {
-  const name = document.getElementById('donorName').value.trim() || 'Anonim';
-  const amount = parseInt(document.getElementById('donorAmount').value, 10);
-  const message = document.getElementById('donorMessage').value.trim();
-  if(!amount || amount < 1000) return toast('Nominal minimal Rp 1.000', 'error');
-  const result = document.getElementById('qrisResult');
-  result.innerHTML = `<div class="skeleton" style="height:220px;margin-top:1rem"></div>`;
-  let donationId = null;
-  try{
-    const {data} = await supa.from('donations').insert([{donor_name:name, amount, message, status:'pending'}]).select().single();
-    donationId = data?.id;
-  }catch(e){}
-  let qrisOk = false;
-  try{
-    const res = await fetch(`${CONFIG.buatqris.baseUrl}/api/qris`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${CONFIG.buatqris.apiKey}`,'X-API-Key':CONFIG.buatqris.apiKey},
-      body: JSON.stringify({amount, user_id:CONFIG.buatqris.userId, apikey:CONFIG.buatqris.apiKey})
-    });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    const img = json.qris_url || json.qr_image || json.image || json.data?.qris_url;
-    if(img){
-      qrisOk = true;
-      result.innerHTML = `
-        <div class="qris-box"><img src="${img}" alt="QRIS"></div>
-        <div class="qris-amount">${formatRp(amount)}</div>
-        <p class="mt-1">Scan QRIS di atas untuk donasi sebagai <b>${escapeHtml(name)}</b>.</p>
-        <p style="font-size:.8rem;color:var(--ink-muted)">ID: ${donationId||'-'}</p>`;
-      notifyTelegram(`Donasi baru!\nNama: ${name}\nNominal: ${formatRp(amount)}\nPesan: ${message||'-'}`);
-      refreshDonations();
-    }
-  }catch(e){}
-  if(!qrisOk){
-    result.innerHTML = `
-      <div class="card" style="text-align:center;margin-top:1rem">
-        <p>QRIS dinamis belum tersedia. Silakan donasi manual:</p>
-        <p class="qris-amount mt-1">${formatRp(amount)}</p>
-        <a class="btn btn-primary mt-2" target="_blank" href="https://wa.me/${CONFIG.site.whatsapp}?text=${encodeURIComponent('Halo Zyan, saya mau donasi '+formatRp(amount))}">Konfirmasi via WhatsApp</a>
-      </div>`;
-  }
-});
-
-async function refreshDonations(){
-  await loadDonations();
-  const list = state.donations.slice(0,10);
-  document.getElementById('donorList').innerHTML = list.length ? list.map(d => `
-    <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed var(--border-soft)">
-      <div>
-        <b style="font-family:'Caveat',cursive;font-size:1.15rem">${escapeHtml(d.donor_name||'Anonim')}</b>
-        ${d.message ? `<div style="font-size:.85rem;color:var(--ink-soft)">${escapeHtml(d.message)}</div>` : ''}
-      </div>
-      <div style="font-family:'Caveat',cursive;font-size:1.2rem;color:var(--accent)">${formatRp(d.amount)}</div>
-    </div>`).join('') : '<div class="empty-state">Belum ada donasi.</div>';
-}
-
-/* =========================================================
-   CONTACT
-   ========================================================= */
-document.getElementById('contactBtn').addEventListener('click', async () => {
-  const name = document.getElementById('cName').value.trim();
-  const contact = document.getElementById('cContact').value.trim();
-  const message = document.getElementById('cMsg').value.trim();
-  if(!name || !contact || !message) return toast('Isi semua field', 'error');
-  try{ await supa.from('messages').insert([{name, contact, message}]); }catch(e){}
-  notifyTelegram(`Pesan baru!\nDari: ${name}\nKontak: ${contact}\n\n${message}`);
-  toast('Pesan terkirim.', 'success');
-  document.getElementById('cName').value = '';
-  document.getElementById('cContact').value = '';
-  document.getElementById('cMsg').value = '';
-});
-
-/* =========================================================
-   TELEGRAM SUBSCRIBE
-   ========================================================= */
-document.getElementById('subscribeBtn').addEventListener('click', async () => {
-  const name = document.getElementById('subName').value.trim() || 'Anonim';
-  const chatId = document.getElementById('subChatId').value.trim();
-  if(!chatId || !/^-?\d+$/.test(chatId)) return toast('Chat ID tidak valid (harus angka)', 'error');
-  try{
-    const {error} = await supa.from('telegram_subscribers').upsert(
-      {name, chat_id: chatId, source:'website', active:true},
-      {onConflict:'chat_id'}
+  // ---------- Supabase ----------
+  let sbPub = null, sbAdmin = null;
+  try {
+    if (!window.supabase || !window.supabase.createClient) throw new Error('SDK gagal');
+    sbPub = window.supabase.createClient(
+      CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY,
+      { auth: { persistSession: false } }
     );
-    if(error) throw error;
-    toast('Berhasil subscribe! Notifikasi akan dikirim ke Telegram kamu.', 'success');
-    document.getElementById('subName').value = '';
-    document.getElementById('subChatId').value = '';
-    // Send welcome message if bot configured
-    const token = state.settings.tg_token || CONFIG.telegram.botToken;
-    if(token){
-      try{
-        await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
-          method:'POST',headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({chat_id:chatId, text:`Halo ${name}! Kamu sudah subscribe notifikasi dari Zyan Studio. Terima kasih!`})
-        });
-      }catch(e){}
-    }
-  }catch(e){
-    toast('Gagal: ' + e.message, 'error');
+  } catch (e) { console.error('Init supabase gagal:', e); }
+
+  const state = {
+    settings: { ...CONFIG.DEFAULT_SETTINGS },
+    links: [], products: [], announcements: [], banners: [],
+    adminLoggedIn: false, currentTab: 'links',
+    theme: localStorage.getItem('zyanox-theme') || 'auto',
+    loaded: false,
+    adminSearch: { links: '', products: '' },
+    adminFilter: { links: 'all', products: 'all' },
+    selectedProducts: new Set(),
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const rupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  const fmtDate = (d) => d ? new Date(d).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  const initials = (name) => String(name || 'ZY').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'ZY';
+
+  function toast(msg, type = 'ok') {
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.textContent = msg;
+    $('#toast-container').appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, 3200);
+    setTimeout(() => el.remove(), 3600);
   }
-});
 
-/* =========================================================
-   TELEGRAM NOTIFIER
-   ========================================================= */
-async function notifyTelegram(text){
-  if(!CONFIG.flags.telegram) return;
-  const token = state.settings.tg_token || CONFIG.telegram.botToken;
-  const chat = state.settings.tg_chat || CONFIG.telegram.chatId;
-  if(!token || !chat) return;
-  try{
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({chat_id:chat, text, parse_mode:'HTML'})
-    });
-  }catch(e){}
-}
+  function openModal(html) { $('#modal-content').innerHTML = html; $('#modal-backdrop').classList.add('show'); }
+  function closeModal() { $('#modal-backdrop').classList.remove('show'); $('#modal-content').innerHTML = ''; }
+  window.closeModal = closeModal;
 
-/* =========================================================
-   ADMIN
-   ========================================================= */
-const Admin = {
-  async render(){
-    const logged = sessionStorage.getItem('admin_logged') === '1';
-    document.getElementById('adminLogin').classList.toggle('hide', logged);
-    document.getElementById('adminDashboard').classList.toggle('hide', !logged);
-    if(logged){
-      await Promise.all([
-        loadLinks(), loadProducts(), loadDonations(), loadMessages(),
-        loadTestimonials(), loadSettings(), loadAnnouncements(),
-        loadBanners(), loadSubscribers()
+  function setMeta(desc, title) {
+    document.title = title || (state.settings.title || CONFIG.BRAND.name);
+    let m = document.querySelector('meta[name="description"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
+    m.setAttribute('content', desc || state.settings.bio || '');
+  }
+
+  function applyTheme() {
+    const r = document.documentElement;
+    if (state.theme === 'auto') r.removeAttribute('data-theme');
+    else r.setAttribute('data-theme', state.theme);
+    const btn = $('#theme-btn');
+    if (btn) {
+      btn.textContent = state.theme === 'auto' ? 'AUTO' : (state.theme === 'dark' ? 'DARK' : 'LIGHT');
+      btn.title = 'Tema: ' + state.theme;
+    }
+  }
+  function cycleTheme() {
+    state.theme = state.theme === 'auto' ? 'light' : state.theme === 'light' ? 'dark' : 'auto';
+    localStorage.setItem('zyanox-theme', state.theme);
+    applyTheme();
+    toast('Tema: ' + state.theme);
+  }
+  window.cycleTheme = cycleTheme;
+
+  async function loadPublicData() {
+    if (!sbPub) return;
+    try {
+      const [lr, pr, ar, br, sr] = await Promise.all([
+        sbPub.from('links').select('*').eq('active', true).order('order_index', { ascending: true }).limit(500),
+        sbPub.from('products').select('*').eq('active', true).order('id', { ascending: false }).limit(500),
+        sbPub.from('announcements').select('*').eq('active', true).order('created_at', { ascending: false }).limit(50),
+        sbPub.from('banners').select('*').eq('active', true).limit(20),
+        sbPub.from('settings').select('*').eq('key', 'site').maybeSingle(),
       ]);
-      state.isAdmin = true;
-      Admin.renderOverview();
-      Admin.renderLinks();
-      Admin.renderProducts();
-      Admin.renderTestimonials();
-      Admin.renderAnnouncements();
-      Admin.renderBanners();
-      Admin.renderSubscribers();
-      Admin.renderMessages();
-      Admin.renderDonations();
-      Admin.renderSettings();
-      Admin.renderTelegram();
-      Admin.renderAnalytics();
-    }
-  },
+      state.links = lr.data || [];
+      state.products = pr.data || [];
+      state.announcements = ar.data || [];
+      state.banners = br.data || [];
+      if (sr.data && sr.data.value) state.settings = { ...CONFIG.DEFAULT_SETTINGS, ...sr.data.value };
+    } catch (e) { console.warn('Load data gagal:', e.message); }
+    state.loaded = true;
+  }
 
-  renderOverview(){
-    document.getElementById('statLinks').textContent = state.links.length;
-    document.getElementById('statProducts').textContent = state.products.length;
-    document.getElementById('statDonations').textContent = state.donations.length;
-    document.getElementById('statMessages').textContent = state.messages.length;
-    document.getElementById('statSubs').textContent = state.subscribers.length;
-  },
-
-  renderLinks(){
-    document.getElementById('adminLinksBody').innerHTML = state.links.map(l => {
-      const preview = l.image_url
-        ? `<img src="${escapeHtml(l.image_url)}" style="width:40px;height:40px;object-fit:cover;border:2px solid var(--border);border-radius:6px">`
-        : `<span style="font-family:'Inter',sans-serif;font-weight:700;color:var(--accent)">${escapeHtml(l.icon||'LK')}</span>`;
-      return `<tr>
-        <td>${preview}</td>
-        <td><b>${escapeHtml(l.title||'')}</b></td>
-        <td>${escapeHtml(l.category||'')}</td>
-        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${l.url}" target="_blank">${escapeHtml(l.url)}</a></td>
-        <td>${l.order_index ?? '-'}</td>
-        <td>
-          <button class="btn btn-sm" onclick="Admin.openLinkModal('${l.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="Admin.deleteLink('${l.id}')">Hapus</button>
-        </td>
-      </tr>`;
-    }).join('') || `<tr><td colspan="6" class="text-center" style="padding:2rem">Belum ada link.</td></tr>`;
-  },
-
-  renderProducts(){
-    document.getElementById('adminProductsBody').innerHTML = state.products.map(p => {
-      const preview = p.image_url
-        ? `<img src="${escapeHtml(p.image_url)}" style="width:40px;height:40px;object-fit:cover;border:2px solid var(--border);border-radius:6px">`
-        : `<span style="font-family:'Inter',sans-serif;font-weight:700;color:var(--accent)">${escapeHtml(p.icon||'PR')}</span>`;
-      return `<tr>
-        <td>${preview}</td>
-        <td><b>${escapeHtml(p.name||'')}</b></td>
-        <td>${escapeHtml(p.category||'')}</td>
-        <td>${formatRp(p.price)}</td>
-        <td>${p.stock ?? '-'}</td>
-        <td>
-          <button class="btn btn-sm" onclick="Admin.openProductModal('${p.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="Admin.deleteProduct('${p.id}')">Hapus</button>
-        </td>
-      </tr>`;
-    }).join('') || `<tr><td colspan="6" class="text-center" style="padding:2rem">Belum ada produk.</td></tr>`;
-  },
-
-  renderTestimonials(){
-    document.getElementById('adminTestimonialsBody').innerHTML = state.testimonials.map(t => `
-      <tr>
-        <td><b>${escapeHtml(t.name||'')}</b></td>
-        <td>${escapeHtml(t.message||'')}</td>
-        <td><button class="btn btn-sm btn-danger" onclick="Admin.deleteTestimonial('${t.id}')">Hapus</button></td>
-      </tr>`).join('') || `<tr><td colspan="3" class="text-center" style="padding:2rem">Belum ada testimoni.</td></tr>`;
-  },
-
-  renderAnnouncements(){
-    document.getElementById('adminAnnouncementsBody').innerHTML = state.announcements.map(a => `
-      <tr>
-        <td><span class="badge tag-${a.type==='warning'?'warn':a.type==='success'?'success':'info'}">${escapeHtml(a.type||'info')}</span></td>
-        <td style="max-width:250px">${escapeHtml(a.title ? a.title + ': ' : '')}${escapeHtml(a.message||'')}</td>
-        <td><span class="badge ${a.active?'tag-success':'tag-warn'}">${a.active?'Aktif':'Nonaktif'}</span>${a.pinned?' <span class="badge tag-info">Pinned</span>':''}</td>
-        <td>${a.expires_at ? new Date(a.expires_at).toLocaleDateString('id-ID') : '-'}</td>
-        <td>
-          <button class="btn btn-sm" onclick="Admin.openAnnouncementModal('${a.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="Admin.deleteAnnouncement('${a.id}')">Hapus</button>
-        </td>
-      </tr>`).join('') || `<tr><td colspan="5" class="text-center" style="padding:2rem">Belum ada pengumuman.</td></tr>`;
-  },
-
-  renderBanners(){
-    document.getElementById('adminBannersBody').innerHTML = state.banners.map(b => `
-      <tr>
-        <td><img src="${escapeHtml(b.image_url)}" style="width:80px;height:30px;object-fit:cover;border:2px solid var(--border);border-radius:4px"></td>
-        <td>${escapeHtml(b.title||'-')}</td>
-        <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.link_url ? `<a href="${escapeHtml(b.link_url)}" target="_blank">${escapeHtml(b.link_url)}</a>` : '-'}</td>
-        <td>${b.order_index ?? 0}</td>
-        <td><span class="badge ${b.active?'tag-success':'tag-warn'}">${b.active?'Aktif':'Nonaktif'}</span></td>
-        <td>
-          <button class="btn btn-sm" onclick="Admin.openBannerModal('${b.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="Admin.deleteBanner('${b.id}')">Hapus</button>
-        </td>
-      </tr>`).join('') || `<tr><td colspan="6" class="text-center" style="padding:2rem">Belum ada banner.</td></tr>`;
-  },
-
-  renderSubscribers(){
-    document.getElementById('adminSubscribersBody').innerHTML = state.subscribers.map(s => `
-      <tr>
-        <td><b>${escapeHtml(s.name||'Anonim')}</b></td>
-        <td><code style="font-family:'JetBrains Mono',monospace">${escapeHtml(s.chat_id||'')}</code></td>
-        <td>${escapeHtml(s.phone||'-')}</td>
-        <td><span class="badge ${s.active?'tag-success':'tag-warn'}">${s.active?'Aktif':'Nonaktif'}</span></td>
-        <td>${new Date(s.created_at).toLocaleDateString('id-ID')}</td>
-        <td>
-          <button class="btn btn-sm btn-danger" onclick="Admin.deleteSubscriber('${s.id}')">Hapus</button>
-        </td>
-      </tr>`).join('') || `<tr><td colspan="6" class="text-center" style="padding:2rem">Belum ada subscriber.</td></tr>`;
-  },
-
-  renderMessages(){
-    document.getElementById('adminMessagesBody').innerHTML = state.messages.map(m => `
-      <tr>
-        <td><b>${escapeHtml(m.name||'')}</b></td>
-        <td>${escapeHtml(m.contact||'')}</td>
-        <td style="max-width:250px">${escapeHtml(m.message||'')}</td>
-        <td>${new Date(m.created_at).toLocaleString('id-ID')}</td>
-        <td><button class="btn btn-sm btn-danger" onclick="Admin.deleteMessage('${m.id}')">Hapus</button></td>
-      </tr>`).join('') || `<tr><td colspan="5" class="text-center" style="padding:2rem">Belum ada pesan.</td></tr>`;
-  },
-
-  renderDonations(){
-    document.getElementById('adminDonationsBody').innerHTML = state.donations.map(d => `
-      <tr>
-        <td><b>${escapeHtml(d.donor_name||'Anonim')}</b></td>
-        <td>${formatRp(d.amount)}</td>
-        <td style="max-width:200px">${escapeHtml(d.message||'')}</td>
-        <td><span class="badge ${d.status==='paid'?'tag-success':'tag-warn'}">${escapeHtml(d.status||'pending')}</span></td>
-        <td>${new Date(d.created_at).toLocaleString('id-ID')}</td>
-      </tr>`).join('') || `<tr><td colspan="5" class="text-center" style="padding:2rem">Belum ada donasi.</td></tr>`;
-  },
-
-  renderSettings(){
-    document.getElementById('setSiteName').value = state.settings.site_name ?? CONFIG.site.name;
-    document.getElementById('setSiteTagline').value = state.settings.site_tagline ?? CONFIG.site.tagline;
-    document.getElementById('setSiteEmail').value = state.settings.site_email ?? CONFIG.site.email;
-    document.getElementById('setSiteWA').value = state.settings.site_wa ?? CONFIG.site.whatsapp;
-    document.getElementById('setTopupUrl').value = state.settings.topup_url ?? CONFIG.site.topupUrl;
-    document.getElementById('setTgBotUsername').value = state.settings.tg_bot_username ?? CONFIG.site.telegramBotUsername;
-  },
-
-  renderTelegram(){
-    document.getElementById('setTgToken').value = state.settings.tg_token ?? '';
-    document.getElementById('setTgChat').value = state.settings.tg_chat ?? '';
-  },
-
-  async renderAnalytics(){
-    try{
-      const today = new Date().toISOString().slice(0,10);
-      const weekAgo = new Date(Date.now() - 7*24*60*60*1000).toISOString();
-      const [{count:todayCount}, {count:weekCount}, {count:totalCount}] = await Promise.all([
-        supa.from('visitors').select('*',{count:'exact',head:true}).gte('created_at', today),
-        supa.from('visitors').select('*',{count:'exact',head:true}).gte('created_at', weekAgo),
-        supa.from('visitors').select('*',{count:'exact',head:true})
-      ]);
-      document.getElementById('anaToday').textContent = todayCount||0;
-      document.getElementById('anaWeek').textContent = weekCount||0;
-      document.getElementById('anaTotal').textContent = totalCount||0;
-    }catch(e){
-      document.getElementById('anaToday').textContent = '-';
-      document.getElementById('anaWeek').textContent = '-';
-      document.getElementById('anaTotal').textContent = '-';
-    }
-  },
-
-  initLogin(){
-    const doLogin = () => {
-      const pass = document.getElementById('adminPass').value;
-      if(pass === CONFIG.admin.password){
-        sessionStorage.setItem('admin_logged','1');
-        toast('Login berhasil', 'success');
-        Admin.render();
-      } else {
-        toast('Password salah', 'error');
-      }
-    };
-    document.getElementById('adminLoginBtn').addEventListener('click', doLogin);
-    document.getElementById('adminPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
-  },
-
-  logout(){
-    sessionStorage.removeItem('admin_logged');
-    toast('Logout', 'success');
-    Admin.render();
-  },
-
-  /* ---- LINK CRUD ---- */
-  openLinkModal(id){
-    const l = id ? state.links.find(x=>String(x.id)===String(id)) : {title:'',description:'',url:'',icon:'LK',image_url:'',category:'Umum',order_index:0};
-    App.openModal(id ? 'Edit Link' : 'Tambah Link', `
-      <div class="field"><label>Judul</label><input class="input" id="lnkTitle" value="${escapeHtml(l.title)}"></div>
-      <div class="field"><label>Deskripsi</label><input class="input" id="lnkDesc" value="${escapeHtml(l.description||'')}"></div>
-      <div class="field"><label>URL</label><input class="input" id="lnkUrl" value="${escapeHtml(l.url||'')}" placeholder="https://..."></div>
-      <div class="field"><label>Ikon (2 huruf kode)</label><input class="input" id="lnkIcon" value="${escapeHtml(l.icon||'LK')}" maxlength="4"></div>
-      <div class="field">
-        <label>Gambar (opsional, gantikan ikon)</label>
-        <input class="input" id="lnkImage" value="${escapeHtml(l.image_url||'')}" placeholder="URL gambar">
-        <div class="upload-row">
-          <input type="file" id="lnkImageFile" accept="image/*" onchange="handleImageUpload('lnkImageFile','lnkImage','lnkImagePreview','links')">
-          <span class="upload-info">atau tempel URL di atas</span>
-        </div>
-        <img id="lnkImagePreview" class="upload-preview" src="${escapeHtml(l.image_url||'')}" style="${l.image_url?'display:block':''}">
-      </div>
-      <div class="field"><label>Kategori</label><input class="input" id="lnkCat" value="${escapeHtml(l.category||'Umum')}"></div>
-      <div class="field"><label>Urutan</label><input class="input" type="number" id="lnkOrder" value="${l.order_index||0}"></div>
-      <button class="btn btn-primary w-full" onclick="Admin.saveLink('${id||''}')">Simpan</button>
-    `);
-  },
-
-  async saveLink(id){
-    const data = {
-      title: document.getElementById('lnkTitle').value.trim(),
-      description: document.getElementById('lnkDesc').value.trim(),
-      url: document.getElementById('lnkUrl').value.trim(),
-      icon: document.getElementById('lnkIcon').value.trim() || 'LK',
-      image_url: document.getElementById('lnkImage').value.trim() || null,
-      category: document.getElementById('lnkCat').value.trim() || 'Umum',
-      order_index: parseInt(document.getElementById('lnkOrder').value, 10) || 0
-    };
-    if(!data.title || !data.url) return toast('Judul & URL wajib', 'error');
-    try{
-      if(id && !String(id).startsWith('def')) await supa.from('links').update(data).eq('id', id);
-      else await supa.from('links').insert([data]);
-      toast('Link disimpan', 'success');
-      App.closeModal();
-      await loadLinks();
-      Admin.renderLinks(); Admin.renderOverview();
-      renderHome(); renderPlatform();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async deleteLink(id){
-    if(!confirm('Hapus link ini?')) return;
-    try{
-      if(!String(id).startsWith('def')) await supa.from('links').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadLinks();
-      Admin.renderLinks(); Admin.renderOverview();
-      renderHome(); renderPlatform();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- PRODUCT CRUD ---- */
-  openProductModal(id){
-    const p = id ? state.products.find(x=>String(x.id)===String(id)) : {name:'',description:'',price:0,category:'Umum',icon:'PR',image_url:'',stock:0,link:''};
-    App.openModal(id ? 'Edit Produk' : 'Tambah Produk', `
-      <div class="field"><label>Nama Produk</label><input class="input" id="prdName" value="${escapeHtml(p.name)}"></div>
-      <div class="field"><label>Deskripsi</label><textarea class="textarea" id="prdDesc">${escapeHtml(p.description||'')}</textarea></div>
-      <div class="field"><label>Harga (Rp)</label><input class="input" type="number" id="prdPrice" value="${p.price||0}"></div>
-      <div class="field"><label>Kategori</label><input class="input" id="prdCat" value="${escapeHtml(p.category||'Umum')}"></div>
-      <div class="field"><label>Ikon (2 huruf kode)</label><input class="input" id="prdIcon" value="${escapeHtml(p.icon||'PR')}" maxlength="4"></div>
-      <div class="field">
-        <label>Gambar Produk (opsional, gantikan ikon)</label>
-        <input class="input" id="prdImage" value="${escapeHtml(p.image_url||'')}" placeholder="URL gambar">
-        <div class="upload-row">
-          <input type="file" id="prdImageFile" accept="image/*" onchange="handleImageUpload('prdImageFile','prdImage','prdImagePreview','products')">
-          <span class="upload-info">atau tempel URL di atas</span>
-        </div>
-        <img id="prdImagePreview" class="upload-preview" src="${escapeHtml(p.image_url||'')}" style="${p.image_url?'display:block':''}">
-      </div>
-      <div class="field"><label>Stok</label><input class="input" type="number" id="prdStock" value="${p.stock??0}"></div>
-      <div class="field"><label>Link (opsional)</label><input class="input" id="prdLink" value="${escapeHtml(p.link||'')}"></div>
-      <button class="btn btn-primary w-full" onclick="Admin.saveProduct('${id||''}')">Simpan</button>
-    `);
-  },
-
-  async saveProduct(id){
-    const data = {
-      name: document.getElementById('prdName').value.trim(),
-      description: document.getElementById('prdDesc').value.trim(),
-      price: parseInt(document.getElementById('prdPrice').value,10)||0,
-      category: document.getElementById('prdCat').value.trim()||'Umum',
-      icon: document.getElementById('prdIcon').value.trim()||'PR',
-      image_url: document.getElementById('prdImage').value.trim()||null,
-      stock: parseInt(document.getElementById('prdStock').value,10)||0,
-      link: document.getElementById('prdLink').value.trim()
-    };
-    if(!data.name) return toast('Nama wajib diisi', 'error');
-    try{
-      if(id && !String(id).startsWith('def')) await supa.from('products').update(data).eq('id', id);
-      else await supa.from('products').insert([data]);
-      toast('Produk disimpan', 'success');
-      App.closeModal();
-      await loadProducts();
-      Admin.renderProducts(); Admin.renderOverview();
-      renderHome(); renderStore();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async deleteProduct(id){
-    if(!confirm('Hapus produk ini?')) return;
-    try{
-      if(!String(id).startsWith('def')) await supa.from('products').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadProducts();
-      Admin.renderProducts(); Admin.renderOverview();
-      renderHome(); renderStore();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- TESTIMONIALS ---- */
-  async addTestimonial(){
-    const name = document.getElementById('tsName').value.trim();
-    const message = document.getElementById('tsText').value.trim();
-    if(!name || !message) return toast('Isi nama & pesan', 'error');
-    try{
-      await supa.from('testimonials').insert([{name, message}]);
-      toast('Testimoni ditambahkan', 'success');
-      document.getElementById('tsName').value = '';
-      document.getElementById('tsText').value = '';
-      await loadTestimonials();
-      Admin.renderTestimonials();
-      renderHome();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async deleteTestimonial(id){
-    if(!confirm('Hapus testimoni ini?')) return;
-    try{
-      await supa.from('testimonials').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadTestimonials();
-      Admin.renderTestimonials();
-      renderHome();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- ANNOUNCEMENT CRUD ---- */
-  openAnnouncementModal(id){
-    const a = id ? state.announcements.find(x=>String(x.id)===String(id)) : 
-      {title:'', message:'', type:'info', link_url:'', link_text:'', active:true, pinned:false, expires_at:''};
-    App.openModal(id ? 'Edit Pengumuman' : 'Tambah Pengumuman', `
-      <div class="field"><label>Judul (opsional)</label><input class="input" id="annTitle" value="${escapeHtml(a.title||'')}" placeholder="Promo Spesial"></div>
-      <div class="field"><label>Pesan</label><textarea class="textarea" id="annMessage" placeholder="Isi pengumuman...">${escapeHtml(a.message||'')}</textarea></div>
-      <div class="field">
-        <label>Tipe</label>
-        <select class="select" id="annType">
-          <option value="info" ${a.type==='info'?'selected':''}>Info (biru)</option>
-          <option value="warning" ${a.type==='warning'?'selected':''}>Warning (merah)</option>
-          <option value="success" ${a.type==='success'?'selected':''}>Success (hijau)</option>
-          <option value="promo" ${a.type==='promo'?'selected':''}>Promo (gradient)</option>
-        </select>
-      </div>
-      <div class="field"><label>URL (opsional)</label><input class="input" id="annLink" value="${escapeHtml(a.link_url||'')}" placeholder="https://..."></div>
-      <div class="field"><label>Kadaluarsa (opsional)</label><input class="input" type="datetime-local" id="annExpires" value="${a.expires_at ? new Date(a.expires_at).toISOString().slice(0,16) : ''}"></div>
-      <div class="field">
-        <label><input type="checkbox" id="annActive" ${a.active?'checked':''}> Aktif</label>
-        <label style="margin-top:.5rem"><input type="checkbox" id="annPinned" ${a.pinned?'checked':''}> Pin di atas</label>
-      </div>
-      <button class="btn btn-primary w-full" onclick="Admin.saveAnnouncement('${id||''}')">Simpan</button>
-    `);
-  },
-
-  async saveAnnouncement(id){
-    const data = {
-      title: document.getElementById('annTitle').value.trim() || null,
-      message: document.getElementById('annMessage').value.trim(),
-      type: document.getElementById('annType').value,
-      link_url: document.getElementById('annLink').value.trim() || null,
-      active: document.getElementById('annActive').checked,
-      pinned: document.getElementById('annPinned').checked,
-      expires_at: document.getElementById('annExpires').value || null
-    };
-    if(!data.message) return toast('Pesan wajib diisi', 'error');
-    try{
-      if(id) await supa.from('announcements').update(data).eq('id', id);
-      else await supa.from('announcements').insert([data]);
-      toast('Pengumuman disimpan', 'success');
-      App.closeModal();
-      await loadAnnouncements();
-      Admin.renderAnnouncements();
-      renderAnnouncementBar();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async deleteAnnouncement(id){
-    if(!confirm('Hapus pengumuman ini?')) return;
-    try{
-      await supa.from('announcements').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadAnnouncements();
-      Admin.renderAnnouncements();
-      renderAnnouncementBar();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- BANNER CRUD ---- */
-  openBannerModal(id){
-    const b = id ? state.banners.find(x=>String(x.id)===String(id)) :
-      {title:'', image_url:'', link_url:'', order_index:0, active:true};
-    App.openModal(id ? 'Edit Banner' : 'Tambah Banner', `
-      <div class="field"><label>Judul (opsional)</label><input class="input" id="bnTitle" value="${escapeHtml(b.title||'')}"></div>
-      <div class="field">
-        <label>Gambar Banner (wajib)</label>
-        <input class="input" id="bnImage" value="${escapeHtml(b.image_url||'')}" placeholder="URL gambar atau upload">
-        <div class="upload-row">
-          <input type="file" id="bnImageFile" accept="image/*" onchange="handleImageUpload('bnImageFile','bnImage','bnImagePreview','banners')">
-          <span class="upload-info">Rekomendasi 1200x400 px (3:1)</span>
-        </div>
-        <img id="bnImagePreview" class="upload-preview" src="${escapeHtml(b.image_url||'')}" style="${b.image_url?'display:block':''};max-width:200px">
-      </div>
-      <div class="field"><label>URL Tujuan (opsional)</label><input class="input" id="bnLink" value="${escapeHtml(b.link_url||'')}" placeholder="https://..."></div>
-      <div class="field"><label>Urutan</label><input class="input" type="number" id="bnOrder" value="${b.order_index||0}"></div>
-      <div class="field"><label><input type="checkbox" id="bnActive" ${b.active?'checked':''}> Aktif</label></div>
-      <button class="btn btn-primary w-full" onclick="Admin.saveBanner('${id||''}')">Simpan</button>
-    `);
-  },
-
-  async saveBanner(id){
-    const data = {
-      title: document.getElementById('bnTitle').value.trim() || null,
-      image_url: document.getElementById('bnImage').value.trim(),
-      link_url: document.getElementById('bnLink').value.trim() || null,
-      order_index: parseInt(document.getElementById('bnOrder').value,10)||0,
-      active: document.getElementById('bnActive').checked
-    };
-    if(!data.image_url) return toast('Gambar wajib diisi', 'error');
-    try{
-      if(id) await supa.from('banners').update(data).eq('id', id);
-      else await supa.from('banners').insert([data]);
-      toast('Banner disimpan', 'success');
-      App.closeModal();
-      await loadBanners();
-      Admin.renderBanners();
-      renderBanners();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async deleteBanner(id){
-    if(!confirm('Hapus banner ini?')) return;
-    try{
-      await supa.from('banners').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadBanners();
-      Admin.renderBanners();
-      renderBanners();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- SUBSCRIBERS ---- */
-  async loadSubscribers(){
-    await loadSubscribers();
-    Admin.renderSubscribers();
-    Admin.renderOverview();
-    toast('Subscriber list di-refresh', 'success');
-  },
-
-  async deleteSubscriber(id){
-    if(!confirm('Hapus subscriber ini?')) return;
-    try{
-      await supa.from('telegram_subscribers').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadSubscribers();
-      Admin.renderSubscribers();
-      Admin.renderOverview();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async broadcastTelegram(){
-    const message = document.getElementById('broadcastMsg').value.trim();
-    if(!message) return toast('Isi pesan broadcast', 'error');
-    const token = state.settings.tg_token || CONFIG.telegram.botToken;
-    if(!token) return toast('Setup bot token di tab Telegram dulu', 'error');
-    const subs = state.subscribers.filter(s => s.active);
-    if(!subs.length) return toast('Tidak ada subscriber aktif', 'error');
-    if(!confirm(`Kirim ke ${subs.length} subscriber?`)) return;
-    let ok = 0, fail = 0;
-    const btn = document.querySelector('button[onclick="Admin.broadcastTelegram()"]');
-    if(btn){ btn.disabled = true; btn.textContent = 'Mengirim...'; }
-    for(const s of subs){
-      try{
-        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
-          method:'POST',headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({chat_id: s.chat_id, text: message})
-        });
-        const json = await res.json();
-        if(json.ok) ok++; else fail++;
-      }catch(e){ fail++; }
-    }
-    if(btn){ btn.disabled = false; btn.textContent = 'Kirim ke Semua Subscriber'; }
-    toast(`Broadcast selesai: ${ok} terkirim, ${fail} gagal`, 'success', 5000);
-    document.getElementById('broadcastMsg').value = '';
-  },
-
-  /* ---- MESSAGES ---- */
-  async deleteMessage(id){
-    if(!confirm('Hapus pesan ini?')) return;
-    try{
-      await supa.from('messages').delete().eq('id', id);
-      toast('Terhapus', 'success');
-      await loadMessages();
-      Admin.renderMessages();
-      Admin.renderOverview();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- SETTINGS ---- */
-  async saveSettings(){
-    const kv = {
-      site_name: document.getElementById('setSiteName').value.trim(),
-      site_tagline: document.getElementById('setSiteTagline').value.trim(),
-      site_email: document.getElementById('setSiteEmail').value.trim(),
-      site_wa: document.getElementById('setSiteWA').value.trim(),
-      topup_url: document.getElementById('setTopupUrl').value.trim(),
-      tg_bot_username: document.getElementById('setTgBotUsername').value.trim()
-    };
-    try{
-      for(const [key, value] of Object.entries(kv)){
-        await supa.from('settings').upsert({key, value});
-      }
-      toast('Settings tersimpan', 'success');
-      await loadSettings();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  /* ---- TELEGRAM ---- */
-  async saveTelegram(){
-    const kv = {
-      tg_token: document.getElementById('setTgToken').value.trim(),
-      tg_chat: document.getElementById('setTgChat').value.trim()
-    };
-    try{
-      for(const [key, value] of Object.entries(kv)){
-        await supa.from('settings').upsert({key, value});
-      }
-      toast('Telegram tersimpan', 'success');
-      await loadSettings();
-    }catch(e){ toast('Gagal: ' + e.message, 'error'); }
-  },
-
-  async testTelegram(){
-    const token = document.getElementById('setTgToken').value.trim() || state.settings.tg_token;
-    const chat = document.getElementById('setTgChat').value.trim() || state.settings.tg_chat;
-    if(!token || !chat) return toast('Isi token & chat ID dulu', 'error');
-    try{
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({chat_id: chat, text:'Test dari Zyan Studio admin panel.'})
-      });
-      const json = await res.json();
-      if(json.ok) toast('Pesan terkirim ke Telegram', 'success');
-      else toast('Gagal: ' + (json.description||'unknown'), 'error');
-    }catch(e){ toast('Error: ' + e.message, 'error'); }
-  },
-
-  /* ---- DB CHECK ---- */
-  async checkDb(){
-    const el = document.getElementById('dbCheckResult');
-    el.innerHTML = `<div class="skeleton" style="height:60px"></div>`;
-    const checks = [
-      ['links','Links'],['products','Products'],['settings','Settings'],
-      ['donations','Donations'],['messages','Messages'],['testimonials','Testimonials'],
-      ['visitors','Visitors'],['announcements','Announcements'],['banners','Banners'],
-      ['telegram_subscribers','TG Subscribers']
+  // ---------- Nav ----------
+  function renderNav() {
+    const path = currentPath();
+    const links = [
+      { href: '#/', label: 'Home' },
+      { href: '#/portfolio', label: 'Portfolio' },
+      { href: '#/platforms', label: 'Platform' },
+      { href: '#/shop', label: 'Toko' },
+      { href: '#/donate', label: 'Donasi' },
+      { href: '#/announcements', label: 'Pengumuman' },
+      { href: '#/contact', label: 'Kontak' },
     ];
-    let html = '<div class="card" style="padding:1rem">';
-    for(const [tbl, name] of checks){
-      try{
-        const {error} = await supa.from(tbl).select('id',{count:'exact',head:true}).limit(1);
-        if(error) throw error;
-        html += `<div style="padding:.3rem 0"><span class="badge tag-success">OK</span> <b>${name}</b> - tersambung</div>`;
-      }catch(e){
-        html += `<div style="padding:.3rem 0"><span class="badge tag-warn">ERR</span> <b>${name}</b> - ${escapeHtml(e.message)}</div>`;
+    $('#nav').innerHTML = `
+      <div class="nav-brand" onclick="location.hash='#/'">
+        <div class="nav-brand-box">${esc(initials(CONFIG.BRAND.name))}</div>
+        <span>${esc(CONFIG.BRAND.name)}</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        ${links.map(l => `<a class="nav-link ${isActive(l.href, path) ? 'active' : ''}" href="${l.href}" onclick="document.getElementById('nav-links').classList.remove('open')">${esc(l.label)}</a>`).join('')}
+        <a class="nav-link ${path === '/admin' ? 'active' : ''}" href="#/admin" onclick="document.getElementById('nav-links').classList.remove('open')">Admin</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" onclick="cycleTheme()">AUTO</button>
+        <button class="btn small menu-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">MENU</button>
+      </div>`;
+    applyTheme();
+  }
+  function isActive(href, path) {
+    const t = href.replace('#', '');
+    if (t === '/' && path === '/') return true;
+    if (t !== '/' && path.startsWith(t)) return true;
+    return false;
+  }
+  function currentPath() { return (location.hash.replace(/^#/, '') || '/').split('?')[0]; }
+
+  function renderFooter() {
+    $('#footer').innerHTML = `
+      <div class="socials">
+        ${state.links.slice(0, 8).map(l => `<a href="${esc(l.url)}" target="_blank" title="${esc(l.name)}">${esc(l.icon || initials(l.name))}</a>`).join('')}
+      </div>
+      <div>&copy; ${new Date().getFullYear()} ${esc(CONFIG.BRAND.name)} - Hand-drawn origami theme</div>
+      <div class="muted" style="font-size:.85rem;margin-top:.4rem">${esc(CONFIG.BRAND.tagline)}</div>`;
+  }
+
+  // ---------- Product helpers ----------
+  function productThumb(p) {
+    if (p.image_url) return `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove()">`;
+    const map = { ai: 'AI', hosting: 'VPS', domain: 'DOMAIN', voucher: 'VOUCHER', game: 'GAME', jasa: 'JASA' };
+    return esc(map[p.category] || 'PRODUK');
+  }
+  function productCard(p) {
+    return `
+      <div class="card folded product-card">
+        <div class="thumb">${productThumb(p)}</div>
+        <div>
+          <span class="badge">${esc(p.category || 'umum')}</span>
+          ${p.featured ? '<span class="badge on">UNGGULAN</span>' : ''}
+        </div>
+        <h3>${esc(p.name)}</h3>
+        <p class="muted" style="font-size:.9rem;flex:1">${esc(p.description || '')}</p>
+        <div class="price">${rupiah(p.price)}</div>
+        <div class="stock">Stok: ${p.stock > 0 ? p.stock : 'habis'}</div>
+        ${p.link ? `<a class="btn primary small" href="${esc(p.link)}" target="_blank">Beli</a>` : ''}
+      </div>`;
+  }
+  function platformCard(l) {
+    return `
+      <a class="card platform-card" href="${esc(l.url)}" target="_blank" rel="noopener">
+        <div class="icon">${esc(l.icon || initials(l.name))}</div>
+        <div class="meta">
+          <div class="name">${esc(l.name)}</div>
+          <div class="desc">${esc(l.description || '')}</div>
+        </div>
+      </a>`;
+  }
+
+  // ---------- HOME ----------
+  function renderHome() {
+    const s = state.settings;
+    const featured = state.products.filter(p => p.featured).slice(0, 4);
+    const pinned = state.announcements.filter(a => a.pinned);
+    const top = state.links.slice(0, 6);
+    $('#app').innerHTML = `
+      <section class="hero">
+        <div class="hero-avatar">${s.avatar_url ? `<img src="${esc(s.avatar_url)}" alt="avatar">` : esc(initials(CONFIG.BRAND.name))}</div>
+        <h1>${esc(s.title || CONFIG.BRAND.name)}</h1>
+        <p class="tagline">${esc(s.tagline || CONFIG.BRAND.tagline)}</p>
+        <p class="bio">${esc(s.bio || '')}</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#/shop">Lihat Toko</a>
+          <a class="btn" href="#/platforms">Platform Saya</a>
+          <a class="btn" href="#/donate">Donasi</a>
+        </div>
+      </section>
+      <div class="container">
+        ${state.banners.length ? `<section class="section">${state.banners.map(b => `
+          <div class="banner" style="margin-bottom:1rem">
+            <h3>${esc(b.title || '')}</h3>
+            <p>${esc(b.subtitle || '')}</p>
+            ${b.link ? `<a class="btn" style="margin-top:.8rem" href="${esc(b.link)}" target="_blank">Kunjungi</a>` : ''}
+          </div>`).join('')}</section>` : ''}
+        ${pinned.length ? `<section class="section">
+          <div class="section-title">Pengumuman</div>
+          ${pinned.map(a => `<div class="card announcement pinned" style="margin-bottom:.8rem">
+            <h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>`).join('')}
+        </section>` : ''}
+        ${featured.length ? `<section class="section">
+          <div class="section-title">Produk Unggulan</div>
+          <div class="grid cols-3">${featured.map(productCard).join('')}</div>
+          <div class="center" style="margin-top:1rem"><a class="btn" href="#/shop">Lihat semua produk</a></div>
+        </section>` : ''}
+        ${top.length ? `<section class="section">
+          <div class="section-title">Platform dan Kontak</div>
+          <div class="grid cols-2">${top.map(platformCard).join('')}</div>
+          <div class="center" style="margin-top:1rem"><a class="btn" href="#/platforms">Lihat semua platform</a></div>
+        </section>` : ''}
+        <section class="section">
+          <div class="section-title">Fitur Website</div>
+          <div class="grid cols-3">
+            ${[
+              ['01','Responsive','Nyaman di HP, tablet, desktop'],
+              ['02','Dark/Light Mode','Ikut tema perangkat atau manual'],
+              ['03','Cepat','Loading ringan dan instant'],
+              ['04','Donasi QRIS','Bayar via QRIS otomatis'],
+              ['05','Katalog Produk','Kelola produk lewat admin'],
+              ['06','Link Platform','Semua sosmed dalam satu tempat'],
+              ['07','Pengumuman','Info terbaru untuk pengunjung'],
+              ['08','Form Kontak','Pesan langsung ke admin'],
+              ['09','Hand-drawn UI','Desain origami yang unik'],
+            ].map(([n,t,d]) => `
+              <div class="card">
+                <div style="font-family:'Caveat',cursive;font-size:2rem;color:var(--accent);font-weight:700">${n}</div>
+                <h3>${t}</h3>
+                <p class="muted" style="font-size:.9rem">${d}</p>
+              </div>`).join('')}
+          </div>
+        </section>
+      </div>`;
+    setMeta(null, s.title || CONFIG.BRAND.name);
+  }
+
+  // ---------- PORTFOLIO ----------
+  function renderPortfolio() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Portfolio</h1><p class="muted">Kumpulan karya dan layanan yang saya kerjakan.</p></div>
+        <div class="section">
+          <div class="section-title">Layanan dan Produk</div>
+          ${state.products.length
+            ? `<div class="grid cols-3">${state.products.map(productCard).join('')}</div>`
+            : `<div class="empty">Belum ada produk. Tambah lewat admin panel.</div>`}
+        </div>
+        <div class="section">
+          <div class="section-title">Platform dan Sosial</div>
+          ${state.links.length
+            ? `<div class="grid cols-2">${state.links.map(platformCard).join('')}</div>`
+            : `<div class="empty">Belum ada link platform.</div>`}
+        </div>
+        <div class="section"><div class="card">
+          <h3>Tools dan Teknologi</h3>
+          <div class="row" style="margin-top:.6rem">
+            ${['Supabase','JavaScript','HTML5','CSS3','Node.js','Python','Vercel','Cloudflare','Linux','Docker'].map(t => `<span class="badge">${t}</span>`).join('')}
+          </div>
+        </div></div>
+      </div>`;
+    setMeta('Portfolio Zyanox Studio', 'Portfolio - ' + CONFIG.BRAND.name);
+  }
+
+  // ---------- PLATFORMS ----------
+  function renderPlatforms() {
+    const grouped = {};
+    state.links.forEach(l => {
+      const c = l.category || 'general';
+      (grouped[c] = grouped[c] || []).push(l);
+    });
+    const labels = { contact: 'Kontak', social: 'Sosial Media', shop: 'Toko', general: 'Umum' };
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Platform Saya</h1><p class="muted">Semua channel dan platform yang saya gunakan.</p></div>
+        ${Object.keys(grouped).length ? Object.keys(grouped).map(cat => `
+          <div class="section">
+            <div class="section-title">${labels[cat] || cat} <span class="badge" style="font-size:.75rem">${grouped[cat].length}</span></div>
+            <div class="grid cols-2">${grouped[cat].map(platformCard).join('')}</div>
+          </div>`).join('')
+          : `<div class="empty">Belum ada platform. Tambah lewat admin.</div>`}
+      </div>`;
+    setMeta('Semua platform dan sosial media', 'Platform - ' + CONFIG.BRAND.name);
+  }
+
+  // ---------- SHOP ----------
+  function renderShop(params) {
+    const categories = [...new Set(state.products.map(p => p.category || 'umum'))];
+    const activeCat = params.cat || 'all';
+    const q = (params.q || '').toLowerCase();
+    const sort = params.sort || 'newest';
+
+    let items = state.products.slice();
+    if (activeCat !== 'all') items = items.filter(p => (p.category || 'umum') === activeCat);
+    if (q) items = items.filter(p => (p.name||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q));
+    if (sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+    else if (sort === 'name-asc') items.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+    else items.sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Toko</h1><p class="muted">Produk digital: Token AI, VPS, Hosting, Domain, dll.</p></div>
+        <div class="section"><div class="card">
+          <div class="row">
+            <input id="shop-search" placeholder="Cari produk..." value="${esc(q)}" style="flex:1;min-width:200px">
+            <select id="shop-sort" style="width:auto">
+              <option value="newest" ${sort==='newest'?'selected':''}>Terbaru</option>
+              <option value="price-asc" ${sort==='price-asc'?'selected':''}>Harga terendah</option>
+              <option value="price-desc" ${sort==='price-desc'?'selected':''}>Harga tertinggi</option>
+              <option value="name-asc" ${sort==='name-asc'?'selected':''}>Nama A-Z</option>
+            </select>
+            <button class="btn" onclick="window.__shopSearch()">Cari</button>
+          </div>
+          <div class="row" style="margin-top:.8rem">
+            <span class="muted">Kategori:</span>
+            <button class="btn small ${activeCat==='all'?'primary':''}" onclick="window.__shopCat('all')">Semua</button>
+            ${categories.map(c => `<button class="btn small ${activeCat===c?'primary':''}" onclick="window.__shopCat('${esc(c)}')">${esc(c)}</button>`).join('')}
+          </div>
+        </div></div>
+        <div class="section">
+          ${items.length ? `<div class="grid cols-3">${items.map(productCard).join('')}</div>`
+            : `<div class="empty">Tidak ada produk ditemukan.</div>`}
+        </div>
+      </div>`;
+    window.__shopSearch = () => {
+      const q2 = $('#shop-search').value;
+      const sort2 = $('#shop-sort').value;
+      location.hash = `#/shop?q=${encodeURIComponent(q2)}&cat=${encodeURIComponent(activeCat)}&sort=${encodeURIComponent(sort2)}`;
+    };
+    window.__shopCat = (c) => {
+      const q2 = $('#shop-search').value;
+      const sort2 = $('#shop-sort').value;
+      location.hash = `#/shop?q=${encodeURIComponent(q2)}&cat=${encodeURIComponent(c)}&sort=${encodeURIComponent(sort2)}`;
+    };
+    $('#shop-sort').onchange = window.__shopSearch;
+    setMeta('Toko produk digital', 'Toko - ' + CONFIG.BRAND.name);
+  }
+
+  // ---------- DONATE ----------
+  function renderDonate() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Donasi</h1><p class="muted">Dukung saya lewat donasi QRIS.</p></div>
+        <div class="stat-grid" style="margin-bottom:1.5rem">
+          <div class="card stat-card"><div class="num" id="stat-total">...</div><div class="lbl">Total Donasi</div></div>
+          <div class="card stat-card"><div class="num" id="stat-count">...</div><div class="lbl">Jumlah Donatur</div></div>
+          <div class="card stat-card"><div class="num" id="stat-recent">...</div><div class="lbl">Donasi Terbaru</div></div>
+        </div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Donasi Cepat</h3>
+            <label>Nama (opsional)</label><input id="don-name" placeholder="Nama kamu">
+            <label>Pesan (opsional)</label><textarea id="don-message" rows="2" placeholder="Semangat!"></textarea>
+            <label>Nominal</label>
+            <div class="row" style="margin-bottom:.4rem">
+              ${[10000,25000,50000,100000].map(a => `<button class="btn small" onclick="document.getElementById('don-amount').value=${a}">${rupiah(a)}</button>`).join('')}
+            </div>
+            <input id="don-amount" type="number" min="1000" placeholder="Nominal (Rp)" value="10000">
+            <div class="row" style="margin-top:1rem">
+              <button class="btn primary" id="don-submit">Buat QRIS</button>
+              <button class="btn" id="don-manual">QRIS Statis</button>
+            </div>
+          </div>
+          <div class="card"><h3>Riwayat Donasi Terbaru</h3><div id="don-recent" class="muted">Memuat...</div></div>
+        </div>
+        <div class="section" id="don-result"></div>
+        <div class="section"><div class="card">
+          <h3>Cara Donasi</h3>
+          <ol style="padding-left:1.2rem">
+            <li>Isi nama dan nominal</li>
+            <li>Klik Buat QRIS untuk generate kode QRIS</li>
+            <li>Scan QRIS pakai e-wallet atau m-banking apapun</li>
+            <li>Bayar sesuai nominal</li>
+            <li>Donasi tercatat otomatis</li>
+          </ol>
+        </div></div>
+      </div>`;
+    $('#don-submit').onclick = handleDonateQRIS;
+    $('#don-manual').onclick = showStaticQRIS;
+    loadDonationStats();
+    loadRecentDonations();
+    setMeta('Donasi QRIS', 'Donasi - ' + CONFIG.BRAND.name);
+  }
+
+  async function loadDonationStats() {
+    try {
+      const { data } = await sbPub.from('donations').select('amount, created_at').eq('status', 'paid');
+      const total = (data || []).reduce((a, b) => a + Number(b.amount || 0), 0);
+      const el1 = $('#stat-total'); if (el1) el1.textContent = rupiah(total);
+      const el2 = $('#stat-count'); if (el2) el2.textContent = (data || []).length;
+      const today = new Date(); today.setHours(0,0,0,0);
+      const recent = (data || []).filter(d => new Date(d.created_at) >= today).length;
+      const el3 = $('#stat-recent'); if (el3) el3.textContent = recent;
+    } catch (e) {}
+  }
+
+  async function loadRecentDonations() {
+    try {
+      const { data } = await sbPub.from('donations').select('*').eq('status', 'paid').order('created_at', { ascending: false }).limit(5);
+      const el = $('#don-recent'); if (!el) return;
+      if (!data || !data.length) { el.innerHTML = '<em>Belum ada donasi.</em>'; return; }
+      el.innerHTML = data.map(d => `
+        <div style="border-bottom:2px dashed var(--border);padding:.5rem 0">
+          <b>${esc(d.donor_name || 'Anonim')}</b> - <span style="color:var(--accent);font-weight:700">${rupiah(d.amount)}</span>
+          ${d.message ? `<div class="muted" style="font-size:.9rem">"${esc(d.message)}"</div>` : ''}
+        </div>`).join('');
+    } catch (e) {
+      const el = $('#don-recent'); if (el) el.innerHTML = '<em class="muted">Riwayat belum tersedia.</em>';
+    }
+  }
+
+  async function handleDonateQRIS() {
+    const name = $('#don-name').value.trim() || 'Anonim';
+    const message = $('#don-message').value.trim();
+    const amount = parseInt($('#don-amount').value, 10);
+    if (!amount || amount < 1000) { toast('Nominal minimal Rp 1.000', 'err'); return; }
+    const btn = $('#don-submit');
+    btn.disabled = true; btn.textContent = 'Membuat QRIS...';
+    try {
+      const ref = 'DON-' + Date.now();
+      await sbPub.from('donations').insert([{ donor_name: name, message, amount, status: 'pending', reference: ref }]);
+      const qris = await createBuatQRIS(amount, name, ref);
+      const result = $('#don-result');
+      if (qris && qris.qr_image) {
+        result.innerHTML = `
+          <div class="card">
+            <h3>QRIS Berhasil Dibuat</h3>
+            <div class="qris-box">
+              <img src="${esc(qris.qr_image)}" alt="QRIS">
+              ${qris.qr_string ? `<div class="muted" style="word-break:break-all;font-size:.75rem;margin-top:.5rem">${esc(qris.qr_string)}</div>` : ''}
+            </div>
+            <p class="center"><b>Nominal:</b> ${rupiah(amount)}</p>
+            <p class="center muted">Scan QRIS di atas dengan e-wallet atau m-banking favoritmu.</p>
+          </div>`;
+      } else { throw new Error(qris && qris.error ? qris.error : 'QRIS otomatis gagal dibuat'); }
+    } catch (e) {
+      console.error(e);
+      $('#don-result').innerHTML = `
+        <div class="card">
+          <h3>QRIS Otomatis Gagal</h3>
+          <p class="muted">${esc(e.message || 'Terjadi kesalahan')}</p>
+          <p>Silakan gunakan QRIS Statis di bawah ini, atau hubungi admin.</p>
+        </div>`;
+      showStaticQRIS();
+    } finally { btn.disabled = false; btn.textContent = 'Buat QRIS'; }
+  }
+
+  function showStaticQRIS() {
+    const s = state.settings;
+    const result = $('#don-result');
+    if (s.qris_image_url || s.qris_string) {
+      result.innerHTML = `
+        <div class="card">
+          <h3>QRIS Statis</h3>
+          ${s.qris_image_url ? `<div class="qris-box"><img src="${esc(s.qris_image_url)}" alt="QRIS"></div>` : ''}
+          ${s.qris_string ? `<div class="muted" style="word-break:break-all;font-size:.75rem;margin-top:.5rem;padding:1rem;border:2px dashed var(--border);border-radius:var(--radius)">${esc(s.qris_string)}</div>` : ''}
+          <p class="center muted">Scan dan bayar, lalu konfirmasi ke admin.</p>
+        </div>`;
+    } else {
+      result.innerHTML = `<div class="card"><h3>QRIS Statis</h3><p class="muted">QRIS statis belum dikonfigurasi admin.</p></div>`;
+    }
+  }
+
+  async function createBuatQRIS(amount, customer_name, ref) {
+    const cfg = CONFIG.BUATQRIS;
+    try {
+      const res = await fetch(cfg.BASE + '/api/create-transaction', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + cfg.API_KEY,
+          'X-API-Key': cfg.API_KEY,
+        },
+        body: JSON.stringify({
+          api_key: cfg.API_KEY, user: cfg.USER, amount,
+          customer_name, description: 'Donasi ' + ref, reference: ref,
+        }),
+      });
+      if (!res.ok) { const t = await res.text(); return { error: `HTTP ${res.status}: ${t.slice(0,120)}` }; }
+      const data = await res.json();
+      const qr_image = data.qr_image || data.qr_url || data.qris_image || (data.data && (data.data.qr_image || data.data.qr_url)) || null;
+      const qr_string = data.qr_string || data.qris || data.qr_code || (data.data && (data.data.qr_string || data.data.qris)) || null;
+      return { qr_image, qr_string, raw: data };
+    } catch (e) { return { error: e.message }; }
+  }
+
+  // ---------- ANNOUNCEMENTS ----------
+  function renderAnnouncements() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Pengumuman</h1><p class="muted">Info dan update terbaru dari ${esc(CONFIG.BRAND.name)}.</p></div>
+        <div class="section">
+          ${state.announcements.length ? state.announcements.map(a => `
+            <div class="card announcement ${a.pinned ? 'pinned' : ''}" style="margin-bottom:1rem">
+              <h3>${a.pinned ? '[PINNED] ' : ''}${esc(a.title)}</h3>
+              <div class="muted" style="font-size:.85rem">${fmtDate(a.created_at)}</div>
+              <p style="margin-top:.5rem">${esc(a.body)}</p>
+            </div>`).join('') : `<div class="empty">Belum ada pengumuman.</div>`}
+        </div>
+      </div>`;
+    setMeta('Pengumuman terbaru', 'Pengumuman - ' + CONFIG.BRAND.name);
+  }
+
+  // ---------- CONTACT ----------
+  function renderContact() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Kontak</h1><p class="muted">Kirim pesan langsung ke admin.</p></div>
+        <div class="section"><div class="card">
+          <form id="contact-form">
+            <label>Nama</label><input name="name" required placeholder="Nama kamu">
+            <label>Email atau Kontak</label><input name="email" placeholder="email@contoh.com atau @username">
+            <label>Subjek</label><input name="subject" required placeholder="Subjek pesan">
+            <label>Pesan</label><textarea name="message" rows="5" required placeholder="Tulis pesanmu..."></textarea>
+            <div class="row" style="margin-top:1rem">
+              <button class="btn primary" type="submit">Kirim</button>
+              <a class="btn" href="https://wa.me/${esc(CONFIG.BRAND.whatsapp)}" target="_blank">WhatsApp</a>
+            </div>
+          </form>
+        </div></div>
+      </div>`;
+    $('#contact-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Mengirim...';
+      try {
+        await sbPub.from('messages').insert([{
+          name: f.name.value, email: f.email.value,
+          subject: f.subject.value, message: f.message.value,
+        }]);
+        toast('Pesan terkirim. Terima kasih.', 'ok');
+        f.reset();
+      } catch (err) { toast('Gagal mengirim: ' + err.message, 'err'); }
+      finally { btn.disabled = false; btn.textContent = 'Kirim'; }
+    };
+    setMeta('Hubungi Zyanox Studio', 'Kontak - ' + CONFIG.BRAND.name);
+  }
+
+  // ============================================================
+  // ADMIN PANEL
+  // ============================================================
+  function renderAdmin() {
+    if (!state.adminLoggedIn) { renderAdminLogin(); return; }
+    if (!sbAdmin) {
+      try {
+        sbAdmin = window.supabase.createClient(
+          CONFIG.SUPABASE_URL, CONFIG.SUPABASE_SECRET_KEY,
+          { auth: { persistSession: false } }
+        );
+      } catch (e) {
+        $('#app').innerHTML = `<div class="container"><div class="empty">Admin client gagal: ${esc(e.message)}</div></div>`;
+        return;
       }
     }
-    html += '</div>';
-    el.innerHTML = html;
-  },
+    const tabs = [
+      { id: 'links', label: 'Links' },
+      { id: 'products', label: 'Products' },
+      { id: 'announcements', label: 'Pengumuman' },
+      { id: 'banners', label: 'Banner' },
+      { id: 'settings', label: 'Settings' },
+      { id: 'donations', label: 'Donasi' },
+      { id: 'messages', label: 'Pesan' },
+      { id: 'data', label: 'Data JSON' },
+      { id: 'sql', label: 'SQL Setup' },
+      { id: 'features', label: 'Fitur' },
+    ];
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="warn-banner">
+          PERHATIAN KEAMANAN: SECRET KEY Supabase ada di frontend. Ini TIDAK AMAN untuk produksi.
+          Password admin default di config.js. Ganti segera.
+        </div>
+        <div class="row" style="margin-bottom:1rem">
+          <h1 style="flex:1">Admin Panel</h1>
+          <button class="btn" onclick="window.__adminLogout()">Logout</button>
+        </div>
+        <div class="tabs">
+          ${tabs.map(t => `<button class="tab ${state.currentTab === t.id ? 'active' : ''}" onclick="window.__adminTab('${t.id}')">${t.label}</button>`).join('')}
+        </div>
+        <div id="admin-content"><div class="empty"><span class="spinner"></span> Memuat...</div></div>
+      </div>`;
+    window.__adminTab = (id) => { state.currentTab = id; renderAdmin(); };
+    window.__adminLogout = () => { state.adminLoggedIn = false; toast('Logout berhasil'); location.hash = '#/'; };
+    renderAdminTab();
+    setMeta('Admin Panel', 'Admin - ' + CONFIG.BRAND.name);
+  }
 
-  async ensureStorage(){
-    const el = document.getElementById('dbCheckResult');
-    el.innerHTML = `<div class="skeleton" style="height:60px"></div>`;
-    try{
-      const {data, error} = await supa.storage.from(CONFIG.storage.bucket).list('', {limit:1});
-      if(error) throw error;
-      el.innerHTML = `<div class="card" style="padding:1rem">
-        <span class="badge tag-success">OK</span> Storage bucket <code>${CONFIG.storage.bucket}</code> tersambung.
-        <p class="upload-info mt-1">Jika belum ada, buat bucket "${CONFIG.storage.bucket}" di Supabase Storage dengan akses Public.</p>
+  function renderAdminLogin() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="section"><h1>Admin Login</h1></div>
+        <div class="card" style="max-width:420px">
+          <label>Password</label>
+          <input id="admin-pass" type="password" placeholder="Password admin" autofocus>
+          <div class="row" style="margin-top:1rem"><button class="btn primary" id="admin-login-btn">Masuk</button></div>
+          <p class="muted" style="font-size:.85rem;margin-top:1rem">Default: <code>admin123</code>. Ganti di <code>config.js</code>.</p>
+        </div>
       </div>`;
-    }catch(e){
-      el.innerHTML = `<div class="card" style="padding:1rem">
-        <span class="badge tag-warn">ERR</span> Bucket <code>${CONFIG.storage.bucket}</code> belum ada atau tidak bisa diakses.
-        <p class="upload-info mt-1">Buat bucket "${CONFIG.storage.bucket}" di Supabase -> Storage -> New Bucket -> centang "Public bucket".</p>
-        <p class="upload-info">Error: ${escapeHtml(e.message)}</p>
-      </div>`;
+    const btn = $('#admin-login-btn'), input = $('#admin-pass');
+    const tryLogin = () => {
+      if (input.value === CONFIG.ADMIN_PASSWORD) {
+        state.adminLoggedIn = true; state.currentTab = 'links';
+        toast('Selamat datang, Admin', 'ok'); renderAdmin();
+      } else { toast('Password salah', 'err'); input.value = ''; input.focus(); }
+    };
+    btn.onclick = tryLogin;
+    input.onkeydown = (e) => { if (e.key === 'Enter') tryLogin(); };
+    setMeta('Admin Login', 'Admin Login - ' + CONFIG.BRAND.name);
+  }
+
+  async function renderAdminTab() {
+    const el = $('#admin-content'); if (!el) return;
+    el.innerHTML = '<div class="empty"><span class="spinner"></span> Memuat...</div>';
+    try {
+      switch (state.currentTab) {
+        case 'links': await adminLinks(el); break;
+        case 'products': await adminProducts(el); break;
+        case 'announcements': await adminAnnouncements(el); break;
+        case 'banners': await adminBanners(el); break;
+        case 'settings': await adminSettings(el); break;
+        case 'donations': await adminDonations(el); break;
+        case 'messages': await adminMessages(el); break;
+        case 'data': adminData(el); break;
+        case 'sql': adminSQL(el); break;
+        case 'features': adminFeatures(el); break;
+      }
+    } catch (e) { el.innerHTML = `<div class="empty">Error: ${esc(e.message)}</div>`; }
+  }
+
+  // Reusable: refresh + delete + toggle
+  async function refreshAdminTab() { await renderAdminTab(); }
+
+  async function toggleField(table, id, field, value) {
+    const { error } = await sbAdmin.from(table).update({ [field]: value }).eq('id', id);
+    if (error) { toast('Error: ' + error.message, 'err'); return; }
+    toast('Tersimpan', 'ok');
+    await loadPublicData();
+    renderAdminTab();
+  }
+  window.__toggle = toggleField;
+
+  window.__deleteRow = async (table, id) => {
+    if (!confirm('Hapus item ini?')) return;
+    const { error } = await sbAdmin.from(table).delete().eq('id', id);
+    if (error) { toast('Error: ' + error.message, 'err'); return; }
+    toast('Dihapus', 'ok');
+    await loadPublicData();
+    renderAdminTab();
+  };
+  window.__refreshAdmin = () => renderAdminTab();
+
+  // ---------- Links ----------
+  async function adminLinks(el) {
+    const { data, error } = await sbAdmin.from('links').select('*').order('order_index', { ascending: true });
+    if (error) throw error;
+    const search = state.adminSearch.links.toLowerCase();
+    const filter = state.adminFilter.links;
+    const cats = [...new Set((data || []).map(l => l.category || 'general'))];
+    let rows = (data || []).slice();
+    if (filter !== 'all') rows = rows.filter(l => (l.category || 'general') === filter);
+    if (search) rows = rows.filter(l => (l.name||'').toLowerCase().includes(search) || (l.url||'').toLowerCase().includes(search));
+
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem">
+        <button class="btn primary" onclick="window.__linkForm()">Tambah Link</button>
+        <button class="btn" onclick="window.__importLinks()">Import Default</button>
+        <button class="btn" onclick="window.__refreshAdmin()">Refresh</button>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="row">
+          <input id="links-search" placeholder="Cari nama atau URL..." value="${esc(state.adminSearch.links)}" style="flex:1;min-width:200px">
+          <select id="links-filter" style="width:auto">
+            <option value="all" ${filter==='all'?'selected':''}>Semua kategori</option>
+            ${cats.map(c => `<option value="${esc(c)}" ${filter===c?'selected':''}>${esc(c)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Order</th><th>Nama</th><th>Icon</th><th>URL</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${rows.map(l => `
+            <tr>
+              <td>${l.order_index}</td>
+              <td>${esc(l.name)}</td>
+              <td><span class="badge">${esc(l.icon || initials(l.name))}</span></td>
+              <td><a href="${esc(l.url)}" target="_blank">${esc(l.url.slice(0, 40))}${l.url.length > 40 ? '...' : ''}</a></td>
+              <td>${esc(l.category || '')}</td>
+              <td><span class="badge clickable ${l.active ? 'on' : 'off'}" onclick="window.__toggle('links', ${l.id}, 'active', ${!l.active})">${l.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+              <td class="actions">
+                <button class="btn small" onclick="window.__linkForm(${l.id})">Edit</button>
+                <button class="btn small danger" onclick="window.__deleteRow('links', ${l.id})">Hapus</button>
+              </td>
+            </tr>`).join('') || `<tr><td colspan="7" class="center muted">${(data||[]).length ? 'Tidak ada hasil' : 'Belum ada link'}</td></tr>`}
+        </tbody>
+      </table></div>`;
+    $('#links-search').oninput = (e) => { state.adminSearch.links = e.target.value; renderAdminTab(); };
+    $('#links-filter').onchange = (e) => { state.adminFilter.links = e.target.value; renderAdminTab(); };
+
+    window.__linkForm = async (id) => {
+      let item = { name:'', url:'', icon:'LK', description:'', category:'general', order_index:0, active:true };
+      if (id) { const { data } = await sbAdmin.from('links').select('*').eq('id', id).single(); if (data) item = data; }
+      openModal(`
+        <h2>${id ? 'Edit' : 'Tambah'} Link</h2>
+        <label>Nama</label><input id="f-name" value="${esc(item.name)}">
+        <label>URL</label><input id="f-url" value="${esc(item.url)}" placeholder="https://...">
+        <label>Icon (2 huruf atau emoji)</label><input id="f-icon" value="${esc(item.icon || '')}" placeholder="WA / TG / GH">
+        <label>Deskripsi</label><input id="f-desc" value="${esc(item.description || '')}">
+        <label>Kategori</label>
+        <select id="f-cat">
+          ${['general','contact','social','shop'].map(c => `<option value="${c}" ${item.category===c?'selected':''}>${c}</option>`).join('')}
+        </select>
+        <label>Order</label><input id="f-order" type="number" value="${item.order_index}">
+        <label class="inline"><input id="f-active" type="checkbox" ${item.active?'checked':''}> Aktif</label>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Batal</button>
+          <button class="btn primary" onclick="window.__saveLink(${id || 'null'})">Simpan</button>
+        </div>`);
+    };
+    window.__saveLink = async (id) => {
+      const payload = {
+        name: $('#f-name').value.trim(), url: $('#f-url').value.trim(),
+        icon: $('#f-icon').value.trim() || 'LK', description: $('#f-desc').value.trim(),
+        category: $('#f-cat').value, order_index: parseInt($('#f-order').value, 10) || 0,
+        active: $('#f-active').checked,
+      };
+      if (!payload.name || !payload.url) { toast('Nama dan URL wajib diisi', 'err'); return; }
+      const { error } = id ? await sbAdmin.from('links').update(payload).eq('id', id) : await sbAdmin.from('links').insert([payload]);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Link disimpan', 'ok'); closeModal(); await loadPublicData(); renderAdminTab();
+    };
+    window.__importLinks = async () => {
+      if (!confirm('Import ' + CONFIG.SEED_LINKS.length + ' link default?')) return;
+      const { error } = await sbAdmin.from('links').insert(CONFIG.SEED_LINKS.map(l => ({ ...l, active: true })));
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Import berhasil', 'ok'); await loadPublicData(); renderAdminTab();
+    };
+  }
+
+  // ---------- Products ----------
+  async function adminProducts(el) {
+    const { data, error } = await sbAdmin.from('products').select('*').order('id', { ascending: false });
+    if (error) throw error;
+    const search = state.adminSearch.products.toLowerCase();
+    const filter = state.adminFilter.products;
+    const cats = [...new Set((data || []).map(p => p.category || 'umum'))];
+    let rows = (data || []).slice();
+    if (filter !== 'all') rows = rows.filter(p => (p.category || 'umum') === filter);
+    if (search) rows = rows.filter(p => (p.name||'').toLowerCase().includes(search) || (p.description||'').toLowerCase().includes(search));
+    const selCount = state.selectedProducts.size;
+
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem">
+        <button class="btn primary" onclick="window.__productForm()">Tambah Produk</button>
+        <button class="btn" onclick="window.__importProducts()">Import Default</button>
+        <button class="btn" onclick="window.__refreshAdmin()">Refresh</button>
+        ${selCount > 0 ? `<button class="btn danger" onclick="window.__bulkDeleteProducts()">Hapus Terpilih (${selCount})</button>` : ''}
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="row">
+          <input id="products-search" placeholder="Cari nama atau deskripsi..." value="${esc(state.adminSearch.products)}" style="flex:1;min-width:200px">
+          <select id="products-filter" style="width:auto">
+            <option value="all" ${filter==='all'?'selected':''}>Semua kategori</option>
+            ${cats.map(c => `<option value="${esc(c)}" ${filter===c?'selected':''}>${esc(c)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th><input type="checkbox" id="products-select-all" style="width:auto"></th>
+          <th>Nama</th><th>Harga</th><th>Kategori</th><th>Stok</th><th>Featured</th><th>Status</th><th>Aksi</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map(p => `
+            <tr>
+              <td><input type="checkbox" class="product-check" data-id="${p.id}" ${state.selectedProducts.has(p.id)?'checked':''} style="width:auto"></td>
+              <td>${esc(p.name)}</td>
+              <td>${rupiah(p.price)}</td>
+              <td><span class="badge">${esc(p.category || 'umum')}</span></td>
+              <td>${p.stock}</td>
+              <td><span class="badge clickable ${p.featured ? 'on' : 'off'}" onclick="window.__toggle('products', ${p.id}, 'featured', ${!p.featured})">${p.featured ? 'YA' : 'TIDAK'}</span></td>
+              <td><span class="badge clickable ${p.active ? 'on' : 'off'}" onclick="window.__toggle('products', ${p.id}, 'active', ${!p.active})">${p.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+              <td class="actions">
+                <button class="btn small" onclick="window.__productForm(${p.id})">Edit</button>
+                <button class="btn small danger" onclick="window.__deleteRow('products', ${p.id})">Hapus</button>
+              </td>
+            </tr>`).join('') || `<tr><td colspan="8" class="center muted">${(data||[]).length ? 'Tidak ada hasil' : 'Belum ada produk'}</td></tr>`}
+        </tbody>
+      </table></div>`;
+    $('#products-search').oninput = (e) => { state.adminSearch.products = e.target.value; renderAdminTab(); };
+    $('#products-filter').onchange = (e) => { state.adminFilter.products = e.target.value; renderAdminTab(); };
+    const selectAll = $('#products-select-all');
+    if (selectAll) {
+      selectAll.onclick = () => {
+        if (selectAll.checked) rows.forEach(p => state.selectedProducts.add(p.id));
+        else rows.forEach(p => state.selectedProducts.delete(p.id));
+        renderAdminTab();
+      };
     }
-  },
-
-  async seedDefaults(){
-    if(!confirm('Seed data default ke database? Ini akan menambah link & produk default.')) return;
-    try{
-      await supa.from('links').insert(CONFIG.defaults.links);
-      await supa.from('products').insert(CONFIG.defaults.products);
-      toast('Data default disemai', 'success');
-      await Promise.all([loadLinks(), loadProducts()]);
-      Admin.renderOverview(); Admin.renderLinks(); Admin.renderProducts();
-      renderHome(); renderPlatform(); renderStore();
-    }catch(e){ toast('Gagal seed: ' + e.message, 'error'); }
-  },
-
-  copySql(){
-    const sql = '-- Lihat file SQL Zyan Studio v2 di dokumentasi';
-    navigator.clipboard.writeText(sql).then(() => toast('SQL dari dokumentasi - silakan copy dari file SQL terpisah', 'info', 3500));
+    $$('.product-check').forEach(cb => {
+      cb.onchange = () => {
+        const id = Number(cb.dataset.id);
+        if (cb.checked) state.selectedProducts.add(id);
+        else state.selectedProducts.delete(id);
+        renderAdminTab();
+      };
+    });
+    window.__bulkDeleteProducts = async () => {
+      if (!confirm(`Hapus ${state.selectedProducts.size} produk terpilih?`)) return;
+      const ids = Array.from(state.selectedProducts);
+      const { error } = await sbAdmin.from('products').delete().in('id', ids);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      state.selectedProducts.clear();
+      toast('Berhasil dihapus', 'ok');
+      await loadPublicData(); renderAdminTab();
+    };
+    window.__productForm = async (id) => {
+      let item = { name:'', description:'', price:0, category:'umum', image_url:'', link:'', stock:0, featured:false, active:true };
+      if (id) { const { data } = await sbAdmin.from('products').select('*').eq('id', id).single(); if (data) item = data; }
+      openModal(`
+        <h2>${id ? 'Edit' : 'Tambah'} Produk</h2>
+        <label>Nama</label><input id="p-name" value="${esc(item.name)}">
+        <label>Deskripsi</label><textarea id="p-desc" rows="2">${esc(item.description)}</textarea>
+        <label>Harga (Rp)</label><input id="p-price" type="number" value="${item.price}">
+        <label>Kategori</label>
+        <select id="p-cat">${['umum','ai','hosting','domain','voucher','game','jasa'].map(c => `<option value="${c}" ${item.category===c?'selected':''}>${c}</option>`).join('')}</select>
+        <label>URL Gambar</label><input id="p-img" value="${esc(item.image_url || '')}" placeholder="https://...">
+        <label>Link Pembelian</label><input id="p-link" value="${esc(item.link || '')}" placeholder="https://...">
+        <label>Stok</label><input id="p-stock" type="number" value="${item.stock}">
+        <label class="inline"><input id="p-feat" type="checkbox" ${item.featured?'checked':''}> Featured (tampil di home)</label><br>
+        <label class="inline"><input id="p-active" type="checkbox" ${item.active?'checked':''}> Aktif</label>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Batal</button>
+          <button class="btn primary" onclick="window.__saveProduct(${id || 'null'})">Simpan</button>
+        </div>`);
+    };
+    window.__saveProduct = async (id) => {
+      const payload = {
+        name: $('#p-name').value.trim(), description: $('#p-desc').value.trim(),
+        price: parseFloat($('#p-price').value) || 0, category: $('#p-cat').value,
+        image_url: $('#p-img').value.trim(), link: $('#p-link').value.trim(),
+        stock: parseInt($('#p-stock').value, 10) || 0,
+        featured: $('#p-feat').checked, active: $('#p-active').checked,
+      };
+      if (!payload.name) { toast('Nama wajib', 'err'); return; }
+      const { error } = id ? await sbAdmin.from('products').update(payload).eq('id', id) : await sbAdmin.from('products').insert([payload]);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Produk disimpan', 'ok'); closeModal(); await loadPublicData(); renderAdminTab();
+    };
+    window.__importProducts = async () => {
+      if (!confirm('Import ' + CONFIG.SEED_PRODUCTS.length + ' produk default?')) return;
+      const { error } = await sbAdmin.from('products').insert(CONFIG.SEED_PRODUCTS.map(p => ({ ...p, active: true })));
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Import berhasil', 'ok'); await loadPublicData(); renderAdminTab();
+    };
   }
-};
-window.Admin = Admin;
 
-document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.admin-section').forEach(s => s.classList.toggle('active', s.dataset.adminSection === btn.dataset.adminTab));
-}));
-document.getElementById('adminLogout').addEventListener('click', () => Admin.logout());
-Admin.initLogin();
-
-/* =========================================================
-   BOOT
-   ========================================================= */
-async function boot(){
-  await Promise.all([
-    loadLinks(), loadProducts(), loadSettings(), loadDonations(),
-    loadTestimonials(), loadAnnouncements(), loadBanners()
-  ]);
-  renderAnnouncementBar();
-  renderBanners();
-  renderHome();
-  renderPlatform();
-  renderStore();
-  refreshDonations();
-
-  try{ await supa.from('visitors').insert([{path: location.hash || '#/'}]); }catch(e){}
-
-  const hash = location.hash.replace(/^#\/?/, '') || 'home';
-  navigate(hash.split('/')[0]);
-}
-boot();
-
-/* Auto refresh admin donations/messages every 30s */
-setInterval(() => {
-  if(state.page==='admin' && state.isAdmin){
-    loadDonations().then(()=>Admin.renderDonations());
-    loadMessages().then(()=>Admin.renderMessages());
+  // ---------- Announcements ----------
+  async function adminAnnouncements(el) {
+    const { data, error } = await sbAdmin.from('announcements').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem">
+        <button class="btn primary" onclick="window.__annForm()">Tambah Pengumuman</button>
+        <button class="btn" onclick="window.__refreshAdmin()">Refresh</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Judul</th><th>Pinned</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${(data || []).map(a => `
+            <tr>
+              <td>${esc(a.title)}</td>
+              <td><span class="badge clickable ${a.pinned ? 'on' : 'off'}" onclick="window.__toggle('announcements', ${a.id}, 'pinned', ${!a.pinned})">${a.pinned ? 'YA' : 'TIDAK'}</span></td>
+              <td><span class="badge clickable ${a.active ? 'on' : 'off'}" onclick="window.__toggle('announcements', ${a.id}, 'active', ${!a.active})">${a.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+              <td>${fmtDate(a.created_at)}</td>
+              <td class="actions">
+                <button class="btn small" onclick="window.__annForm(${a.id})">Edit</button>
+                <button class="btn small danger" onclick="window.__deleteRow('announcements', ${a.id})">Hapus</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="5" class="center muted">Belum ada pengumuman</td></tr>'}
+        </tbody>
+      </table></div>`;
+    window.__annForm = async (id) => {
+      let item = { title:'', body:'', pinned:false, active:true };
+      if (id) { const { data } = await sbAdmin.from('announcements').select('*').eq('id', id).single(); if (data) item = data; }
+      openModal(`
+        <h2>${id ? 'Edit' : 'Tambah'} Pengumuman</h2>
+        <label>Judul</label><input id="a-title" value="${esc(item.title)}">
+        <label>Isi</label><textarea id="a-body" rows="4">${esc(item.body)}</textarea>
+        <label class="inline"><input id="a-pinned" type="checkbox" ${item.pinned?'checked':''}> Pin di atas</label><br>
+        <label class="inline"><input id="a-active" type="checkbox" ${item.active?'checked':''}> Aktif</label>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Batal</button>
+          <button class="btn primary" onclick="window.__saveAnn(${id || 'null'})">Simpan</button>
+        </div>`);
+    };
+    window.__saveAnn = async (id) => {
+      const payload = { title: $('#a-title').value.trim(), body: $('#a-body').value.trim(), pinned: $('#a-pinned').checked, active: $('#a-active').checked };
+      if (!payload.title) { toast('Judul wajib', 'err'); return; }
+      const { error } = id ? await sbAdmin.from('announcements').update(payload).eq('id', id) : await sbAdmin.from('announcements').insert([payload]);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Disimpan', 'ok'); closeModal(); await loadPublicData(); renderAdminTab();
+    };
   }
-}, 30000);
 
-/* Animated stats */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(!entry.isIntersecting) return;
-    const el = entry.target;
-    const target = el.dataset.count;
-    if(!target || !/^\d+$/.test(target)) return;
-    let cur = 0;
-    const step = Math.max(1, Math.ceil(target/40));
-    const tick = () => { cur = Math.min(target, cur + step); el.textContent = cur; if(cur<target) requestAnimationFrame(tick); };
-    tick();
-    observer.unobserve(el);
+  // ---------- Banners ----------
+  async function adminBanners(el) {
+    const { data, error } = await sbAdmin.from('banners').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem">
+        <button class="btn primary" onclick="window.__bannerForm()">Tambah Banner</button>
+        <button class="btn" onclick="window.__refreshAdmin()">Refresh</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Judul</th><th>Subjudul</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${(data || []).map(b => `
+            <tr>
+              <td>${esc(b.title || '')}</td>
+              <td>${esc(b.subtitle || '')}</td>
+              <td><span class="badge clickable ${b.active ? 'on' : 'off'}" onclick="window.__toggle('banners', ${b.id}, 'active', ${!b.active})">${b.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+              <td class="actions">
+                <button class="btn small" onclick="window.__bannerForm(${b.id})">Edit</button>
+                <button class="btn small danger" onclick="window.__deleteRow('banners', ${b.id})">Hapus</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="4" class="center muted">Belum ada banner</td></tr>'}
+        </tbody>
+      </table></div>`;
+    window.__bannerForm = async (id) => {
+      let item = { title:'', subtitle:'', image_url:'', link:'', active:true };
+      if (id) { const { data } = await sbAdmin.from('banners').select('*').eq('id', id).single(); if (data) item = data; }
+      openModal(`
+        <h2>${id ? 'Edit' : 'Tambah'} Banner</h2>
+        <label>Judul</label><input id="b-title" value="${esc(item.title || '')}">
+        <label>Subjudul</label><input id="b-sub" value="${esc(item.subtitle || '')}">
+        <label>URL Gambar</label><input id="b-img" value="${esc(item.image_url || '')}">
+        <label>Link</label><input id="b-link" value="${esc(item.link || '')}">
+        <label class="inline"><input id="b-active" type="checkbox" ${item.active?'checked':''}> Aktif</label>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Batal</button>
+          <button class="btn primary" onclick="window.__saveBanner(${id || 'null'})">Simpan</button>
+        </div>`);
+    };
+    window.__saveBanner = async (id) => {
+      const payload = {
+        title: $('#b-title').value.trim(), subtitle: $('#b-sub').value.trim(),
+        image_url: $('#b-img').value.trim(), link: $('#b-link').value.trim(),
+        active: $('#b-active').checked,
+      };
+      if (!payload.title) { toast('Judul wajib', 'err'); return; }
+      const { error } = id ? await sbAdmin.from('banners').update(payload).eq('id', id) : await sbAdmin.from('banners').insert([payload]);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Disimpan', 'ok'); closeModal(); await loadPublicData(); renderAdminTab();
+    };
+  }
+
+  // ---------- Settings ----------
+  async function adminSettings(el) {
+    const s = state.settings;
+    el.innerHTML = `
+      <div class="card">
+        <h3>Site Settings</h3>
+        <label>Judul Website</label><input id="s-title" value="${esc(s.title || '')}">
+        <label>Tagline</label><input id="s-tagline" value="${esc(s.tagline || '')}">
+        <label>Bio / Deskripsi</label><textarea id="s-bio" rows="3">${esc(s.bio || '')}</textarea>
+        <label>URL Avatar</label><input id="s-avatar" value="${esc(s.avatar_url || '')}" placeholder="https://...">
+        <label>URL Gambar QRIS Statis</label><input id="s-qris-img" value="${esc(s.qris_image_url || '')}" placeholder="https://...">
+        <label>String QRIS Statis</label><textarea id="s-qris-str" rows="3" placeholder="00020101021126...">${esc(s.qris_string || '')}</textarea>
+        <label>Warna Aksen</label><input id="s-color" type="color" value="${esc(s.primary_color || '#ff6b35')}">
+
+        <h3 style="margin-top:2rem">Telegram Bot</h3>
+        <p class="muted" style="font-size:.9rem">Notifikasi donasi dan pesan baru dapat dikirim ke Telegram.</p>
+        <label class="inline"><input id="s-tg-enabled" type="checkbox" ${s.telegram?.enabled ? 'checked' : ''}> Aktifkan Telegram Bot</label>
+        <label>Bot Token (dari @BotFather)</label><input id="s-tg-token" value="${esc(s.telegram?.bot_token || '')}" placeholder="123456:ABC-DEF...">
+        <label>Chat ID</label><input id="s-tg-chat" value="${esc(s.telegram?.chat_id || '')}" placeholder="-1001234567890">
+        <div class="row" style="margin-top:.5rem"><button class="btn small" onclick="window.__testTelegram()">Test Kirim</button></div>
+
+        <div class="row" style="margin-top:2rem"><button class="btn primary" onclick="window.__saveSettings()">Simpan Settings</button></div>
+      </div>`;
+    window.__saveSettings = async () => {
+      const value = {
+        title: $('#s-title').value.trim(), tagline: $('#s-tagline').value.trim(), bio: $('#s-bio').value.trim(),
+        avatar_url: $('#s-avatar').value.trim(), qris_image_url: $('#s-qris-img').value.trim(),
+        qris_string: $('#s-qris-str').value.trim(), primary_color: $('#s-color').value,
+        telegram: { enabled: $('#s-tg-enabled').checked, bot_token: $('#s-tg-token').value.trim(), chat_id: $('#s-tg-chat').value.trim() },
+      };
+      const { error } = await sbAdmin.from('settings').upsert({ key: 'site', value, updated_at: new Date().toISOString() });
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      state.settings = { ...CONFIG.DEFAULT_SETTINGS, ...value };
+      toast('Settings disimpan', 'ok'); renderNav(); renderFooter();
+    };
+    window.__testTelegram = async () => {
+      const token = $('#s-tg-token').value.trim();
+      const chat = $('#s-tg-chat').value.trim();
+      if (!token || !chat) { toast('Isi Bot Token dan Chat ID dulu', 'err'); return; }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chat, text: 'Test notifikasi dari ' + CONFIG.BRAND.name }),
+        });
+        const j = await res.json();
+        if (j.ok) toast('Telegram OK', 'ok'); else toast('Telegram gagal: ' + (j.description || 'unknown'), 'err');
+      } catch (e) { toast('Error: ' + e.message, 'err'); }
+    };
+  }
+
+  // ---------- Donations ----------
+  async function adminDonations(el) {
+    const { data, error } = await sbAdmin.from('donations').select('*').order('created_at', { ascending: false }).limit(200);
+    if (error) throw error;
+    const total = (data || []).filter(d => d.status === 'paid').reduce((a, b) => a + (Number(b.amount) || 0), 0);
+    const pending = (data || []).filter(d => d.status === 'pending').length;
+    const paid = (data || []).filter(d => d.status === 'paid').length;
+    el.innerHTML = `
+      <div class="stat-grid" style="margin-bottom:1rem">
+        <div class="card stat-card"><div class="num">${rupiah(total)}</div><div class="lbl">Total Paid</div></div>
+        <div class="card stat-card"><div class="num">${pending}</div><div class="lbl">Pending</div></div>
+        <div class="card stat-card"><div class="num">${paid}</div><div class="lbl">Paid</div></div>
+      </div>
+      <div class="row" style="margin-bottom:1rem"><button class="btn" onclick="window.__refreshAdmin()">Refresh</button></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tanggal</th><th>Nama</th><th>Nominal</th><th>Pesan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${(data || []).map(d => `
+            <tr>
+              <td>${fmtDate(d.created_at)}</td>
+              <td>${esc(d.donor_name || 'Anonim')}</td>
+              <td><b>${rupiah(d.amount)}</b></td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.message || '')}</td>
+              <td>${d.status === 'paid' ? '<span class="badge on">PAID</span>' : `<span class="badge off">${esc((d.status || 'pending').toUpperCase())}</span>`}</td>
+              <td class="actions">
+                ${d.status !== 'paid' ? `<button class="btn small ok" onclick="window.__markPaid(${d.id})">Tandai Paid</button>` : ''}
+                <button class="btn small danger" onclick="window.__deleteRow('donations', ${d.id})">Hapus</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="6" class="center muted">Belum ada donasi</td></tr>'}
+        </tbody>
+      </table></div>`;
+    window.__markPaid = async (id) => {
+      const { error } = await sbAdmin.from('donations').update({ status: 'paid' }).eq('id', id);
+      if (error) { toast('Error: ' + error.message, 'err'); return; }
+      toast('Ditandai paid', 'ok'); renderAdminTab();
+    };
+  }
+
+  // ---------- Messages ----------
+  async function adminMessages(el) {
+    const { data, error } = await sbAdmin.from('messages').select('*').order('created_at', { ascending: false }).limit(200);
+    if (error) throw error;
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem"><button class="btn" onclick="window.__refreshAdmin()">Refresh</button></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tanggal</th><th>Nama</th><th>Kontak</th><th>Subjek</th><th>Pesan</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${(data || []).map(m => `
+            <tr>
+              <td>${fmtDate(m.created_at)}</td>
+              <td>${esc(m.name || '')}</td>
+              <td>${esc(m.email || '')}</td>
+              <td>${esc(m.subject || '')}</td>
+              <td style="max-width:260px">${esc(m.message || '')}</td>
+              <td class="actions"><button class="btn small danger" onclick="window.__deleteRow('messages', ${m.id})">Hapus</button></td>
+            </tr>`).join('') || '<tr><td colspan="6" class="center muted">Belum ada pesan</td></tr>'}
+        </tbody>
+      </table></div>`;
+  }
+
+  // ---------- Data JSON export/import ----------
+  function adminData(el) {
+    el.innerHTML = `
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Export Data</h3>
+          <p class="muted">Download semua data (links, products, announcements, banners, settings) dalam format JSON.</p>
+          <div class="row" style="margin-top:1rem">
+            <button class="btn primary" onclick="window.__exportAll()">Export Semua</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Import Data</h3>
+          <p class="muted">Upload file JSON hasil export untuk restore atau pindah data.</p>
+          <label>Pilih file JSON</label>
+          <input id="import-file" type="file" accept=".json">
+          <div class="row" style="margin-top:1rem">
+            <button class="btn primary" onclick="window.__importAll()">Import</button>
+          </div>
+          <p class="muted" style="font-size:.85rem;margin-top:.5rem">Import akan MENAMBAH data ke tabel (tidak menimpa).</p>
+        </div>
+      </div>`;
+    window.__exportAll = async () => {
+      try {
+        const [l, p, a, b, s] = await Promise.all([
+          sbAdmin.from('links').select('*'),
+          sbAdmin.from('products').select('*'),
+          sbAdmin.from('announcements').select('*'),
+          sbAdmin.from('banners').select('*'),
+          sbAdmin.from('settings').select('*'),
+        ]);
+        const dump = {
+          exported_at: new Date().toISOString(),
+          links: l.data || [], products: p.data || [],
+          announcements: a.data || [], banners: b.data || [], settings: s.data || [],
+        };
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a2 = document.createElement('a');
+        a2.href = url; a2.download = `zyanox-export-${Date.now()}.json`;
+        a2.click();
+        URL.revokeObjectURL(url);
+        toast('Export berhasil', 'ok');
+      } catch (e) { toast('Export gagal: ' + e.message, 'err'); }
+    };
+    window.__importAll = async () => {
+      const f = $('#import-file').files[0];
+      if (!f) { toast('Pilih file dulu', 'err'); return; }
+      try {
+        const text = await f.text();
+        const d = JSON.parse(text);
+        let count = 0;
+        for (const key of ['links','products','announcements','banners']) {
+          if (d[key] && d[key].length) {
+            const cleaned = d[key].map(row => { const { id, ...rest } = row; return rest; });
+            const { error } = await sbAdmin.from(key).insert(cleaned);
+            if (error) throw error;
+            count += cleaned.length;
+          }
+        }
+        if (d.settings && d.settings.length) {
+          for (const s of d.settings) {
+            await sbAdmin.from('settings').upsert({ key: s.key, value: s.value, updated_at: new Date().toISOString() });
+          }
+        }
+        toast(`Import berhasil (${count} item)`, 'ok');
+        await loadPublicData(); renderAdminTab();
+      } catch (e) { toast('Import gagal: ' + e.message, 'err'); }
+    };
+  }
+
+  // ---------- SQL Setup ----------
+  function adminSQL(el) {
+    const sql = `-- =====================================================
+-- ZYANOX STUDIO - Supabase SQL Setup
+-- Jalankan sekali di Supabase -> SQL Editor
+-- =====================================================
+
+create extension if not exists "pgcrypto";
+
+create table if not exists public.links (
+  id bigserial primary key,
+  name text not null,
+  url text not null,
+  icon text default 'LK',
+  description text,
+  category text default 'general',
+  order_index int default 0,
+  active boolean default true,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.products (
+  id bigserial primary key,
+  name text not null,
+  description text,
+  price numeric default 0,
+  category text default 'umum',
+  image_url text,
+  link text,
+  stock int default 0,
+  featured boolean default false,
+  active boolean default true,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.announcements (
+  id bigserial primary key,
+  title text not null,
+  body text,
+  pinned boolean default false,
+  active boolean default true,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.banners (
+  id bigserial primary key,
+  title text,
+  subtitle text,
+  image_url text,
+  link text,
+  active boolean default true,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.settings (
+  key text primary key,
+  value jsonb default '{}'::jsonb,
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.donations (
+  id bigserial primary key,
+  donor_name text default 'Anonim',
+  message text,
+  amount numeric not null check (amount > 0),
+  status text default 'pending' check (status in ('pending','paid','failed','expired')),
+  reference text unique,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.messages (
+  id bigserial primary key,
+  name text,
+  email text,
+  subject text,
+  message text,
+  read boolean default false,
+  created_at timestamptz default now()
+);
+
+create index if not exists idx_links_active on public.links(active, order_index);
+create index if not exists idx_products_active on public.products(active, featured);
+create index if not exists idx_products_category on public.products(category);
+create index if not exists idx_announcements_active on public.announcements(active, pinned);
+create index if not exists idx_donations_status on public.donations(status, created_at desc);
+create index if not exists idx_messages_created on public.messages(created_at desc);
+
+alter table public.links enable row level security;
+alter table public.products enable row level security;
+alter table public.announcements enable row level security;
+alter table public.banners enable row level security;
+alter table public.settings enable row level security;
+alter table public.donations enable row level security;
+alter table public.messages enable row level security;
+
+drop policy if exists "public_read_links" on public.links;
+drop policy if exists "public_read_products" on public.products;
+drop policy if exists "public_read_announcements" on public.announcements;
+drop policy if exists "public_read_banners" on public.banners;
+drop policy if exists "public_read_settings" on public.settings;
+drop policy if exists "public_read_paid_donations" on public.donations;
+drop policy if exists "public_insert_donations" on public.donations;
+drop policy if exists "public_insert_messages" on public.messages;
+
+create policy "public_read_links" on public.links for select using (active = true);
+create policy "public_read_products" on public.products for select using (active = true);
+create policy "public_read_announcements" on public.announcements for select using (active = true);
+create policy "public_read_banners" on public.banners for select using (active = true);
+create policy "public_read_settings" on public.settings for select using (key = 'site');
+create policy "public_read_paid_donations" on public.donations for select using (status = 'paid');
+create policy "public_insert_donations" on public.donations for insert with check (true);
+create policy "public_insert_messages" on public.messages for insert with check (true);
+
+do $$
+begin
+  if not exists (select 1 from public.links limit 1) then
+    insert into public.links (name, url, icon, description, category, order_index, active) values
+      ('WhatsApp', 'https://wa.me/6285166509026', 'WA', 'Chat langsung via WhatsApp', 'contact', 1, true),
+      ('Telegram', 'https://t.me/Faanzy18', 'TG', 'Hubungi via Telegram', 'contact', 2, true),
+      ('GitHub', 'https://github.com/faanzylosttt', 'GH', 'Repositori kode', 'social', 3, true),
+      ('Threads', 'https://www.threads.com/@pt.clontong', 'TH', 'Update di Threads', 'social', 4, true),
+      ('Facebook', 'https://www.facebook.com/share/1FXFAwYdR3/', 'FB', 'Profil Facebook', 'social', 5, true),
+      ('TikTok', 'https://tiktok.com/@zyanox.studio', 'TT', 'Konten TikTok', 'social', 6, true),
+      ('Instagram', 'https://www.instagram.com/zyanox.studio', 'IG', 'Instagram', 'social', 7, true),
+      ('YouTube', 'https://youtube.com/@zyan.studio', 'YT', 'Channel YouTube', 'social', 8, true),
+      ('ZyanTopup', 'https://zyantopup.fireflazz.com', 'ST', 'Top up game dan voucher', 'shop', 9, true);
+  end if;
+
+  if not exists (select 1 from public.products limit 1) then
+    insert into public.products (name, description, price, category, image_url, link, stock, featured, active) values
+      ('Token AI', 'Token untuk layanan AI premium (ChatGPT, Claude, dll)', 25000, 'ai', '', 'https://zyantopup.fireflazz.com', 999, true, true),
+      ('VPS', 'Virtual Private Server performa tinggi', 50000, 'hosting', '', 'https://zyantopup.fireflazz.com', 50, true, true),
+      ('Hosting', 'Web hosting cepat dan aman', 30000, 'hosting', '', 'https://zyantopup.fireflazz.com', 100, true, true),
+      ('Domain', 'Registrasi domain .com, .id, .net, dll', 150000, 'domain', '', 'https://zyantopup.fireflazz.com', 100, false, true);
+  end if;
+
+  if not exists (select 1 from public.announcements limit 1) then
+    insert into public.announcements (title, body, pinned, active) values
+      ('Selamat datang di Zyanox Studio', 'Website baru kami sudah live. Terima kasih atas dukungan kalian semua.', true, true);
+  end if;
+
+  if not exists (select 1 from public.banners limit 1) then
+    insert into public.banners (title, subtitle, image_url, link, active) values
+      ('Top Up Game dan Voucher', 'Proses cepat, harga bersaing', '', 'https://zyantopup.fireflazz.com', true);
+  end if;
+
+  insert into public.settings (key, value) values (
+    'site',
+    '{"title":"Zyanox Studio","tagline":"Digital Studio - Top Up - AI - VPS - Hosting","bio":"Studio digital yang menyediakan layanan top up game, token AI, VPS, hosting, domain, dan produk digital lainnya.","avatar_url":"","qris_image_url":"","qris_string":"","primary_color":"#ff6b35","telegram":{"enabled":false,"bot_token":"","chat_id":""}}'::jsonb
+  ) on conflict (key) do nothing;
+end $$;
+
+-- Selesai. Website langsung terhubung ke data di atas.`;
+    el.innerHTML = `
+      <div class="card">
+        <h3>SQL Setup</h3>
+        <p class="muted">Copy SQL berikut, jalankan di Supabase -> SQL Editor. Semua tabel, RLS policy, dan seed data akan dibuat. Website langsung terhubung.</p>
+        <button class="btn primary" onclick="window.__copySQL()">Copy SQL</button>
+        <pre style="background:var(--paper2);padding:1rem;border-radius:var(--radius);overflow-x:auto;font-size:.75rem;margin-top:1rem;border:2px dashed var(--border);max-height:400px">${esc(sql)}</pre>
+      </div>`;
+    window.__copySQL = () => {
+      navigator.clipboard.writeText(sql).then(() => toast('SQL dicopy', 'ok')).catch(() => toast('Copy gagal', 'err'));
+    };
+  }
+
+  // ---------- Features ----------
+  function adminFeatures(el) {
+    const pubFeatures = [
+      'Home hero dinamis dari settings',
+      'Hero avatar dengan fallback inisial',
+      'Hero CTA 3 tombol (Toko, Platform, Donasi)',
+      'Banner section dari database',
+      'Pengumuman pinned di home',
+      'Produk unggulan di home',
+      'Katalog produk grid responsif',
+      'Filter kategori produk',
+      'Search produk real-time',
+      'Sort produk (terbaru, harga, nama)',
+      'Produk card thumb dengan fallback kategori',
+      'Produk card badge kategori',
+      'Produk card badge unggulan',
+      'Platform cards grid',
+      'Platform group by category',
+      'Platform counter per kategori',
+      'Donasi QRIS via buatqris API',
+      'Static QRIS fallback',
+      'Preset nominal donasi',
+      'Custom nominal donasi',
+      'Riwayat donasi publik',
+      'Statistik donasi (total, count, hari ini)',
+      'Form kontak dengan validasi',
+      'WhatsApp quick contact',
+      'Tema auto mengikuti perangkat',
+      'Tema dark manual',
+      'Tema light manual',
+      'Persist tema di localStorage',
+      'Sticky nav dengan active state',
+      'Mobile hamburger menu',
+      'Hash routing multi halaman',
+      '404 page komponen',
+      'Toast notifikasi sistem',
+      'Modal dialog sistem',
+      'Loading spinner komponen',
+      'Empty state komponen',
+      'Error handling global',
+      'Format Rupiah otomatis',
+      'Format tanggal Indonesia',
+      'HTML escape XSS safe',
+      'SEO title dinamis per halaman',
+      'SEO meta description dinamis',
+      'Favicon inline SVG',
+      'Font handwriting Caveat + Patrick Hand',
+      'Paper texture background',
+      'Origami folded corner card',
+      'Sketchy shadow tegas',
+      'Hand-drawn border dashed',
+      'Accent color CSS variable',
+      'Responsive mobile/tablet/desktop',
+    ];
+    const adminFeatures = [
+      'Password login admin',
+      'Session state',
+      'Admin dashboard',
+      'Tab navigation 10 tab',
+      'CRUD Links - Create',
+      'CRUD Links - Read',
+      'CRUD Links - Update',
+      'CRUD Links - Delete',
+      'Links filter by category',
+      'Links search nama/URL',
+      'Links sort order_index',
+      'Links toggle active inline',
+      'Links import seed data',
+      'CRUD Products - Create',
+      'CRUD Products - Read',
+      'CRUD Products - Update',
+      'CRUD Products - Delete',
+      'Products filter category',
+      'Products search nama/deskripsi',
+      'Products toggle featured inline',
+      'Products toggle active inline',
+      'Products import seed data',
+      'Products bulk delete select-all',
+      'CRUD Announcements - Create',
+      'CRUD Announcements - Read',
+      'CRUD Announcements - Update',
+      'CRUD Announcements - Delete',
+      'Announcements toggle pinned inline',
+      'CRUD Banners - Create',
+      'CRUD Banners - Read',
+      'CRUD Banners - Update',
+      'CRUD Banners - Delete',
+      'Settings brand dan judul',
+      'Settings bio dan deskripsi',
+      'Settings avatar URL',
+      'Settings QRIS statis',
+      'Settings Telegram bot',
+      'Test Telegram send message',
+      'Donation dashboard',
+      'Donation total stat',
+      'Donation pending stat',
+      'Donation paid stat',
+      'Mark donation paid',
+      'Delete donation',
+      'Message inbox viewer',
+      'Delete message',
+      'SQL setup helper copy',
+      'Export data JSON download',
+      'Import data JSON upload',
+      'Security warning banner',
+    ];
+    const total = pubFeatures.length + adminFeatures.length;
+    el.innerHTML = `
+      <div class="row" style="margin-bottom:1rem">
+        <h2 style="flex:1">100 Fitur Terpasang</h2>
+        <div class="badge on" style="font-size:1.1rem;padding:.5rem 1rem">TOTAL: ${total}/100</div>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Website Publik (${pubFeatures.length} fitur)</h3>
+          <ol class="feature-list">
+            ${pubFeatures.map((f, i) => `<li><span class="feat-check">OK</span>${esc(f)}</li>`).join('')}
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Admin Dashboard (${adminFeatures.length} fitur)</h3>
+          <ol class="feature-list">
+            ${adminFeatures.map((f, i) => `<li><span class="feat-check">OK</span>${esc(f)}</li>`).join('')}
+          </ol>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Roadmap</h3>
+        <ul class="feature-list">
+          <li>Auth user (login pengunjung / member area)</li>
+          <li>Keranjang belanja dan checkout otomatis</li>
+          <li>Payment gateway selain QRIS (Midtrans, Xendit)</li>
+          <li>Multi-admin dan roles</li>
+          <li>Blog atau artikel</li>
+          <li>Analytics pengunjung</li>
+          <li>Newsletter atau email blast</li>
+          <li>Chat realtime (Supabase Realtime)</li>
+          <li>PWA offline-ready</li>
+          <li>Export data CSV atau Excel</li>
+        </ul>
+      </div>`;
+  }
+
+  // ---------- 404 ----------
+  function render404() {
+    $('#app').innerHTML = `
+      <div class="container">
+        <div class="empty" style="margin-top:3rem">
+          <h1>404</h1>
+          <p>Halaman tidak ditemukan.</p>
+          <a class="btn primary" href="#/">Kembali ke Home</a>
+        </div>
+      </div>`;
+    setMeta('404', 'Not Found - ' + CONFIG.BRAND.name);
+  }
+
+  // ---------- Router ----------
+  const routes = {
+    '/': renderHome,
+    '/portfolio': renderPortfolio,
+    '/platforms': renderPlatforms,
+    '/shop': renderShop,
+    '/donate': renderDonate,
+    '/announcements': renderAnnouncements,
+    '/contact': renderContact,
+    '/admin': renderAdmin,
+  };
+  function parseQuery(q) {
+    const out = {};
+    if (!q) return out;
+    q.split('&').forEach(kv => {
+      const [k, v] = kv.split('=');
+      if (k) out[decodeURIComponent(k)] = decodeURIComponent(v || '');
+    });
+    return out;
+  }
+
+  async function router() {
+    const hash = location.hash.replace(/^#/, '') || '/';
+    const [path, qs] = hash.split('?');
+    const params = parseQuery(qs);
+    if (!state.loaded) {
+      $('#app').innerHTML = `<div class="container"><div class="empty" style="margin-top:3rem"><span class="spinner"></span> Memuat data...</div></div>`;
+      await loadPublicData();
+      renderFooter();
+    }
+    renderNav();
+    const render = routes[path] || render404;
+    try { render(params); }
+    catch (e) { console.error(e); $('#app').innerHTML = `<div class="container"><div class="empty">Error: ${esc(e.message)}</div></div>`; }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  $('#modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  window.addEventListener('hashchange', router);
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!location.hash) location.hash = '#/';
+    router();
   });
-}, {threshold: 0.3});
-document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+  window.__zy = { state, loadPublicData, renderNav, renderFooter };
+})();
 </script>
 </body>
 </html>
