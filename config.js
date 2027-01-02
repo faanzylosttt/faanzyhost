@@ -4,7 +4,7 @@
 // ============================================================
 window.CONFIG = {
   SUPABASE_URL: 'https://dmnvrorzgteksqcgvbsv.supabase.co',
-  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_Pm7Wl4gm9F2HEwVyFUZdMg_yu2vKrEp',
+  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_fBXZKVeBuqpktpPO0KjZKA_CDBRms4p',
   SUPABASE_SECRET_KEY: 'eyJhbGciOiJIUzI',
 
   BUATQRIS: {
