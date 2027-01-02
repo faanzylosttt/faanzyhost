@@ -5,7 +5,7 @@
 window.CONFIG = {
   SUPABASE_URL: 'https://dmnvrorzgteksqcgvbsv.supabase.co',
   SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_Pm7Wl4gm9F2HEwVyFUZdMg_yu2vKrEp',
-  SUPABASE_SECRET_KEY: 'sb_secret_fVLNpLyHEGAb13juUaON8Q_vTIjLaU9',
+  SUPABASE_SECRET_KEY: 'eyJhbGciOiJIUzI',
 
   BUATQRIS: {
     BASE: 'https://api.buatqris.site',
